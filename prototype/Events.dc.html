@@ -17,6 +17,22 @@ body{margin:0}
 .hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
+.md-seg.nocheck button::before{display:none}
+.md-seg.nocheck button{flex:none;padding:0 14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.cal .wd{height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--md-on-surface-variant)}
+.cal-day{height:48px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;color:var(--md-on-surface);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cal-day .n{position:relative;width:40px;height:40px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:box-shadow .15s}
+.cal-day .dot{position:absolute;bottom:5px;left:50%;margin-left:-2.5px;width:5px;height:5px;border-radius:3px}
+.cal-day.has .dot{background:var(--md-on-surface)}
+.cal-day.past{color:var(--md-on-surface-variant);font-weight:500}
+.cal-day.today .n{border:1px solid var(--md-on-surface)}
+.cal-day.going .n{background:var(--md-primary);color:var(--md-on-primary);font-weight:700;border:0}
+.cal-day.going .dot{background:var(--md-on-primary)}
+.cal-day:hover .n{background-color:color-mix(in srgb,var(--md-on-surface) 8%,transparent)}
+.cal-day.going:hover .n{background:var(--md-primary)}
+.cal-day[aria-pressed="true"] .n{box-shadow:0 0 0 2px var(--md-surface),0 0 0 4px var(--md-on-surface)}
+.going-tag{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 6px;border-radius:8px;background:var(--md-primary);color:var(--md-on-primary);font-size:12px;font-weight:700;flex:none}
 </style>
 </helmet>
 <div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
@@ -24,8 +40,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div style="position:absolute;left:0;right:0;top:0;padding:56px 24px 14px;background:var(--bg);display:flex;flex-direction:column;gap:14px;z-index:2;border-bottom:1px solid var(--hair)">
     <div style="display:flex;align-items:center;gap:10px">
       <h1 class="hd" style="margin:0;font-size:34px;line-height:1.05;flex:1">Events</h1>
-      <div role="group" aria-label="View" class="md-seg">
+      <div role="group" aria-label="View" class="md-seg nocheck">
         <button onClick="{{showList}}" aria-pressed="{{isList}}">List</button>
+        <button onClick="{{showCal}}" aria-pressed="{{isCal}}">Calendar</button>
         <button onClick="{{showMap}}" aria-pressed="{{isMap}}">Map</button>
       </div>
     </div>
@@ -68,6 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <span style="flex:1;min-width:0;display:flex;flex-direction:column">
           <span style="font-size:18px;font-weight:600;line-height:1.25">{{e.name}}</span>
           <span style="margin-top:4px;font-size:14px;color:var(--md-on-surface-variant)">{{e.line}}</span>
+          <sc-if value="{{e.me}}"><span class="going-tag" style="align-self:flex-start;margin-top:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{e.mine}}</span></sc-if>
           <span style="display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--hair);font-size:14px;color:var(--md-on-surface-variant)">
             <span style="flex:1">{{e.going}}</span>
             <span style="font-weight:600;color:var(--ink)">{{e.fee}}</span>
@@ -83,6 +101,51 @@ button{font:inherit;color:inherit;cursor:pointer}
         <button onClick="{{emptyAct}}" class="pill line">{{emptyBtn}}</button>
       </div>
     </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
+  <div data-cal style="position:absolute;inset:224px 0 84px 0;overflow-y:auto;padding:18px 24px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+    <section aria-labelledby="cal-h" class="md-card" style="padding:8px 8px 12px">
+      <div style="display:flex;align-items:center;gap:4px;padding:0 0 4px 12px">
+        <h2 id="cal-h" class="hd" style="margin:0;flex:1;font-size:22px" aria-live="polite">{{cal.title}}</h2>
+        <button onClick="{{prevMonth}}" aria-label="Previous month" aria-disabled="{{cal.atStart}}" class="md-icon-btn" style="opacity:{{cal.prevOp}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+        <button onClick="{{nextMonth}}" aria-label="Next month" aria-disabled="{{cal.atEnd}}" class="md-icon-btn" style="opacity:{{cal.nextOp}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+      </div>
+      <div class="cal" role="group" aria-label="{{cal.title}}">
+        <sc-for list="{{weekdays}}" as="w"><span class="wd" aria-hidden="true">{{w}}</span></sc-for>
+        <sc-for list="{{cal.cells}}" as="c">
+          <sc-if value="{{c.blank}}"><span aria-hidden="true"></span></sc-if>
+          <sc-if value="{{c.real}}"><button onClick="{{c.pick}}" aria-pressed="{{c.sel}}" aria-label="{{c.aria}}" class="cal-day {{c.cls}}"><span class="n">{{c.n}}<span class="dot" aria-hidden="true"></span></span></button></sc-if>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:16px;padding:12px 12px 0;font-size:12px;font-weight:600;color:var(--md-on-surface-variant)">
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:8px;background:var(--md-primary)"></span>You’re going</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:5px;height:5px;border-radius:3px;background:var(--md-on-surface);margin:0 5px"></span>Event or run</span>
+        <span style="display:flex;align-items:center;gap:6px"><span style="width:16px;height:16px;border-radius:8px;border:1px solid var(--md-on-surface);box-sizing:border-box"></span>Today</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="day-h" aria-live="polite" style="display:flex;flex-direction:column;gap:12px">
+      <h2 id="day-h" class="hd" style="margin:0;font-size:22px">{{day.title}}</h2>
+      <sc-for list="{{day.items}}" as="e">
+        <a href="{{e.href}}" class="md-card" style="display:flex;gap:16px;align-items:center;padding:16px">
+          <span style="width:44px;flex:none"><span class="hd" style="display:block;font-size:22px;line-height:1">{{e.time}}</span><span style="font-size:12px;font-weight:600;color:var(--md-on-surface-variant)">{{e.ampm}}</span></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:16px;font-weight:600;line-height:1.3">{{e.name}}</span>
+            <span style="font-size:14px;color:var(--md-on-surface-variant)">{{e.line}}</span>
+            <sc-if value="{{e.me}}"><span class="going-tag" style="align-self:flex-start;margin-top:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{e.meText}}</span></sc-if>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--md-on-surface-variant);flex:none"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </sc-for>
+      <sc-if value="{{day.none}}">
+        <div class="md-card" style="padding:16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+          <p style="margin:0;font-size:14px;line-height:20px;color:var(--md-on-surface-variant)">Nothing on this day. {{day.next}}</p>
+          <sc-if value="{{day.nextPick}}"><button onClick="{{day.nextPick}}" class="md-btn tonal sm">{{day.nextBtn}}</button></sc-if>
+        </div>
+      </sc-if>
+    </section>
   </div>
   </sc-if>
 
@@ -102,7 +165,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <a href="Home.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
   <a href="Nearby.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Runners</a>
   <a href="Events.dc.html" aria-current="page"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Events</a>
-  <a href="Chat.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Chats</a>
+  <a href="Chats.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Chats</a>
   <a href="Settings.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>Profile</a>
 </nav>
 </div>
@@ -114,7 +177,7 @@ class Component extends DCLogic {
     const st = props.state || 'default';
     this.mode = st;
     const Q = { search: 'pokhara', 'search-none': 'Dharan' };
-    this.state = { view: st === 'map' ? 'map' : 'list', q: Q[st] || '', loading: st === 'loading', error: st === 'error',
+    this.state = { view: st === 'map' ? 'map' : st === 'calendar' || st === 'calendar-day' ? 'cal' : 'list', month: st === 'calendar-day' ? 2 : 0, sel: st === 'calendar-day' ? '2027-02-21' : null, q: Q[st] || '', loading: st === 'loading', error: st === 'error',
       f: st === 'no-results' ? { dist: 3, date: 1, city: 1, diff: 0 } : { dist: 0, date: 0, city: ['search', 'search-none', 'map'].includes(st) ? 0 : 1, diff: 0 } };
   }
   renderVals() {
@@ -134,10 +197,10 @@ class Component extends DCLogic {
         cycle: () => this.setState({ f: { ...s.f, [k]: (i + 1) % OPTS[k].length } }) };
     });
     const E = [
-      { mon: 'DEC', day: '20', name: 'Ratna Park Winter 5K (charity)', place: 'Ratna Park, Kathmandu', dist: ['5–10K'], city: 'Kathmandu Valley', soon: 1, d: 'Beginner', tags: [{ t: '5K' }, { t: 'Charity' }], going: '31 runners going', fee: 'Rs 500', band: '#C6F21C', x: 173, y: 203, short: 'Winter 5K' },
-      { mon: 'JAN', day: '10', name: 'Phulchoki Hill Climb', place: 'Godawari, Lalitpur', dist: ['Trail'], city: 'Kathmandu Valley', soon: 2, d: 'Hard', tags: [{ t: 'Trail 15K' }], going: '18 runners going', fee: 'Rs 1,500', band: '#4E6E60', x: 255, y: 430, short: 'Hill Climb' },
-      { mon: 'FEB', day: '21', name: 'Kathmandu Valley Marathon', place: 'Narayanhiti, Kathmandu', dist: ['Marathon', 'Half', '5–10K'], city: 'Kathmandu Valley', soon: 2, d: 'Intermediate', tags: [{ t: '42K, 21K, 10K' }], going: '146 runners going', fee: 'From Rs 1,200', band: '#3E4C6D', x: 195, y: 150, short: 'Valley Marathon' },
-      { mon: 'MAR', day: '07', name: 'Phewa Lakeside Half', place: 'Lakeside, Pokhara', dist: ['Half'], city: 'Pokhara', soon: 2, d: 'Intermediate', tags: [{ t: '21K' }, { t: 'Flat' }], going: '22 runners going', fee: 'Rs 1,800', band: '#6E5A7E', x: -400, y: -400, short: 'Pokhara Half' }
+      { date: '2026-12-20', time: '7:00', ampm: 'AM', me: true, mine: 'You’re going · 5K', mon: 'DEC', day: '20', name: 'Ratna Park Winter 5K (charity)', place: 'Ratna Park, Kathmandu', dist: ['5–10K'], city: 'Kathmandu Valley', soon: 1, d: 'Beginner', tags: [{ t: '5K' }, { t: 'Charity' }], going: '31 runners going', fee: 'Rs 500', band: '#C6F21C', x: 173, y: 203, short: 'Winter 5K' },
+      { date: '2027-01-10', time: '6:30', ampm: 'AM', mon: 'JAN', day: '10', name: 'Phulchoki Hill Climb', place: 'Godawari, Lalitpur', dist: ['Trail'], city: 'Kathmandu Valley', soon: 2, d: 'Hard', tags: [{ t: 'Trail 15K' }], going: '18 runners going', fee: 'Rs 1,500', band: '#4E6E60', x: 255, y: 430, short: 'Hill Climb' },
+      { date: '2027-02-21', time: '6:00', ampm: 'AM', me: true, mine: 'You’re going · Half marathon', mon: 'FEB', day: '21', name: 'Kathmandu Valley Marathon', place: 'Narayanhiti, Kathmandu', dist: ['Marathon', 'Half', '5–10K'], city: 'Kathmandu Valley', soon: 2, d: 'Intermediate', tags: [{ t: '42K, 21K, 10K' }], going: '146 runners going', fee: 'From Rs 1,200', band: '#3E4C6D', x: 195, y: 150, short: 'Valley Marathon' },
+      { date: '2027-03-07', time: '6:30', ampm: 'AM', mon: 'MAR', day: '07', name: 'Phewa Lakeside Half', place: 'Lakeside, Pokhara', dist: ['Half'], city: 'Pokhara', soon: 2, d: 'Intermediate', tags: [{ t: '21K' }, { t: 'Flat' }], going: '22 runners going', fee: 'Rs 1,800', band: '#6E5A7E', x: -400, y: -400, short: 'Pokhara Half' }
     ];
     const ql = s.q.toLowerCase();
     const shown = s.loading || s.error ? [] : E.filter((e) => (!ql || (e.name + ' ' + e.place).toLowerCase().includes(ql)) &&
@@ -146,7 +209,44 @@ class Component extends DCLogic {
       (s.f.city === 0 || e.city === OPTS.city[s.f.city]) &&
       (s.f.diff === 0 || e.d === OPTS.diff[s.f.diff])
     ).map((e) => ({ ...e, line: e.place.split(',')[0] + ' · ' + e.tags.map((t) => t.t).join(' · ') + ' · ' + e.d }));
-    const isMap = s.view === 'map';
+    const isMap = s.view === 'map', isCal = s.view === 'cal';
+    // Calendar: filtered events plus the group runs Ursha has joined (sample data).
+    const RUNS = [
+      { date: '2026-12-10', time: '6:00', ampm: 'AM', name: 'Steady Ring Road 7K with Aasha', line: 'Group run · Maharajgunj chowk · 5:40–5:50 /km', me: true, meText: 'You’re going', href: 'GroupRun.dc.html?state=joined' },
+      { date: '2026-12-12', time: '6:30', ampm: 'AM', name: 'Beginner-friendly Tundikhel 5K', line: 'Group run · Ratna Park · 6:30–7:00 /km', href: 'GroupRun.dc.html?state=join' },
+      { date: '2027-01-03', time: '6:00', ampm: 'AM', name: 'Shivapuri trail long run', line: 'Group run · Budhanilkantha gate · 14 km', me: true, meText: 'You’re going', href: 'GroupRun.dc.html?state=joined' }
+    ];
+    const items = [...shown.map((e) => ({ ...e, href: 'Event.dc.html', meText: e.mine, line: e.place.split(',')[0] + ' · ' + e.tags.map((t) => t.t).join(' · ') })), ...RUNS]
+      .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+    const MONTHS = [[2026, 11], [2027, 0], [2027, 1], [2027, 2]];
+    const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const TODAY = '2026-12-09';
+    const iso = (y, m, d) => y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const [cy, cm] = MONTHS[s.month];
+    const inMonth = items.filter((e) => e.date.startsWith(iso(cy, cm, 1).slice(0, 7)));
+    const firstMine = inMonth.find((e) => e.me && e.date >= TODAY), firstAny = inMonth.find((e) => e.date >= TODAY);
+    const sel = s.sel && s.sel.startsWith(iso(cy, cm, 1).slice(0, 7)) ? s.sel : (firstMine || firstAny || {}).date || (s.month === 0 ? TODAY : iso(cy, cm, 1));
+    const lead = new Date(cy, cm, 1).getDay(), days = new Date(cy, cm + 1, 0).getDate();
+    const cells = [...Array(lead)].map(() => ({ blank: true, real: false }));
+    for (let d = 1; d <= days; d++) {
+      const k = iso(cy, cm, d), on = items.filter((e) => e.date === k), mine = on.some((e) => e.me);
+      const wd = new Date(cy, cm, d).toLocaleDateString('en-GB', { weekday: 'long' });
+      cells.push({ real: true, blank: false, n: d, sel: k === sel,
+        cls: [on.length ? 'has' : '', mine ? 'going' : '', k === TODAY ? 'today' : '', k < TODAY ? 'past' : ''].join(' '),
+        aria: wd + ' ' + d + ' ' + MN[cm] + (k === TODAY ? ', today' : '') + (on.length ? ', ' + on.length + (on.length === 1 ? ' event' : ' events') : '') + (mine ? ', you’re going' : ''),
+        pick: () => this.setState({ sel: k }) });
+    }
+    const [sy, sm, sd] = sel.split('-').map(Number);
+    const selDate = new Date(sy, sm - 1, sd);
+    const dayItems = items.filter((e) => e.date === sel);
+    const nextMine = items.find((e) => e.me && e.date > sel);
+    const cal = { title: MN[cm] + ' ' + cy, cells, atStart: s.month === 0, atEnd: s.month === MONTHS.length - 1,
+      prevOp: s.month === 0 ? 0.38 : 1, nextOp: s.month === MONTHS.length - 1 ? 0.38 : 1 };
+    const day = { items: dayItems, none: dayItems.length === 0,
+      title: (sel === TODAY ? 'Today, ' : '') + selDate.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long' }),
+      next: nextMine ? 'Your next: ' + nextMine.name + ', ' + new Date(nextMine.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) + '.' : '',
+      nextBtn: 'Go to ' + (nextMine ? new Date(nextMine.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : ''),
+      nextPick: nextMine ? () => { const i = MONTHS.findIndex(([y, m]) => nextMine.date.startsWith(iso(y, m, 1).slice(0, 7))); this.setState({ month: i, sel: nextMine.date }); const sc = document.querySelector('[data-cal]'); if (sc) sc.scrollTop = 0; } : null };
     return {
       themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
       filters, shown, pins: shown.filter((e) => e.x > 0),
@@ -161,9 +261,10 @@ class Component extends DCLogic {
       emptyAct: s.q ? () => this.setState({ q: '' }) : () => this.setState({ f: { dist: 0, date: 0, city: 0, diff: 0 } }),
       retry: () => { this.setState({ error: false, loading: true }); setTimeout(() => this.setState({ loading: false }), 1200); },
       resultText: shown.length + (shown.length === 1 ? ' event' : ' events') + ' · sample listings',
-      isMap, isList: !isMap,
-      mapBg: isMap ? 'var(--sf)' : 'transparent', mapSh: isMap ? '0 1px 3px rgba(0,0,0,.12)' : 'none',
-      listBg: !isMap ? 'var(--sf)' : 'transparent', listSh: !isMap ? '0 1px 3px rgba(0,0,0,.12)' : 'none',
+      isMap, isCal, isList: !isMap && !isCal, cal, day, weekdays: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+      showCal: () => this.setState({ view: 'cal' }),
+      prevMonth: () => { if (s.month > 0) this.setState({ month: s.month - 1, sel: null }); },
+      nextMonth: () => { if (s.month < MONTHS.length - 1) this.setState({ month: s.month + 1, sel: null }); },
       showMap: () => this.setState({ view: 'map' }), showList: () => this.setState({ view: 'list' }),
       clear: () => this.setState({ f: { dist: 0, date: 0, city: 0, diff: 0 } })
     };

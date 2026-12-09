@@ -7,7 +7,7 @@ This document is the source of truth for how Runloop looks and behaves. When cod
 - **Prototype:** [`prototype/`](../prototype/) (served on :4323), one clickable phone starting at onboarding.
 - **Visual doc with screenshots:** [`docs/index.html`](index.html) and [`docs/screens/`](screens/) (served on :4324).
 - **Case study:** a separate page, [`docs/case-study.html`](case-study.html): problem statement, goals and non-goals, users, assumptions to validate, information architecture (sitemap, navigation model, key flows), key decisions, how the design evolved, success metrics and next steps.
-- **Format:** mobile, 390 × 844, light and dark. 10 screens (102 states) plus dark variants.
+- **Format:** mobile, 390 × 844, light and dark. 11 screens (111 states) plus dark variants.
 
 > This file replaces the earlier CuraSaathi (medicine reminder) spec. All CuraSaathi work (spec review, research, briefs, prototype) is kept in [`archive/curasaathi/`](../archive/curasaathi/) and doesn't apply to Runloop.
 
@@ -127,7 +127,9 @@ Class names are from `support.js`.
 | **Badge** | `.md-badge.lg` | Notifications | Large badge with the count, error colour. |
 | **Filter chip** | `.md-chip` + `aria-pressed` | Map filters, Events filters, run time, who can join | 8 px corners, 40 px. Selected: secondary-container with a leading check. Over maps: `.elevated`. Events chips step through options with a dropdown arrow. |
 | **Assist / suggestion chip** | `.md-chip.assist`, `.md-chip` | "Did you mean" areas, chat quick replies | One tap does the thing; no check. |
-| **Segmented button** | `.md-seg` | List / Map on Events | 48 px, outlined; the selected segment gets secondary-container and a check. |
+| **Segmented button** | `.md-seg` (`.nocheck`) | List / Calendar / Map on Events | 48 px, outlined; the selected segment gets secondary-container (and a check, except on Events where three labels must fit). |
+| **Calendar** | `.cal`, `.cal-day` (Events) | Events | Month grid in an elevated card, like the Material date picker: title with previous/next icon buttons, weekday initials, 48 px day cells with 40 px circles. Dot = event or run; lime fill = you're going; 1 px ring = today; 2 px ink ring = selected. Legend underneath. |
+| **"You're going" tag** | `.going-tag` (Events) | Event cards, calendar day list | 24 px lime label with a check and what you entered. |
 | **Primary tabs** | `.md-tabs` | Runner profile, your profile, group runs | 48 px, equal widths, 3 px rounded indicator; sticky while scrolling. |
 | **Navigation bar** | `.md-nav` | Home, Runners, Events, Chats, Profile | Surface-container bar; the active destination has a 64×32 pill indicator in secondary-container behind its icon and a bold label. |
 | **Top app bar** | `.md-top` | Log in, onboarding steps, chat | 64 px, leading back-arrow icon button, title-large title. |
@@ -193,20 +195,35 @@ Photo, name, area, three stats (easy pace, usual run, runs per week), usual rout
 - Routes show general areas and distance, never a start point.
 - Badges reward consistency (group runs, early mornings), not only speed, so beginners can earn them too.
 
-### 5.5 Chat and invites
+### 5.5 Chats list
+
+What the Chats tab opens: a search bar, filter chips (All · Unread · Run invites · Groups) and one list of one-to-one and group-run chats, newest first. Each row shows avatar, name, last message, time and an unread count; a lime **RUN INVITE** label flags an invite still waiting for an answer. Tapping a row opens the chat; the chat's back arrow returns here. A **New chat** extended FAB opens the runners map.
+
+- The list comes first so people see everything waiting for them before picking one.
+- Group chats have rounded-square avatars, one-to-one chats round ones.
+- Unread rows use bold text and a count, not colour alone; each row's accessible name reads out sender, invite, last message, time and unread count.
+- "Say hi" on a runner's profile still opens that conversation directly.
+- Prototype states: all, unread only, searching, no chats yet, loading, offline. Every row opens the sample chat with Aasha.
+
+### 5.5a Chat and invites
 
 A one-to-one chat with a run invite you can answer inside the chat. Quick replies for the run itself: "Running late, 5 min", "I'm at the start", "Share my live run".
 
 - An invite is a structured card, not just text, so time, place and pace can't be misread.
 - "Invite" stays in the chat header, so a conversation can become a plan in one tap.
+- The back arrow goes up to the Chats list.
 
 ### 5.6 Events
 
-Search; filters for distance, date, city and difficulty; and a List/Map toggle. Each card shows the date, place, distances, difficulty, how many from the community are going, and the fee.
+Search; filters for distance, date, city and difficulty; and a **List / Calendar / Map** segmented button. Each list card shows the date, place, distances, difficulty, how many from the community are going, the fee, and a lime **"You're going"** tag (with the distance) on events you've entered.
+
+**Calendar view:** a month grid (December 2026 to March 2027 in the prototype, with previous/next). Dates with a race or group run get a dot; days you're going to are filled lime; today has a ring; the selected day has an ink ring. Tapping a day lists what's on underneath (time, place, "You're going" tag), and each item opens the event or the group run. An empty day says so and offers "Go to" your next one. It includes the group runs you've joined as well as races, and follows the same filters as the list.
 
 - Difficulty is written as a word, not shown by colour alone.
 - "31 from Runloop going" gives social proof without listing names.
 - If no events match, the screen offers a one-tap "Clear filters".
+- Going days are marked by fill and by the day's accessible name ("Sunday 20 December, 1 event, you're going"); a legend explains each mark.
+- Sample data: Ursha is going to the Ratna Park Winter 5K (20 Dec), the Kathmandu Valley Marathon half (21 Feb), and group runs on 10 Dec and 3 Jan.
 
 ### 5.7 Event detail
 

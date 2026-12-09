@@ -124,6 +124,14 @@ const SCREENS = [
     ['private', 'Edge cases', 'Private profile', 'Stats and routes are for connections only.'],
     ['blocked', 'Edge cases', 'Blocked', 'After blocking, with Unblock.']
   ] },
+  { f: 'Chats', name: 'Chats list', states: [
+    ['default', 'Main', 'All chats', 'What the Chats tab opens: conversations and group chats, newest first, with unread counts and pending run invites.'],
+    ['unread', 'Interactions', 'Unread only', 'The Unread filter chip is on.'],
+    ['search', 'Interactions', 'Searching', 'Typing a name narrows the list.'],
+    ['empty', 'Empty', 'No chats yet', 'A new runner. Points to finding runners nearby.'],
+    ['loading', 'Loading & errors', 'Loading', 'Skeleton rows while chats load.'],
+    ['offline', 'Loading & errors', 'Offline', 'Saved chats still show; new messages send later.']
+  ] },
   { f: 'Chat', name: 'Chat & invite', states: [
     ['default', 'Main', 'Invite waiting', 'Answer the run invite inside the chat.'],
     ['accepted', 'Main', 'Accepted', 'You said you’re in.'],
@@ -138,6 +146,8 @@ const SCREENS = [
   ] },
   { f: 'Events', name: 'Events', states: [
     ['default', 'Main', 'List', 'Upcoming events with filters.'],
+    ['calendar', 'Main', 'Calendar', 'Month view. Dates with events or runs have a dot; days you’re going are lime. Tap a day to see what’s on.'],
+    ['calendar-day', 'Main', 'Calendar, race day picked', 'February, with the marathon day selected and your entry shown below.'],
     ['map', 'Main', 'Map', 'Events as pins; far-away events listed at the edge.'],
     ['search', 'Main', 'Search results', 'Searching “pokhara”.'],
     ['no-results', 'Empty', 'No filter matches', 'Filters too narrow, with Clear filters.'],
