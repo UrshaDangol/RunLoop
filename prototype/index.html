@@ -74,6 +74,7 @@ const SCREENS = [
   { f: 'Login', name: 'Log in', states: [
     ['default', 'Main', 'Empty', 'Phone number or email, and password. Opened from “I already have an account”.'],
     ['filled', 'Main', 'Filled in', 'Ready to log in. The password is hidden.'],
+    ['autofill', 'Interactions', 'Filled in automatically', 'Tapping either empty field fills in the saved phone number and password, with a Clear link.'],
     ['show-password', 'Interactions', 'Password shown', 'Show/Hide lets people check what they typed.'],
     ['missing', 'Interactions', 'Missing details', 'Log in tapped with empty fields: errors next to each field.'],
     ['logging-in', 'Interactions', 'Logging in…', 'Spinner, can’t be tapped twice, then Home.'],

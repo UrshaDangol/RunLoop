@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runloop home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--ink3:#666666;--line:#D2D2CC;--hair:#E4E4DE;--acc:#C6F21C;--on:#1D1D1D;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#1D1D1D;--sf:#282828;--sf2:#333333;--ink:#F2F2F2;--mute:#C4C4C4;--ink3:#A0A0A0;--line:#444444;--hair:#333333;--blue:#86A6FF;--map:#252525;--road:#3A3A3A;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:var(--sf);color:var(--ink);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0 0 84px 0;overflow-y:auto;padding:56px 24px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:32px">
+
+  <header style="display:flex;flex-direction:column;gap:20px;margin-top:-8px">
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="GroupRun.dc.html" class="ib" aria-label="Start a group run"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></a>
+      <a href="Events.dc.html" class="ib" aria-label="Search runs and events"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></a>
+      <span style="flex:1"></span>
+      <button class="ib" aria-label="Notifications, 2 new">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg>
+        <span style="position:absolute;top:10px;right:11px;width:8px;height:8px;border-radius:4px;background:#E0391F;border:2px solid var(--sf)"></span>
+      </button>
+    </div>
+    <div>
+      <p style="margin:0;font-size:14px;font-weight:500;color:var(--ink3)">{{weather}}</p>
+      <h1 class="hd" style="margin:6px 0 0;font-size:34px;line-height:1.05">Morning, Ursha</h1>
+    </div>
+  </header>
+
+  <sc-if value="{{bn}}" hint-placeholder-val="{{ false }}">
+    <div class="bn {{bnKind}}" role="status" style="margin-top:-12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bnIcon}}"></path></svg><span><b>{{bnTitle}}</b> {{bnText}}</span></div>
+  </sc-if>
+
+  <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+  <div role="status" aria-label="Loading your home screen" style="display:flex;flex-direction:column;gap:32px">
+    <span class="sk" style="height:150px;border-radius:20px"></span>
+    <div style="display:flex;flex-direction:column;gap:12px"><span class="sk" style="height:22px;width:40%"></span>
+      <div style="border-radius:16px;background:var(--sf);padding:16px;display:flex;flex-direction:column;gap:20px">
+        <sc-for list="{{skel}}" as="k"><div style="display:flex;gap:16px;align-items:center"><span class="sk" style="width:44px;height:36px;border-radius:8px"></span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="sk" style="height:14px;width:70%"></span><span class="sk" style="height:12px;width:50%"></span></span><span class="sk" style="width:76px;height:44px;border-radius:22px"></span></div></sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+  <a href="Nearby.dc.html" style="display:flex;flex-direction:column;gap:20px;padding:22px 22px 20px;border-radius:20px;background:var(--acc);color:var(--on)">
+    <div>
+      <p class="hd" style="margin:0;font-size:28px;line-height:1.05">{{cardTitle}}</p>
+      <p style="margin:6px 0 0;font-size:16px;line-height:1.4">{{cardSub}}</p>
+    </div>
+    <div style="display:flex;align-items:center">
+      <sc-for list="{{faces}}" as="f" hint-placeholder-count="4">
+        <span style="width:30px;height:30px;border-radius:15px;border:2px solid #C6F21C;margin-right:-8px;background:{{f.c}};color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center">{{f.i}}</span>
+      </sc-for>
+      <span style="margin-left:18px;flex:1;font-size:14px;font-weight:600">{{cardNames}}</span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </div>
+  </a>
+
+  <sc-if value="{{showStart}}" hint-placeholder-val="{{ true }}">
+  <section aria-labelledby="start-h" style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <h2 id="start-h" class="hd" style="margin:0;font-size:22px">Get started</h2>
+      <span style="font-size:14px;font-weight:600;color:var(--mute)">{{doneCount}} of 4 done</span>
+    </div>
+    <div role="progressbar" aria-label="Getting started" aria-valuemin="0" aria-valuemax="4" aria-valuenow="{{doneCount}}" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">
+      <sc-for list="{{steps}}" as="t" hint-placeholder-count="4"><span style="height:4px;border-radius:2px;background:{{t.bar}}"></span></sc-for>
+    </div>
+    <div style="border-radius:16px;background:var(--sf);overflow:hidden">
+      <sc-for list="{{steps}}" as="t" hint-placeholder-count="4">
+        <a href="{{t.href}}" style="display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 16px;border-top:{{t.rule}}">
+          <span aria-hidden="true" style="width:26px;height:26px;border-radius:13px;border:1.5px solid {{t.ring}};background:{{t.fill}};display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1D1D1D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:{{t.tick}}"><path d="M5 12l5 5 9-10"></path></svg></span>
+          <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600;text-decoration:{{t.strike}};color:{{t.fg}}">{{t.name}}</span><span style="font-size:14px;color:var(--mute)">{{t.sub}}</span></span>
+          <span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{t.state}}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink3)"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <h2 class="hd" style="margin:0;font-size:22px">{{runsTitle}}</h2>
+      <a href="Nearby.dc.html" style="font-size:14px;font-weight:600;color:var(--mute);padding:12px 0 12px 12px;margin:-12px 0">See all</a>
+    </div>
+    <sc-if value="{{runsNote}}" hint-placeholder-val="{{ false }}"><p style="margin:-4px 0 0;font-size:14px;color:var(--mute)">{{runsNote}}</p></sc-if>
+    <sc-if value="{{noRuns}}" hint-placeholder-val="{{ false }}">
+      <div style="border-radius:16px;background:var(--sf)"><div class="empty">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+        <b>No runs near you today</b>
+        <p>Start one and runners nearby at your pace can join. Tomorrow has 3 runs so far.</p>
+        <a href="GroupRun.dc.html" class="pill line">Start a group run</a>
+      </div></div>
+    </sc-if>
+    <sc-if value="{{hasRuns}}" hint-placeholder-val="{{ true }}">
+    <div style="border-radius:16px;background:var(--sf);overflow:hidden">
+      <sc-for list="{{runs}}" as="r" hint-placeholder-count="2">
+        <article style="display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-top:{{r.rule}}">
+          <div style="width:44px;flex:none">
+            <span class="hd" style="display:block;font-size:22px;line-height:1">{{r.time}}</span>
+            <span style="font-size:12px;font-weight:600;color:var(--ink3)">{{r.ampm}}</span>
+          </div>
+          <div style="flex:1;min-width:0">
+            <h3 style="margin:0;font-size:16px;font-weight:600;line-height:1.3">{{r.name}}</h3>
+            <p style="margin:3px 0 0;font-size:14px;color:var(--mute)">{{r.meta}}</p>
+            <sc-if value="{{r.joined}}"><button onClick="{{r.leave}}" style="margin:2px 0 -10px;min-height:32px;padding:0;border:0;background:transparent;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px">Can’t make it?</button></sc-if>
+          </div>
+          <button onClick="{{r.join}}" aria-disabled="{{r.off}}" aria-label="{{r.aria}}" style="height:44px;min-width:76px;padding:0 14px;border-radius:22px;border:1px solid {{r.bd}};background:{{r.bg}};color:{{r.fg}};font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;opacity:{{r.op}};cursor:{{r.cur}}"><sc-if value="{{r.busy}}"><span class="spin" style="width:14px;height:14px;border-width:2px"></span></sc-if><sc-if value="{{r.joined}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>{{r.label}}</button>
+        </article>
+      </sc-for>
+    </div>
+    </sc-if>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:baseline;justify-content:space-between">
+      <h2 class="hd" style="margin:0;font-size:22px">Coming up</h2>
+      <a href="Events.dc.html" style="font-size:14px;font-weight:600;color:var(--mute);padding:12px 0 12px 12px;margin:-12px 0">All events</a>
+    </div>
+    <div style="border-radius:16px;background:var(--sf);overflow:hidden">
+      <sc-for list="{{events}}" as="e" hint-placeholder-count="2">
+        <a href="Event.dc.html" style="display:flex;align-items:center;gap:16px;padding:16px 16px 16px 18px;border-top:{{e.rule}}">
+          <div style="width:44px;flex:none">
+            <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink3)">{{e.mon}}</span>
+            <span class="hd" style="display:block;font-size:22px;line-height:1">{{e.day}}</span>
+          </div>
+          <div style="flex:1;min-width:0">
+            <p style="margin:0;font-size:16px;font-weight:600">{{e.name}}</p>
+            <p style="margin:3px 0 0;font-size:14px;color:var(--mute)">{{e.meta}}</p>
+          </div>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink3)"><path d="M9 6l6 6-6 6"></path></svg>
+        </a>
+      </sc-for>
+    </div>
+  </section>
+  </sc-if>
+</div>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+  <div class="toast" role="alert"><span style="flex:1">{{toast}}</span><button onClick="{{retry}}">Try again</button></div>
+</sc-if>
+<sc-if value="{{leftToast}}" hint-placeholder-val="{{ false }}">
+  <div class="toast" role="status"><span style="flex:1">{{leftToast}}</span><button onClick="{{undoLeave}}">Undo</button></div>
+</sc-if>
+
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:8px 8px 22px;background:var(--bg);border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+  <a href="Home.dc.html" aria-current="page" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink)"><span style="position:absolute;top:-8px;left:50%;width:20px;height:2px;margin-left:-10px;border-radius:1px;background:var(--ink)"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
+  <a href="Nearby.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Runners</a>
+  <a href="Events.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Events</a>
+  <a href="Chat.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Chats</a>
+  <a href="Settings.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = props.state || 'default';
+    this.mode = st;
+    this.state = { joined: st === 'returning' ? { a: true } : {}, busy: st === 'joining' ? 'a' : null, failed: st === 'join-failed' ? 'b' : null, loading: st === 'loading' };
+  }
+  renderVals() {
+    const STEPS = [
+      { name: 'Set your pace and area', sub: 'Easy pace 5:30–6:00 · Lazimpat', href: 'Settings.dc.html', done: true },
+      { name: 'Say hi to a runner', sub: '12 runners at your pace nearby', href: 'Nearby.dc.html', done: false },
+      { name: 'Join your first group run', sub: 'Two runs near you today', href: 'GroupRun.dc.html', done: false },
+      { name: 'Add a safety contact', sub: 'They see your live run if you want', href: 'Settings.dc.html', done: false }
+    ];
+    const m = this.mode, s = this.state, kid = m === 'under18', off = m === 'offline';
+    const RUNS = kid ? [
+      { id: 'a', time: '7:00', ampm: 'AM', name: 'Youth 5K, Tundikhel', meta: 'Sat · 5 km · adult leader · 1.4 km' },
+      { id: 'b', time: '4:30', ampm: 'PM', name: 'School track session', meta: '3 km · coach-led · 0.9 km' }
+    ] : [
+      { id: 'a', time: '6:00', ampm: 'PM', name: 'Ratna Park easy loop', meta: '5 km · 6:30/km · 1.2 km' },
+      { id: 'b', time: '6:30', ampm: 'PM', name: 'Ring Road tempo', meta: m === 'run-full' ? '10 km · 5:15/km · 10 of 10 going' : '10 km · 5:15/km · 2.4 km' }
+    ];
+    const runs = (m === 'no-runs' ? [] : RUNS).map((r, n) => {
+      const j = !!s.joined[r.id], busy = s.busy === r.id, full = m === 'run-full' && r.id === 'b' && !j;
+      const label = busy ? 'Joining' : j ? 'Going' : full ? 'Waitlist' : 'Join';
+      return { ...r, joined: j, busy, label, off: off || busy || j, op: off && !j ? 0.45 : 1, cur: off || busy || j ? 'default' : 'pointer',
+        aria: (j ? 'Going to ' + r.name + '. Joined' : full ? 'Full. Join the waitlist for ' + r.name : 'Join ' + r.name),
+        bg: j ? 'var(--sf2)' : 'transparent', fg: 'var(--ink)', bd: j ? 'transparent' : 'var(--line)', rule: n ? '1px solid var(--hair)' : '0',
+        leave: () => this.setState({ joined: { ...s.joined, [r.id]: false }, left: r.id }),
+        join: () => {
+          if (off || busy || j) return;
+          this.setState({ busy: r.id, failed: null });
+          setTimeout(() => this.setState({ busy: null, joined: { ...this.state.joined, [r.id]: true } }), 900);
+        } };
+    });
+    const OFFI = 'M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18';
+    const BN = {
+      offline: ['warn', 'You’re offline.', 'Showing runs saved at 6:12 AM. You can join again when you’re back online.', OFFI],
+      'bad-air': ['warn', 'Unhealthy air today (AQI 182).', 'Consider a shorter, easier run or training indoors. Masks help on busy roads.', 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7']
+    }[m];
+    const failRun = RUNS.find((r) => r.id === s.failed);
+    const leftRun = RUNS.find((r) => r.id === s.left);
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      faces: [
+        { i: 'AG', c: '#3E4C6D' }, { i: 'BS', c: '#6E5A7E' }, { i: 'PS', c: '#4E6E60' }, { i: 'RM', c: '#8C5A45' }
+      ],
+      runs,
+      showStart: !s.loading && ['default', 'offline', 'bad-air', 'under18'].includes(m),
+      loading: s.loading, ready: !s.loading, skel: [1, 2],
+      weather: m === 'bad-air' ? 'Tuesday · Lazimpat · 14°C, haze · AQI 182' : 'Tuesday · Lazimpat · 16°C, clear · AQI 88',
+      bn: !!BN, bnKind: BN ? BN[0] : '', bnTitle: BN ? BN[1] : '', bnText: BN ? BN[2] : '', bnIcon: BN ? BN[3] : '',
+      cardTitle: kid ? 'Find a youth running group' : 'Find a running partner',
+      cardSub: kid ? '4 youth groups near you, each with an adult leader' : '12 runners at your pace within 3 km',
+      cardNames: kid ? 'Tundikhel, Lazimpat +2' : 'Aasha, Bibek +10',
+      runsTitle: kid ? 'Youth runs this week' : 'Runs today',
+      runsNote: kid ? 'Only youth runs and runs your guardian has approved.' : '',
+      noRuns: m === 'no-runs', hasRuns: m !== 'no-runs',
+      toast: failRun ? 'Couldn’t join ' + failRun.name + '. Check your connection.' : '',
+      leftToast: leftRun ? 'You left ' + leftRun.name + '. The host has been told.' : '',
+      undoLeave: () => this.setState({ joined: { ...s.joined, [s.left]: true }, left: null }),
+      retry: () => { const id = s.failed; this.setState({ failed: null, busy: id }); setTimeout(() => this.setState({ busy: null, joined: { ...this.state.joined, [id]: true } }), 900); },
+      doneCount: (kid ? STEPS.map((t, i) => i < 2) : STEPS.map((t) => t.done)).filter(Boolean).length,
+      steps: (kid ? STEPS.map((t, i) => i === 1 ? { ...t, name: 'Get your guardian’s OK', sub: 'Maya Dangol agreed on 8 Dec', done: true } : t) : STEPS).map((t, n) => ({ ...t, rule: n ? '1px solid var(--hair)' : '0',
+        bar: t.done ? 'var(--ink)' : 'var(--line)', ring: t.done ? '#C6F21C' : 'var(--line)', fill: t.done ? '#C6F21C' : 'transparent',
+        tick: t.done ? 1 : 0, fg: t.done ? 'var(--mute)' : 'var(--ink)', strike: 'none', state: t.done ? 'Done' : 'Not done' })),
+      events: [
+        { mon: 'JAN', day: '10', name: 'Phulchoki Hill Climb', meta: 'Trail 15K · Godawari', rule: '0' },
+        { mon: 'FEB', day: '21', name: 'Kathmandu Valley Marathon', meta: '42K · 21K · 10K · Narayanhiti', rule: '1px solid var(--hair)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

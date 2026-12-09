@@ -19,6 +19,8 @@
   nav b{font-family:'Barlow Semi Condensed',sans-serif;font-size:22px;margin-bottom:12px}
   nav a{text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;color:var(--mute)}
   nav a:hover{background:var(--sf2);color:var(--ink)}
+  nav a.sep{margin-top:14px;position:relative}
+  nav a.sep::before{content:"";position:absolute;left:0;right:0;top:-8px;border-top:1px solid var(--line)}
   main{padding:40px 0 120px;min-width:0}
   section{padding:40px 0;border-top:1.5px solid var(--line)}
   .lede{font-size:21px;max-width:760px;margin:16px 0 0}
@@ -66,6 +68,7 @@
   <a href="#privacy">Privacy &amp; safety</a>
   <a href="#content">Content &amp; data</a>
   <a href="#open">Open questions</a>
+  <a class="sep" href="case-study.html">Case study →</a>
 </nav>
 <main>
   <header id="overview">
@@ -115,7 +118,7 @@
     <h2>Principles</h2>
     <div class="grid2">
       <div class="box"><h3>Readable in sunlight</h3><p>Near-black ink on off-white, with one accent colour. Numbers use heavy, condensed type. Colour never carries meaning on its own.</p></div>
-      <div class="box"><h3>One hand, mid-run</h3><p>Every target is at least 44px. Main actions are 52–60px and sit in the lower half of the screen. Chat quick replies mean no typing while running.</p></div>
+      <div class="box"><h3>One hand, mid-run</h3><p>Every target is at least 48px, the Material minimum. Main actions are 56px Material buttons in the lower half of the screen. Chat quick replies mean no typing while running.</p></div>
       <div class="box"><h3>Private by default</h3><p>The map shows neighbourhoods, never exact spots. Location sharing has three plain choices. Safety features are on the profile screen, not hidden in a submenu.</p></div>
       <div class="box"><h3>Only running</h3><p>Every screen and every post is about running. If something isn't helping someone run, find a buddy or join an event, it doesn't belong in the app.</p></div>
       <div class="box"><h3>Works for every age</h3><p>Large text and big targets by default, plain words, no gestures you have to discover. Paces include walk-run, so no one is too slow to join.</p></div>
@@ -125,83 +128,84 @@
 
   <section id="system">
     <h2>Design system</h2>
-    <h3>Type</h3>
-    <p>Barlow Semi Condensed 700 for headings, stats and dates. Barlow 500 for body text and labels. Use only these sizes:</p>
+    <p><b>Runloop is built with Material Design 3 components</b> (since 9 December 2026). Every control is a Material component, with its anatomy, states and sizes: buttons, icon buttons, FAB, chips, segmented buttons, tabs, cards, lists, text fields, radios, switches, the navigation bar, top app bar, progress, snackbar, bottom sheet and dialog. The Runloop brand sits on top of that: lime, near-black ink and Barlow are mapped onto Material's colour roles and type scale. The whole layer lives in <code>prototype/support.js</code>, so every screen shares one source.</p>
+
+    <h3>Type: the Material scale in Barlow</h3>
+    <p>Barlow Semi Condensed 700 for display, headline and title roles; Barlow 500 for body; Barlow 600 for labels.</p>
     <table style="margin:12px 0 28px">
-      <tr><th>Size</th><th>Use</th><th>Sample</th></tr>
-      <tr><td>44</td><td>Onboarding headline</td><td class="samp" style="font-size:44px">Find your people.</td></tr>
-      <tr><td>34</td><td>Screen titles (profile, event)</td><td class="samp" style="font-size:34px">Kathmandu Valley Marathon</td></tr>
-      <tr><td>28</td><td>Screen titles, big stats and dates</td><td class="samp" style="font-size:28px">5:40 /km</td></tr>
-      <tr><td>22</td><td>Section headings, card stats</td><td class="samp" style="font-size:22px">Runs near you today</td></tr>
-      <tr><td>18</td><td>Emphasised body text, list titles</td><td style="font-size:18px;font-weight:700">Ratna Park easy loop</td></tr>
-      <tr><td>16</td><td>Body text, buttons</td><td style="font-size:16px">Meet at the Bhrikuti Mandap gate</td></tr>
-      <tr><td>14</td><td>Secondary text, chips, tab labels</td><td style="font-size:14px">1.2 km away · 14 going</td></tr>
-      <tr><td>12</td><td>Captions and small print only (minimum)</td><td style="font-size:12px">Sample data</td></tr>
+      <tr><th>Size</th><th>M3 role</th><th>Use</th><th>Sample</th></tr>
+      <tr><td>44</td><td>Display medium</td><td>Onboarding headline</td><td class="samp" style="font-size:44px">Find your people.</td></tr>
+      <tr><td>34</td><td>Display small</td><td>Screen titles (profile, event)</td><td class="samp" style="font-size:34px">Kathmandu Valley Marathon</td></tr>
+      <tr><td>28</td><td>Headline medium</td><td>Big stats and dates</td><td class="samp" style="font-size:28px">5:40 /km</td></tr>
+      <tr><td>24</td><td>Headline small</td><td>Dialog titles</td><td class="samp" style="font-size:24px">Block Aasha?</td></tr>
+      <tr><td>22</td><td>Title large</td><td>Section headings, top app bar titles</td><td class="samp" style="font-size:22px">Runs near you today</td></tr>
+      <tr><td>16</td><td>Title medium / body large</td><td>List headlines (600), body text, text fields</td><td style="font-size:16px">Meet at the Bhrikuti Mandap gate</td></tr>
+      <tr><td>14–15</td><td>Label large / body medium</td><td>Buttons, chips, tabs, supporting text</td><td style="font-size:14px">1.2 km away · 14 going</td></tr>
+      <tr><td>12</td><td>Label medium / body small</td><td>Navigation labels, field labels, captions (the minimum)</td><td style="font-size:12px">Sample data</td></tr>
     </table>
 
-    <h3>Colour</h3>
-    <p>Colours are assigned by <b>importance</b>. The more a piece of the screen matters, the higher its contrast. There is one black (<code>#1D1D1D</code>) and one accent (lime). Lime is only ever a <b>fill</b> with black text on it, never text or a thin line.</p>
+    <h3>Colour: Material roles built from the Runloop palette</h3>
+    <p>Lime is the Material <b>primary</b> colour, and it is only ever a <b>fill</b> with ink on it (filled buttons, FAB, switch track). Lime fails 3:1 as a line or text on light surfaces, so wherever Material would draw primary as text, an icon, a focus ring or a progress line, Runloop uses <b>on-surface</b> ink instead. Selection (navigation indicator, selected chips, segmented buttons, tonal buttons) uses a quiet green-grey <b>secondary container</b>, so lime stays reserved for the main action.</p>
     <table style="margin:12px 0 16px">
-      <tr><th>Level</th><th>Token</th><th>Light</th><th>Dark</th><th>Use</th><th>Contrast</th></tr>
-      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Actions</td></tr>
-      <tr><td>1 · Primary</td><td><code>--acc</code> + <code>--on</code></td><td><span class="sw" style="background:#C6F21C"></span>lime / #1D1D1D</td><td><span class="sw" style="background:#C6F21C"></span>same</td><td>One main action per area: Invite to run, Register, Post run. Also selected chips and the active tab</td><td>12.9:1</td></tr>
-      <tr><td>2 · Secondary</td><td><code>--ink</code> outline</td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td><span class="sw" style="background:#F2F2F2"></span>#F2F2F2</td><td>The alternative action: Say hi, Join, Can't make it</td><td>&ge;13:1</td></tr>
-      <tr><td>3 · Tertiary</td><td>text link</td><td colspan="2">same as the text colour, no box</td><td>Change, See all, I already have an account</td><td>&ge;13:1</td></tr>
-      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Text</td></tr>
-      <tr><td>1 · Primary</td><td><code>--ink</code></td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td><span class="sw" style="background:#F2F2F2"></span>#F2F2F2</td><td>Headings, names, numbers, button labels</td><td>13.9–16.9:1</td></tr>
-      <tr><td>2 · Secondary</td><td><code>--mute</code></td><td><span class="sw" style="background:#4A4A4A"></span>#4A4A4A</td><td><span class="sw" style="background:#C4C4C4"></span>#C4C4C4</td><td>Supporting lines: place, distance, descriptions</td><td>7.2–9.7:1</td></tr>
-      <tr><td>3 · Tertiary</td><td><code>--ink3</code></td><td><span class="sw" style="background:#666666"></span>#666666</td><td><span class="sw" style="background:#A0A0A0"></span>#A0A0A0</td><td>12px captions, stat labels, map labels, sample-data notes. Never on lime</td><td>4.7–6.4:1</td></tr>
-      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Surfaces (back to front)</td></tr>
-      <tr><td>0 · Page</td><td><code>--bg</code></td><td><span class="sw" style="background:#F3F4EF"></span>#F3F4EF</td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td>Screen background</td><td></td></tr>
-      <tr><td>1 · Card</td><td><code>--sf</code></td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#282828"></span>#282828</td><td>Cards, sheets, the tab bar</td><td></td></tr>
-      <tr><td>2 · Inset</td><td><code>--sf2</code></td><td><span class="sw" style="background:#E8EAE3"></span>#E8EAE3</td><td><span class="sw" style="background:#333333"></span>#333333</td><td>Stat tiles, tags, date blocks inside cards</td><td></td></tr>
-      <tr><td>Edge</td><td><code>--line</code></td><td><span class="sw" style="background:#D2D2CC"></span>#D2D2CC</td><td><span class="sw" style="background:#444444"></span>#444444</td><td>Outlines on buttons, chips and inputs</td><td></td></tr>
-      <tr><td>Hairline</td><td><code>--hair</code></td><td><span class="sw" style="background:#E4E4DE"></span>#E4E4DE</td><td><span class="sw" style="background:#333333"></span>#333333</td><td>Dividers inside grouped lists, the tab bar edge. Cards themselves have no border</td><td></td></tr>
-      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Information (not actions)</td></tr>
-      <tr><td>Route</td><td><code>--blue</code></td><td><span class="sw" style="background:#1F4FE0"></span>#1F4FE0</td><td><span class="sw" style="background:#86A6FF"></span>#86A6FF</td><td>Routes and "you are here". Never used for buttons</td><td></td></tr>
-      <tr><td>Map</td><td><code>--m-*</code></td><td><span class="sw" style="background:#EEECE7"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#FADF8E"></span><span class="sw" style="background:#A6D0EF"></span><span class="sw" style="background:#C7E4BE"></span></td><td><span class="sw" style="background:#202226"></span><span class="sw" style="background:#3A3F46"></span><span class="sw" style="background:#6B5A2F"></span><span class="sw" style="background:#1A2C42"></span><span class="sw" style="background:#1D3125"></span></td><td>Land, streets, ring road, water, parks. See <a href="#maps">Maps</a></td><td></td></tr>
-      <tr><td>Warning</td><td><code>.bn.warn</code></td><td><span class="sw" style="background:#FFE2B8"></span>#FFE2B8</td><td><span class="sw" style="background:#4A3B1C"></span>#4A3B1C</td><td>Offline, unhealthy air, date changed, missing safety contact</td><td>&ge;12:1</td></tr>
-      <tr><td>Error</td><td><code>.bn.err</code> / <code>.fielderr</code></td><td><span class="sw" style="background:#FAD4CC"></span><span class="sw" style="background:#B3261E"></span></td><td><span class="sw" style="background:#4D2620"></span><span class="sw" style="background:#FF9A8A"></span></td><td>Cancelled events, field errors, failed messages, Block</td><td>&ge;4.5:1</td></tr>
+      <tr><th>Role</th><th>Token</th><th>Light</th><th>Dark</th><th>Use</th></tr>
+      <tr><td>Primary</td><td><code>--md-primary</code> / <code>on-primary</code></td><td><span class="sw" style="background:#C6F21C"></span>#C6F21C / #1D1D1D</td><td><span class="sw" style="background:#C6F21C"></span>same</td><td>Filled button, FAB, switch track. One main action per area. 12.9:1</td></tr>
+      <tr><td>Primary container</td><td><code>--md-primary-container</code></td><td><span class="sw" style="background:#E6F7A6"></span>#E6F7A6</td><td><span class="sw" style="background:#3D4A10"></span>#3D4A10</td><td>Autofilled fields</td></tr>
+      <tr><td>Secondary container</td><td><code>--md-secondary-container</code></td><td><span class="sw" style="background:#E2E6D6"></span>#E2E6D6</td><td><span class="sw" style="background:#3A3F2E"></span>#3A3F2E</td><td>Navigation indicator, selected chips and segments, tonal buttons, toggled icon buttons</td></tr>
+      <tr><td>Surface</td><td><code>--md-surface</code></td><td><span class="sw" style="background:#F3F4EF"></span>#F3F4EF</td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td>Screen background</td></tr>
+      <tr><td>Card</td><td><code>--md-card</code></td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#282828"></span>#282828</td><td>Elevated cards and lists</td></tr>
+      <tr><td>Surface containers</td><td><code>--md-surface-low … highest</code></td><td><span class="sw" style="background:#EEF0E9"></span><span class="sw" style="background:#E8EAE3"></span><span class="sw" style="background:#E2E4DC"></span><span class="sw" style="background:#DCDED6"></span></td><td><span class="sw" style="background:#232323"></span><span class="sw" style="background:#282828"></span><span class="sw" style="background:#333333"></span><span class="sw" style="background:#3D3D3D"></span></td><td>Sheets (low), navigation bar and chat header (container), search bar and dialogs (high), filled cards (highest)</td></tr>
+      <tr><td>On surface</td><td><code>--md-on-surface</code></td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td><span class="sw" style="background:#F2F2F2"></span>#F2F2F2</td><td>Text, icons, focus rings, outlined and text button labels, active tab</td></tr>
+      <tr><td>On surface variant</td><td><code>--md-on-surface-variant</code></td><td><span class="sw" style="background:#4A4A4A"></span>#4A4A4A</td><td><span class="sw" style="background:#C4C4C4"></span>#C4C4C4</td><td>Supporting text, inactive navigation and tabs. 7.2–9.7:1</td></tr>
+      <tr><td>Outline</td><td><code>--md-outline</code></td><td><span class="sw" style="background:#75786E"></span>#75786E</td><td><span class="sw" style="background:#8E9186"></span>#8E9186</td><td>Outlined buttons, text fields, segmented buttons (≥3:1)</td></tr>
+      <tr><td>Outline variant</td><td><code>--md-outline-variant</code></td><td><span class="sw" style="background:#D2D2CC"></span>#D2D2CC</td><td><span class="sw" style="background:#444444"></span>#444444</td><td>Chips, dividers inside lists</td></tr>
+      <tr><td>Inverse</td><td><code>--md-inverse-surface</code></td><td><span class="sw" style="background:#2F312B"></span>#2F312B</td><td><span class="sw" style="background:#E6E7E0"></span>#E6E7E0</td><td>Snackbars; their action uses inverse-primary (lime on dark)</td></tr>
+      <tr><td>Error</td><td><code>--md-error</code> / <code>error-container</code></td><td><span class="sw" style="background:#B3261E"></span><span class="sw" style="background:#F9DEDC"></span></td><td><span class="sw" style="background:#FFB4AB"></span><span class="sw" style="background:#93000A"></span></td><td>Field errors, failed messages, Block, cancelled events</td></tr>
+      <tr><td>Route</td><td><code>--blue</code></td><td><span class="sw" style="background:#1F4FE0"></span>#1F4FE0</td><td><span class="sw" style="background:#86A6FF"></span>#86A6FF</td><td>Routes and "you are here" on maps. Never used for buttons</td></tr>
+      <tr><td>Warning</td><td><code>.bn.warn</code></td><td><span class="sw" style="background:#FFE2B8"></span>#FFE2B8</td><td><span class="sw" style="background:#4A3B1C"></span>#4A3B1C</td><td>Offline, unhealthy air, missing safety contact (Runloop addition; Material has no warning role)</td></tr>
     </table>
-    <p>Contrast figures are WCAG ratios measured against every surface the colour sits on. All text passes AA (4.5:1) at its size.</p>
-    <p class="note"><b>Still open:</b> the "Higher contrast" button in the prototype previews a white background with darker secondary text (#3D3D3D) and borders, for very bright sun. The off-white background and lime haven't changed.</p>
+    <p>Map colours are listed under <a href="#maps">Maps</a>. Contrast figures are WCAG ratios; all text passes AA (4.5:1) at its size.</p>
+    <p class="note"><b>Still open:</b> the "Higher contrast" button in the prototype previews a white background with darker secondary text (#3D3D3D) and borders, for very bright sun.</p>
 
-    <h3 style="margin-top:28px">Spacing, shape and touch</h3>
+    <h3 style="margin-top:28px">Shape, elevation, states and touch</h3>
     <div class="grid4">
-      <div class="box"><div class="num">24</div><p>Side margin in px. Sections are 28–32px apart. Spacing steps: 4 / 8 / 12 / 16 / 24 / 32.</p></div>
-      <div class="box"><div class="num">16 / pill</div><p>Corner radius: 16px on cards and grouped lists; every button and chip is a full pill.</p></div>
-      <div class="box"><div class="num">44+</div><p>Minimum tap target in px. Main buttons are 52–60px.</p></div>
-      <div class="box"><div class="num">1</div><p>Border width in px, everywhere. Cards are separated by colour, not outlines.</p></div>
+      <div class="box"><div class="num">4·8·12·16·28</div><p>Material corner scale: text fields 4, chips 8, cards and lists 12, FAB 16, sheets and dialogs 28. Buttons, icon buttons and the search bar are fully round.</p></div>
+      <div class="box"><div class="num">48</div><p>Minimum target in px (Material). Buttons are 48px; main actions use the 56px size. Chips are 40px.</p></div>
+      <div class="box"><div class="num">0–3</div><p>Material elevation: cards and lists level 1, FAB and dialogs level 3. Filled cards and sheets sit flat.</p></div>
+      <div class="box"><div class="num">8 / 10%</div><p>State layers: every control shows an 8% overlay on hover and 10% when pressed, plus a 3px ink focus ring.</p></div>
     </div>
-    <p style="margin-top:16px">Icons are 22px line icons with a 1.6–1.9px stroke, always next to a text label in navigation. UI text is semibold (600); bold is kept for the display face.</p>
+    <p style="margin-top:16px">Side margin 24px; spacing steps 4 / 8 / 12 / 16 / 24 / 32. Icons are 24px line icons with a 1.9–2px stroke, matching Material Symbols Outlined; navigation icons always have a text label.</p>
   </section>
 
   <section id="components">
-    <h2>Components</h2>
+    <h2>Components (Material 3)</h2>
     <table>
-      <tr><th>Component</th><th>Rules</th></tr>
-      <tr><td><b>Main button</b></td><td>Lime fill, ink label, 52–60px tall. At most one per screen area ("Invite to run", "Register", "Post run").</td></tr>
-      <tr><td><b>Secondary button</b></td><td>1px grey outline pill, no fill ("Say hi", "Join", "Invite").</td></tr>
-      <tr><td><b>Done status ("Going")</b></td><td>After joining, the button turns into a status you can't tap: a soft grey pill with a check mark and "Going" (or "You're going") in full-contrast ink. It isn't faded, so it doesn't look unavailable, and it can't be tapped by accident. Screen readers hear "Going to Ratna Park easy loop. Joined, dimmed". Leaving is a separate underlined link, "Can't make it?", which confirms with a toast and Undo and tells the host.</td></tr>
-      <tr><td><b>Filter chip</b></td><td>40px pill. Off: no fill, grey outline, grey text. On: white fill, 1px ink outline, ink text. On the events screen, tapping a chip steps through its options.</td></tr>
-      <tr><td><b>Segmented toggle</b></td><td>Map/List only. The selected side is a white pill with a soft shadow on a grey track.</td></tr>
-      <tr><td><b>Underline tabs</b></td><td>For sections of one screen: Overview / Routes / Events on a runner profile, Progress / Privacy &amp; safety on your own profile, Join / Create on group runs. Full-width row of equal tabs, 52px tall; the active tab is ink with a 2px ink underline, the others tertiary grey. The row sticks to the top while scrolling.</td></tr>
-      <tr><td><b>Round icon button</b></td><td>44px white circle, no border, one 22px icon and an accessible name. Sits in the top bar (start a group run, search, notifications, settings) and floats over maps with a soft shadow (back, save, share). Used only for actions people already recognise from other apps; anything less familiar keeps a text label.</td></tr>
-      <tr><td><b>Bottom sheet</b></td><td>On screens led by a map (event detail), the content sits on a sheet with 24px top corners and a grabber, overlapping the map by 28px.</td></tr>
-      <tr><td><b>Stat grid</b></td><td>Small secondary label above a large 28px number, centred, in two or three columns, with no boxes or dividers. Used for event facts, runner stats and weekly progress.</td></tr>
-      <tr><td><b>Profile header</b></td><td>88px avatar beside the name and area, a counts line ("23 running buddies · 12 group runs"), then two equal pill buttons. On someone else's profile the second is the lime "Invite to run".</td></tr>
-      <tr><td><b>Checklist</b></td><td>"Get started" on Home for new runners: a segmented progress bar (one segment per step) above a grouped list. Done steps get a lime tick and stay visible; every step links to where it's done.</td></tr>
-      <tr><td><b>Tab bar</b></td><td>5 labelled tabs: Home, Runners, Events, Chats, Profile. The active tab is ink with a short bar above it; the others are tertiary grey. No fill.</td>
-      <tr><td><b>Grouped list</b></td><td>One white card with 16px corners holding rows split by hairlines: runs, events, routes, runners, settings. Replaces separate bordered cards. Dates and times sit in a fixed 44px column as plain text, not in a box.</td></tr></tr>
-      <tr><td><b>Runner pin</b></td><td>48px initials circle with a white ring and a small pointer underneath, so it points at its area like a map marker. The selected pin is 60px with a lime ring and opens a preview sheet.</td></tr>
-      <tr><td><b>Event pin</b></td><td>Ink teardrop marker with a lime centre, with the event's short name and date beside it in text with a halo.</td></tr>
-      <tr><td><b>Banner</b></td><td>Icon plus one or two plain sentences, bold lead-in. Neutral (grey), warning (amber) or error (red). Never colour alone: the words say what happened and what still works.</td></tr>
-      <tr><td><b>Skeleton</b></td><td>Grey blocks in the shape of the content that is loading, with a soft shimmer that stops when the phone asks for reduced motion.</td></tr>
-      <tr><td><b>Toast</b></td><td>Ink bar above the tab bar for results of an action, with one lime action (Undo, Try again). Disappears after a few seconds.</td></tr>
-      <tr><td><b>Empty state</b></td><td>Round icon, a one-line title that says what's missing, one sentence on why or what to do, and one button.</td></tr>
-      <tr><td><b>Sheet and dialog</b></td><td>Menus open as a bottom sheet with a grabber. Destructive actions (Block) ask first in a centred dialog with a red button and say exactly what will happen.</td></tr>
-      <tr><td><b>Date block</b></td><td>Month abbreviation above a large day number. Used for events and run times in every list.</td></tr>
-      <tr><td><b>Invite card</b></td><td>An item in the chat: route preview, time, meeting point, pace, and "I'm in" / "Can't make it". After answering it shows the choice and a "Change" link.</td></tr>
+      <tr><th>Component</th><th>Where</th><th>Rules</th></tr>
+      <tr><td><b>Filled button</b></td><td>Get started, Log in, Invite to run, Register, Post run, Join this run</td><td>Lime fill, ink label. 56px (<code>.md-btn.filled.lg</code>) for the main action at the bottom of a screen, 48px inside cards. One per area.</td></tr>
+      <tr><td><b>Outlined button</b></td><td>Say hi, I already have an account, one-time code, Edit profile</td><td>1px outline, ink label. The alternative to the filled button next to it.</td></tr>
+      <tr><td><b>Tonal button</b></td><td>Use my current location, Going / You're going, List ↔ Map on the runners map</td><td>Secondary-container fill. Also the "done" state after joining: full-contrast ink with a check, never faded. Leaving is a separate text button ("Can't make it?") that confirms with a snackbar and Undo.</td></tr>
+      <tr><td><b>Text button</b></td><td>See all, Forgot password?, Create an account, Change, Clear</td><td>No container; underlined ink label so it reads as a link outdoors. Still 48px tall (40px for the small size).</td></tr>
+      <tr><td><b>Icon button</b></td><td>Back, search, notifications, settings, share, save, close</td><td>48px. Tonal in top bars, "surface" (card colour with level 1 shadow) over maps, standard (no fill) in app bars. Toggles (save, follow) switch to secondary-container when on. Always has an accessible name.</td></tr>
+      <tr><td><b>FAB</b></td><td>Show my location (map)</td><td>Small surface FAB, 48px with 16px corners, level 3 shadow.</td></tr>
+      <tr><td><b>Badge</b></td><td>Notifications</td><td>Large badge with the count, error colour.</td></tr>
+      <tr><td><b>Filter chip</b></td><td>Runners map filters, Events filters, run time, who can join</td><td>8px corners, 40px. Selected: secondary-container with a leading check. Over maps they are elevated chips. Events chips step through options and show a dropdown arrow.</td></tr>
+      <tr><td><b>Assist / suggestion chip</b></td><td>"Did you mean" areas, chat quick replies</td><td>Outlined, no check. One tap does the thing.</td></tr>
+      <tr><td><b>Segmented button</b></td><td>List / Map on Events</td><td>48px, outlined, selected segment gets secondary-container and a check.</td></tr>
+      <tr><td><b>Primary tabs</b></td><td>Runner profile, your profile, group runs</td><td>48px, equal widths, a 3px rounded indicator under the active label; sticks to the top while scrolling.</td></tr>
+      <tr><td><b>Navigation bar</b></td><td>Home, Runners, Events, Chats, Profile</td><td>Surface-container bar; the active destination has a 64×32 pill indicator in secondary-container behind its icon and a bold label. No lime.</td></tr>
+      <tr><td><b>Top app bar</b></td><td>Log in, onboarding steps, chat</td><td>64px, leading back arrow icon button, title in title-large.</td></tr>
+      <tr><td><b>Search bar</b></td><td>Events, runners map</td><td>56px, fully round, surface-container-high, leading search icon, trailing clear icon button.</td></tr>
+      <tr><td><b>Outlined text field</b></td><td>Log in, onboarding area, guardian details</td><td>56px, 4px corners, label sits in the outline. Focus: 2px ink outline. Error: 2px error outline and red label, message below. <b>Autofill:</b> tapping an empty Log in field fills both fields from the phone's saved password; they turn primary-container and a "Filled in from your saved password · Clear" line appears.</td></tr>
+      <tr><td><b>Cards</b></td><td>Runs, events, run invite, find-a-partner</td><td>12px corners. Elevated (card colour, level 1) by default; outlined for the chat invite; filled for insets; the one "Find a running partner" card is primary (lime).</td></tr>
+      <tr><td><b>List</b></td><td>Runs, events, routes, settings, onboarding options</td><td>Rows of at least 56px (72px with two lines) inside one elevated card, split by outline-variant dividers. Dates and times sit in a fixed 44px leading column.</td></tr>
+      <tr><td><b>Radio & checkbox</b></td><td>Map visibility, race distance, onboarding single and multi choice</td><td>Material radio (round) for one choice, checkbox (4px corners) for several. The whole row is the target; selected rows also get a 2px ink outline and secondary-container fill, so it's never colour alone.</td></tr>
+      <tr><td><b>Switch</b></td><td>Live run sharing, automatic sharing</td><td>52×32 track; on = lime track with an ink handle, plus the word "On" beside it.</td></tr>
+      <tr><td><b>Linear progress</b></td><td>Onboarding steps, Get started</td><td>4px, secondary-container track, ink indicator.</td></tr>
+      <tr><td><b>Snackbar</b></td><td>Undo leave, saved event, link copied, failed join</td><td>Inverse surface, 4px corners, above the navigation bar; one lime text action (Undo, Try again).</td></tr>
+      <tr><td><b>Bottom sheet</b></td><td>Runner preview, cluster list, more options</td><td>28px top corners, 32×4 drag handle, surface-container-low, over a scrim.</td></tr>
+      <tr><td><b>Dialog</b></td><td>Block a runner</td><td>28px corners, headline-small title, actions right-aligned: text "Cancel" and a red filled "Block".</td></tr>
+      <tr><td><b>Banner</b></td><td>Offline, air quality, errors</td><td>Runloop addition (Material 3 has no banner): 12px-corner card with icon and a bold lead-in; neutral, warning or error container.</td></tr>
+      <tr><td><b>Skeleton & empty state</b></td><td>Loading and "nothing here"</td><td>Shimmering surface-container blocks (still under reduced motion). Empty states: round icon, title, one sentence, one button.</td></tr>
+      <tr><td><b>Runloop-only</b></td><td>Maps, pins, date block, stat grid, invite card content, elevation chart</td><td>Not Material components; they use Material colour roles and shapes.</td></tr>
     </table>
   </section>
 
@@ -219,7 +223,7 @@
       <h3>Log in</h3>
       <p>"I already have an account" on the welcome screen opens Log in. Returning runners enter the phone number or email they signed up with and their password, or ask for a 6-digit one-time code by text instead. "Forgot password?" sends a reset link. After logging in they go straight to Home, skipping the onboarding questions.</p>
       <div class="k">Decisions</div>
-      <ul><li>Each field has a visible label, the right autofill type (username, current password, one-time code) and a Show button for the password, so older runners and password managers both work.</li><li>Errors appear next to the field that needs fixing; a wrong password says how many tries are left, and after too many wrong tries, password login pauses for 15 minutes with the one-time code offered as a way in.</li><li>When no account matches, the screen offers "Create an account" instead of a dead end.</li><li>The reset screen never says whether an account exists, and masks the number or email it sent to.</li></ul>
+      <ul><li>Material outlined text fields with the label in the outline, the right autofill type (username, current password, one-time code) and an eye icon button to show the password.</li><li><b>Tap to autofill:</b> tapping either empty field fills in the saved phone number and password, tints both fields and says "Filled in from your saved password", with Clear to undo. After Clear, tapping doesn't fill again.</li><li>Errors appear next to the field that needs fixing; a wrong password says how many tries are left, and after too many wrong tries, password login pauses for 15 minutes with the one-time code offered as a way in.</li><li>When no account matches, the screen offers "Create an account" instead of a dead end.</li><li>The reset screen never says whether an account exists, and masks the number or email it sent to.</li></ul>
     </div></div>
 
     <div class="screen"><img src="screens/Home.png" alt="Home screen"><div>
@@ -301,7 +305,7 @@
     <p>Every screen is designed for more than its happy path. In the prototype, the panel beside the phone lists each screen's states as chips; choosing one loads that screen in that state. Two "Start as" chips at the top jump straight into a flow: New user opens the first onboarding question, Returning user opens Log in. The interactions also pass through them (for example, Join shows "Joining…", then "Going").</p>
     <table style="margin-top:12px;font-size:14px">
       <tr><th>Screen</th><th>Main</th><th>Interactions</th><th>Empty</th><th>Loading &amp; errors</th><th>Edge cases</th></tr>
-      <tr><td><b>Onboarding</b></td><td>Welcome · several distances · age step · all set</td><td>Nothing chosen yet (Continue disabled with a reason)</td><td>—</td><td>Finding location · location blocked · area not found</td><td>Under 18: ask a guardian · waiting for guardian · all set under 18</td></tr><tr><td><b>Log in</b></td><td>Empty form · filled in · one-time code · forgot password · reset link sent</td><td>Show password · logging in… · wrong code</td><td>Missing details (error under each field)</td><td>Offline</td><td>Wrong password (tries left) · no account found · locked for 15 minutes</td></tr><tr><td><b>Home</b></td><td>New runner (checklist) · returning runner</td><td>Joining… · join failed (toast, Try again)</td><td>No runs today</td><td>Loading · offline</td><td>Unhealthy air (AQI 182) · under 18 · a run is full</td></tr><tr><td><b>Runners map</b></td><td>Runner selected · full profile (swiped up) · nobody selected · list view</td><td>Cluster opened</td><td>No runners match the filters</td><td>Loading · offline · location off</td><td>You’re hidden · under 18</td></tr><tr><td><b>Runner profile</b></td><td>Overview · routes · connected</td><td>Request sent · more menu · confirm block</td><td>No events</td><td>Loading</td><td>Private profile · blocked</td></tr><tr><td><b>Chat</b></td><td>Invite waiting · accepted · declined</td><td>Sending</td><td>New conversation (openers and a safety tip)</td><td>Not sent · offline</td><td>Run cancelled · run finished · blocked</td></tr><tr><td><b>Events</b></td><td>List · map · search results</td><td>—</td><td>No filter matches · no search results</td><td>Loading · couldn’t load · offline</td><td>Far-away events shown at the map edge</td></tr><tr><td><b>Event detail</b></td><td>Open for registration</td><td>Just saved (toast with Undo)</td><td>—</td><td>Loading · offline</td><td>Opens soon · closed · distance full · date changed · cancelled · finished · under 18</td></tr><tr><td><b>Group runs</b></td><td>Create · join · joined · women only</td><td>Missing time · posting… · posted</td><td>No open runs</td><td>Offline (kept as a draft)</td><td>A run is full (waitlist) · under 18</td></tr><tr><td><b>Your profile</b></td><td>Progress · privacy & safety</td><td>—</td><td>No runs yet</td><td>Loading</td><td>No trusted contact · hidden from the map · under 18 (guardian manages settings)</td></tr>
+      <tr><td><b>Onboarding</b></td><td>Welcome · several distances · age step · all set</td><td>Nothing chosen yet (Continue disabled with a reason)</td><td>—</td><td>Finding location · location blocked · area not found</td><td>Under 18: ask a guardian · waiting for guardian · all set under 18</td></tr><tr><td><b>Log in</b></td><td>Empty form · filled in · one-time code · forgot password · reset link sent</td><td>Filled in automatically (tap a field) · Show password · logging in… · wrong code</td><td>Missing details (error under each field)</td><td>Offline</td><td>Wrong password (tries left) · no account found · locked for 15 minutes</td></tr><tr><td><b>Home</b></td><td>New runner (checklist) · returning runner</td><td>Joining… · join failed (toast, Try again)</td><td>No runs today</td><td>Loading · offline</td><td>Unhealthy air (AQI 182) · under 18 · a run is full</td></tr><tr><td><b>Runners map</b></td><td>Runner selected · full profile (swiped up) · nobody selected · list view</td><td>Cluster opened</td><td>No runners match the filters</td><td>Loading · offline · location off</td><td>You’re hidden · under 18</td></tr><tr><td><b>Runner profile</b></td><td>Overview · routes · connected</td><td>Request sent · more menu · confirm block</td><td>No events</td><td>Loading</td><td>Private profile · blocked</td></tr><tr><td><b>Chat</b></td><td>Invite waiting · accepted · declined</td><td>Sending</td><td>New conversation (openers and a safety tip)</td><td>Not sent · offline</td><td>Run cancelled · run finished · blocked</td></tr><tr><td><b>Events</b></td><td>List · map · search results</td><td>—</td><td>No filter matches · no search results</td><td>Loading · couldn’t load · offline</td><td>Far-away events shown at the map edge</td></tr><tr><td><b>Event detail</b></td><td>Open for registration</td><td>Just saved (toast with Undo)</td><td>—</td><td>Loading · offline</td><td>Opens soon · closed · distance full · date changed · cancelled · finished · under 18</td></tr><tr><td><b>Group runs</b></td><td>Create · join · joined · women only</td><td>Missing time · posting… · posted</td><td>No open runs</td><td>Offline (kept as a draft)</td><td>A run is full (waitlist) · under 18</td></tr><tr><td><b>Your profile</b></td><td>Progress · privacy & safety</td><td>—</td><td>No runs yet</td><td>Loading</td><td>No trusted contact · hidden from the map · under 18 (guardian manages settings)</td></tr>
     </table>
     <h3 style="margin-top:24px">Rules every state follows</h3>
     <ul>

@@ -37,10 +37,10 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   <div style="padding:28px 24px 34px;display:flex;flex-direction:column;gap:14px;flex:1">
     <h1 class="hd" style="margin:0;font-size:44px;line-height:1">Find your running people.</h1>
-    <p style="margin:0;font-size:18px;line-height:1.45;color:var(--mute)">Join runs near you, meet partners at your pace, and never miss a race in the valley.</p>
+    <p style="margin:0;font-size:18px;line-height:1.45;color:var(--md-on-surface-variant)">Join runs near you, meet partners at your pace, and never miss a race in the valley.</p>
     <div style="flex:1"></div>
-    <button onClick="{{start}}" style="height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600">Get started</button>
-    <a href="Login.dc.html" style="height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">I already have an account</a>
+    <button onClick="{{start}}" class="md-btn filled lg block">Get started</button>
+    <a href="Login.dc.html" class="md-btn outlined lg block">I already have an account</a>
   </div>
 </div>
 </sc-if>
@@ -48,25 +48,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 <sc-if value="{{inFlow}}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;display:flex;flex-direction:column;padding:52px 24px 34px;gap:22px;box-sizing:border-box;min-height:0">
   <div style="display:flex;align-items:center;gap:14px">
-    <button onClick="{{back}}" aria-label="Back" style="width:48px;height:48px;border-radius:24px;border:1px solid var(--hair);background:var(--sf);display:flex;align-items:center;justify-content:center;flex:none">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    <button onClick="{{back}}" aria-label="Back" class="md-icon-btn" style="margin-left:-12px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
     </button>
     <div style="flex:1;display:flex;flex-direction:column;gap:6px">
-      <span style="font-size:14px;font-weight:600;color:var(--mute)">{{stepLabel}}</span>
-      <div style="height:6px;border-radius:3px;background:var(--sf2)"><div style="height:6px;border-radius:3px;background:var(--ink);width:{{pct}}%"></div></div>
+      <span style="font-size:14px;font-weight:600;color:var(--md-on-surface-variant)">{{stepLabel}}</span>
+      <div class="md-progress" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><span style="width:{{pct}}%"></span></div>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:8px">
     <h1 class="hd" style="margin:0;font-size:34px;line-height:1.05">{{q}}</h1>
-    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">{{sub}}</p>
+    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--md-on-surface-variant)">{{sub}}</p>
   </div>
 
   <sc-if value="{{opts}}" hint-placeholder-val="{{ true }}">
   <div style="display:flex;flex-direction:column;gap:10px">
     <sc-for list="{{options}}" as="item" hint-placeholder-count="4">
-      <button onClick="{{item.pick}}" aria-pressed="{{item.on}}" style="min-height:68px;border-radius:16px;border:1px solid {{item.bd}};background:{{item.bg}};color:var(--ink);display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left">
-        <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:18px;font-weight:600">{{item.t}}</span><span style="font-size:14px;color:var(--mute)">{{item.d}}</span></span>
-        <span style="width:26px;height:26px;border-radius:13px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:{{item.dot}}">
+      <button onClick="{{item.pick}}" aria-pressed="{{item.on}}" class="md-list-item" style="min-height:72px;border-radius:12px;border:{{item.bd}};background:{{item.bg}};padding:12px 16px">
+        <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:18px;font-weight:600">{{item.t}}</span><span style="font-size:14px;color:var(--md-on-surface-variant)">{{item.d}}</span></span>
+        <span style="width:24px;height:24px;border-radius:{{item.shape}};border:2px solid var(--md-on-surface);box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:none;background:{{item.dot}}">
           <sc-if value="{{item.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C6F21C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
         </span>
       </button>
@@ -80,23 +80,22 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div class="bn warn" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"></path><circle cx="12" cy="12" r="9"></circle></svg><span><b>Location is blocked for Runloop.</b> Type your neighbourhood below, or allow location in your phone’s settings.</span></div>
     </sc-if>
     <sc-if value="{{locBtn}}" hint-placeholder-val="{{ true }}">
-    <button onClick="{{useLoc}}" aria-disabled="{{locating}}" style="min-height:60px;border-radius:16px;border:1px solid var(--ink);background:var(--sf);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:18px;font-weight:600">
+    <button onClick="{{useLoc}}" aria-disabled="{{locating}}" class="md-btn tonal lg block" style="justify-content:flex-start;padding:0 24px 0 20px">
       <sc-if value="{{locating}}"><span class="spin"></span></sc-if>
       <sc-if value="{{locIdle}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></sc-if>
       {{locText}}
     </button>
     </sc-if>
-    <label for="area" style="font-size:14px;font-weight:600">{{areaLabel}}</label>
-    <input id="area" value="{{area}}" aria-invalid="{{areaErr}}" aria-describedby="area-err" style="height:56px;border-radius:14px;border:{{areaBd}};background:var(--sf);color:var(--ink);padding:0 16px;font-size:18px;font-family:inherit">
+    <label class="md-field {{areaCls}}" style="margin-top:8px"><input id="area" value="{{area}}" aria-invalid="{{areaErr}}" aria-describedby="area-err"><span>{{areaLabel}}</span></label>
     <sc-if value="{{areaErr}}" hint-placeholder-val="{{ false }}">
       <div id="area-err" role="alert" style="margin-top:-6px">
         <p class="fielderr" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>We couldn’t find “{{area}}”. Did you mean:</p>
         <div style="display:flex;gap:8px;margin-top:10px">
-          <sc-for list="{{guesses}}" as="g"><button onClick="{{g.pick}}" class="pill line" style="height:44px;font-size:15px">{{g.t}}</button></sc-for>
+          <sc-for list="{{guesses}}" as="g"><button onClick="{{g.pick}}" class="md-chip assist">{{g.t}}</button></sc-for>
         </div>
       </div>
     </sc-if>
-    <div style="display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--sf2)">
+    <div class="md-card filled" style="display:flex;gap:12px;padding:16px;background:var(--md-surface-container)">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg>
       <p style="margin:0;font-size:14px;line-height:1.45">Others only ever see your <b>area</b>, never your exact spot. You can turn sharing off any time in Settings.</p>
     </div>
@@ -105,48 +104,46 @@ button{font:inherit;color:inherit;cursor:pointer}
 
   <sc-if value="{{sG1}}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:12px">
-    <label for="gname" style="font-size:14px;font-weight:600">Parent or guardian’s name</label>
-    <input id="gname" value="Maya Dangol" style="height:56px;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:0 16px;font-size:18px;font-family:inherit">
-    <label for="gphone" style="font-size:14px;font-weight:600;margin-top:4px">Their mobile number</label>
-    <input id="gphone" value="+977 980-000-0000" inputmode="tel" style="height:56px;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:0 16px;font-size:18px;font-family:inherit">
+    <label class="md-field" style="margin-top:8px"><input id="gname" value="Maya Dangol" autocomplete="name"><span>Parent or guardian’s name</span></label>
+    <label class="md-field" style="margin-top:12px"><input id="gphone" value="+977 980-000-0000" inputmode="tel" autocomplete="tel"><span>Their mobile number</span></label>
     <div class="bn" style="margin-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg><span>We text them a link to agree. They’ll see the runs you join and get your live run while you’re out. Adults won’t see you on the map.</span></div>
   </div>
   </sc-if>
 
   <sc-if value="{{sG2}}" hint-placeholder-val="{{ false }}">
   <div style="display:flex;flex-direction:column;gap:14px">
-    <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--sf)">
+    <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:12px;background:var(--md-card);box-shadow:var(--md-elev-1)">
       <span class="spin" style="width:24px;height:24px;border-width:3px"></span>
-      <span style="flex:1"><b style="display:block;font-size:16px;font-weight:600">Waiting for Maya to agree</b><span style="font-size:14px;color:var(--mute)">Texted +977 980-000-0000 at 6:12 AM</span></span>
+      <span style="flex:1"><b style="display:block;font-size:16px;font-weight:600">Waiting for Maya to agree</b><span style="font-size:14px;color:var(--md-on-surface-variant)">Texted +977 980-000-0000 at 6:12 AM</span></span>
     </div>
-    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">You can finish setting up now. You’ll be able to join runs once Maya agrees.</p>
-    <div style="display:flex;gap:16px">
-      <button onClick="{{resend}}" style="height:44px;border:0;background:transparent;padding:0;font-size:16px;font-weight:600;text-decoration:underline">{{resendText}}</button>
-      <button onClick="{{back}}" style="height:44px;border:0;background:transparent;padding:0;font-size:16px;font-weight:600;text-decoration:underline">Change guardian</button>
+    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--md-on-surface-variant)">You can finish setting up now. You’ll be able to join runs once Maya agrees.</p>
+    <div style="display:flex;gap:8px">
+      <button onClick="{{resend}}" class="md-btn outlined">{{resendText}}</button>
+      <button onClick="{{back}}" class="md-btn text">Change guardian</button>
     </div>
   </div>
   </sc-if>
 
   <div style="flex:1"></div>
-  <p style="margin:0;font-size:14px;color:var(--mute);text-align:center">{{hint}}</p>
-  <button onClick="{{next}}" aria-disabled="{{blocked}}" style="height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600;opacity:{{op}}">{{nextLabel}}</button>
+  <p style="margin:0;font-size:14px;color:var(--md-on-surface-variant);text-align:center">{{hint}}</p>
+  <button onClick="{{next}}" aria-disabled="{{blocked}}" class="md-btn filled lg block">{{nextLabel}}</button>
 </div>
 </sc-if>
 
 <sc-if value="{{sDone}}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;display:flex;flex-direction:column;padding:84px 24px 34px;gap:18px">
-  <div style="width:72px;height:72px;border-radius:36px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:var(--on)">
+  <div style="width:72px;height:72px;border-radius:36px;background:var(--md-primary);display:flex;align-items:center;justify-content:center;color:var(--on)">
     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
   </div>
   <h1 class="hd" style="margin:0;font-size:44px;line-height:1">You're in the loop.</h1>
-  <div style="display:flex;flex-direction:column;border-radius:16px;background:var(--sf)">
+  <div style="display:flex;flex-direction:column;border-radius:12px;background:var(--md-card);box-shadow:var(--md-elev-1)">
     <sc-for list="{{summary}}" as="row" hint-placeholder-count="4">
-      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px"><span style="color:var(--mute)">{{row.k}}</span><b style="text-align:right">{{row.v}}</b></div>
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-top:{{row.rule}};font-size:16px"><span style="color:var(--md-on-surface-variant)">{{row.k}}</span><b style="text-align:right">{{row.v}}</b></div>
     </sc-for>
   </div>
-  <p style="margin:0;font-size:16px;color:var(--mute);line-height:1.45">{{doneNote}}</p>
+  <p style="margin:0;font-size:16px;color:var(--md-on-surface-variant);line-height:1.45">{{doneNote}}</p>
   <div style="flex:1"></div>
-  <a href="Home.dc.html" style="height:60px;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center">Show runs near me</a>
+  <a href="Home.dc.html" class="md-btn filled lg block">Show runs near me</a>
 </div>
 </sc-if>
 
@@ -205,7 +202,7 @@ class Component extends DCLogic {
     const cur = STEPS[s.step] || {};
     const options = cur.key ? cur.list.map((o) => {
       const on = cur.multi ? s.dist.includes(o.t) : s[cur.key] === o.t;
-      return { ...o, on, bg: on ? 'var(--acc)' : 'var(--sf)', bd: on ? 'var(--ink)' : 'var(--line)', dot: on ? 'var(--ink)' : 'transparent',
+      return { ...o, on, bg: on ? 'var(--md-secondary-container)' : 'var(--md-card)', bd: on ? '2px solid var(--md-on-surface)' : '1px solid var(--md-outline-variant)', dot: on ? 'var(--md-on-surface)' : 'transparent', shape: cur.multi ? '4px' : '12px',
         pick: () => { if (cur.multi) this.setState({ dist: on ? s.dist.filter((x) => x !== o.t) : [...s.dist, o.t] }); else this.setState({ [cur.key]: o.t }); } };
     }) : [];
     const kid = s.age === 'Under 18';
@@ -223,7 +220,7 @@ class Component extends DCLogic {
       start: go(1), back: go(PREV[s.step] ?? 0), next: ok ? go(NEXT[s.step]) : () => {},
       blocked: !ok, op: ok ? 1 : 0.45, hint: ok ? '' : msg,
       nextLabel: s.step === 41 ? 'Send request' : s.step === 42 ? 'Continue setup' : s.step === 5 ? 'Finish' : 'Continue',
-      area: s.area, areaErr: s.areaErr, areaBd: s.areaErr ? '2px solid #B3261E' : '1px solid var(--line)',
+      area: s.area, areaErr: s.areaErr, areaCls: s.areaErr ? 'err' : '',
       areaLabel: s.loc === 'denied' ? 'Your neighbourhood' : 'Or type your neighbourhood',
       locDenied: s.loc === 'denied', locBtn: s.loc !== 'denied', locating: s.loc === 'locating', locIdle: s.loc !== 'locating',
       locText: s.loc === 'locating' ? 'Finding your location…' : 'Use my current location',
@@ -234,7 +231,7 @@ class Component extends DCLogic {
       summary: [
         { k: 'Level', v: s.level || '—' }, { k: 'Usual pace', v: s.pace || '—' }, { k: 'Distances', v: s.dist.join(', ') || '—' },
         { k: 'Age', v: s.age || '—' }, { k: 'Area', v: s.area || '—' }
-      ]
+      ].map((r, n) => ({ ...r, rule: n ? '1px solid var(--md-outline-variant)' : '0' }))
     };
   }
 }

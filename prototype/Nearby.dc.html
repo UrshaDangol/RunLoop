@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <span style="font-size:12px;font-weight:600;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)">500 m</span>
   <span style="display:block;width:64px;height:5px;border:2px solid var(--ink);border-top:0;box-sizing:border-box"></span>
 </div>
-<button onClick="{{recenter}}" aria-label="Show my location" style="position:absolute;right:16px;bottom:{{fabBottom}}px;width:52px;height:52px;border-radius:26px;border:0;background:var(--sf);color:#1F5FE0;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.22)">
+<button onClick="{{recenter}}" aria-label="Show my location" class="md-fab surface sm" style="position:absolute;right:16px;bottom:{{fabBottom}}px;color:#1F5FE0;z-index:5">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path><circle cx="12" cy="12" r="7.5"></circle></svg>
 </button>
 <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
@@ -53,18 +53,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 <sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;inset:0 0 84px 0;overflow-y:auto;padding:{{listTop}}px 16px 24px;box-sizing:border-box;background:var(--bg)">
   <sc-if value="{{hasRunners}}" hint-placeholder-val="{{ true }}">
-  <div style="border-radius:16px;background:var(--sf);overflow:hidden">
+  <div style="border-radius:12px;background:var(--md-card);box-shadow:var(--md-elev-1);overflow:hidden">
   <sc-for list="{{runners}}" as="p" hint-placeholder-count="5">
     <div style="display:flex;align-items:center;gap:14px;padding:14px 14px 14px 16px;border-top:{{p.rule}}">
       <span style="width:44px;height:44px;border-radius:22px;background:{{p.c}};color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">{{p.i}}</span>
-      <a href="Runner.dc.html" style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{p.name}}</span><span style="display:block;margin-top:2px;font-size:14px;color:var(--mute)">{{p.line}}</span></a>
-      <a href="GroupRun.dc.html" class="pill line" style="height:44px;padding:0 16px;font-size:14px">Invite</a>
+      <a href="Runner.dc.html" style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{p.name}}</span><span style="display:block;margin-top:2px;font-size:14px;color:var(--md-on-surface-variant)">{{p.line}}</span></a>
+      <a href="GroupRun.dc.html" class="md-btn outlined" style="padding:0 16px;font-size:14px">Invite</a>
     </div>
   </sc-for>
   </div>
   </sc-if>
   <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
-    <div role="status" aria-label="Loading runners" style="border-radius:16px;background:var(--sf);padding:16px;display:flex;flex-direction:column;gap:18px">
+    <div role="status" aria-label="Loading runners" style="border-radius:12px;background:var(--md-card);box-shadow:var(--md-elev-1);padding:16px;display:flex;flex-direction:column;gap:18px">
       <sc-for list="{{skel}}" as="k"><div style="display:flex;gap:14px;align-items:center"><span class="sk" style="width:44px;height:44px;border-radius:22px"></span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="sk" style="height:14px;width:60%"></span><span class="sk" style="height:12px;width:80%"></span></span></div></sc-for>
     </div>
   </sc-if>
@@ -73,17 +73,17 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <div style="position:absolute;left:0;right:0;top:0;padding:52px 16px 0;display:flex;flex-direction:column;gap:10px;pointer-events:none">
   <div style="pointer-events:auto;display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 18px;border-radius:26px;background:var(--sf);box-shadow:0 2px 8px rgba(0,0,0,.18)">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--mute);flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
-    <span style="flex:1;font-size:16px;color:var(--mute)">Search an area or runner</span>
-    <button onClick="{{toggleView}}" aria-label="{{viewAria}}" style="height:40px;padding:0 14px;border-radius:20px;border:0;background:var(--sf2);font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{viewIcon}}"></path></svg>{{viewText}}</button>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="color:var(--md-on-surface-variant);flex:none"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg>
+    <span style="flex:1;font-size:16px;color:var(--md-on-surface-variant)">Search an area or runner</span>
+    <button onClick="{{toggleView}}" aria-label="{{viewAria}}" class="md-btn tonal sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="{{viewIcon}}"></path></svg>{{viewText}}</button>
   </div>
   <div style="pointer-events:auto;display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none">
     <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
-      <button onClick="{{f.toggle}}" aria-pressed="{{f.on}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px solid {{f.bd}};background:var(--sf);color:{{f.fg}};font-size:14px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px;box-shadow:0 1px 4px rgba(0,0,0,.16)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{f.tick}}"><path d="M5 12l5 5 9-10"></path></svg>{{f.label}}</button>
+      <button onClick="{{f.toggle}}" aria-pressed="{{f.on}}" class="md-chip elevated nocheck"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{f.tick}}"><path d="M5 12l5 5 9-10"></path></svg>{{f.label}}</button>
     </sc-for>
   </div>
   <div style="pointer-events:auto;display:flex;flex-direction:column;align-items:flex-start;gap:8px">
-    <span style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:16px;background:var(--sf);box-shadow:0 1px 4px rgba(0,0,0,.16);font-size:14px;font-weight:600">{{count}}<span style="font-weight:500;color:var(--mute)">· areas are approximate</span></span>
+    <span style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:12px;background:var(--md-card);box-shadow:var(--md-elev-1);font-size:14px;font-weight:600">{{count}}<span style="font-weight:500;color:var(--md-on-surface-variant)">· areas are approximate</span></span>
     <sc-if value="{{bn}}" hint-placeholder-val="{{ false }}">
       <div class="bn {{bnKind}}" role="status" style="align-self:stretch;box-shadow:0 2px 8px rgba(0,0,0,.14)">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bnIcon}}"></path></svg>
@@ -98,13 +98,13 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div data-drag style="flex:none;padding:{{padTop}}px 20px 0;cursor:grab;touch-action:none">
     <sc-if value="{{full}}" hint-placeholder-val="{{ false }}">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
-        <button onClick="{{toggleSheet}}" aria-label="Back to the map" style="height:44px;padding:0 16px 0 10px;border-radius:22px;border:0;background:var(--sf2);display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>Map</button>
+        <button onClick="{{toggleSheet}}" aria-label="Back to the map" class="md-btn tonal sm" style="padding:0 16px 0 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>Map</button>
         <span style="flex:1"></span>
-        <button aria-label="Share profile" style="width:44px;height:44px;border-radius:22px;border:0;background:var(--sf2);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
+        <button aria-label="Share profile" class="md-icon-btn tonal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
       </div>
     </sc-if>
     <sc-if value="{{peek}}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{toggleSheet}}" aria-label="Show full profile" style="display:block;width:100%;height:24px;margin:0 0 4px;padding:0;border:0;background:transparent;cursor:grab"><span aria-hidden="true" style="display:block;margin:10px auto 0;width:40px;height:4px;border-radius:2px;background:var(--line)"></span></button>
+      <button onClick="{{toggleSheet}}" aria-label="Show full profile" class="" style="display:block;width:100%;height:32px;margin:-8px 0 0;padding:0;border:0;background:transparent;cursor:grab"><span aria-hidden="true" style="display:block;margin:14px auto 0;width:32px;height:4px;border-radius:2px;background:var(--md-on-surface-variant);opacity:.4"></span></button>
     </sc-if>
   </div>
   <div id="rsheet-body" style="flex:1;min-height:0;overflow-y:{{ovf}};padding:0 20px 28px;display:flex;flex-direction:column;gap:14px">
@@ -112,28 +112,28 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span style="width:{{av}}px;height:{{av}}px;border-radius:50%;background:{{sel.c}};color:#fff;font-size:{{avFs}}px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">{{sel.i}}</span>
       <button onClick="{{toggleSheet}}" aria-expanded="{{full}}" style="flex:1;min-width:0;border:0;background:transparent;padding:0;text-align:left">
         <span class="hd" style="display:block;font-size:{{nameFs}}px;font-weight:600;line-height:1.1">{{sel.name}}</span>
-        <span style="font-size:14px;color:var(--mute)">{{sel.area}}</span>
+        <span style="font-size:14px;color:var(--md-on-surface-variant)">{{sel.area}}</span>
       </button>
       <sc-if value="{{peek}}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{close}}" aria-label="Close preview" style="width:44px;height:44px;margin:-8px -8px 0 0;align-self:flex-start;border-radius:22px;border:0;background:var(--sf2);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+        <button onClick="{{close}}" aria-label="Close preview" class="md-icon-btn tonal" style="margin:-8px -8px 0 0;align-self:flex-start"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
       </sc-if>
     </div>
     <dl style="margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center">
-      <div><dt style="font-size:14px;color:var(--mute)">Pace</dt><dd class="hd" style="margin:0;font-size:22px;font-weight:700">{{sel.pace}}</dd></div>
-      <div><dt style="font-size:14px;color:var(--mute)">Usual run</dt><dd class="hd" style="margin:0;font-size:22px;font-weight:700">{{sel.dist}}</dd></div>
-      <div><dt style="font-size:14px;color:var(--mute)">Runs at</dt><dd class="hd" style="margin:0;font-size:22px;font-weight:700">{{sel.when}}</dd></div>
+      <div><dt style="font-size:14px;color:var(--md-on-surface-variant)">Pace</dt><dd class="hd" style="margin:0;font-size:22px;font-weight:700">{{sel.pace}}</dd></div>
+      <div><dt style="font-size:14px;color:var(--md-on-surface-variant)">Usual run</dt><dd class="hd" style="margin:0;font-size:22px;font-weight:700">{{sel.dist}}</dd></div>
+      <div><dt style="font-size:14px;color:var(--md-on-surface-variant)">Runs at</dt><dd class="hd" style="margin:0;font-size:22px;font-weight:700">{{sel.when}}</dd></div>
     </dl>
     <div style="display:flex;gap:10px">
       <a href="Chat.dc.html" class="pill line" style="flex:1">Say hi</a>
       <a href="GroupRun.dc.html" class="pill lime" style="flex:1.3">Invite to run</a>
     </div>
     <sc-if value="{{peek}}" hint-placeholder-val="{{ true }}">
-      <button onClick="{{toggleSheet}}" style="align-self:center;height:36px;margin-top:-4px;padding:0 12px;border:0;background:transparent;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mute)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>Swipe up for full profile</button>
+      <button onClick="{{toggleSheet}}" class="md-btn text" style="flex:none;align-self:center;margin:-8px 0 -4px;text-decoration:none;color:var(--md-on-surface-variant)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"></path></svg>Swipe up for full profile</button>
     </sc-if>
 
     <section aria-label="About" style="display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:1px solid var(--hair)">
       <p style="margin:0;font-size:16px;line-height:1.45">{{det.bio}}</p>
-      <p style="margin:0;font-size:14px;color:var(--mute)"><b style="color:var(--ink);font-weight:600">{{det.buddies}}</b> running buddies · <b style="color:var(--ink);font-weight:600">{{det.groups}}</b> group runs · on Runloop since {{det.since}}</p>
+      <p style="margin:0;font-size:14px;color:var(--md-on-surface-variant)"><b style="color:var(--ink);font-weight:600">{{det.buddies}}</b> running buddies · <b style="color:var(--ink);font-weight:600">{{det.groups}}</b> group runs · on Runloop since {{det.since}}</p>
     </section>
     <section style="display:flex;flex-direction:column;gap:10px">
       <h2 class="hd" style="margin:6px 0 0;font-size:22px">Usual routes &amp; areas</h2>
@@ -141,11 +141,11 @@ button{font:inherit;color:inherit;cursor:pointer}
         <sc-for list="{{det.routes}}" as="r" hint-placeholder-count="3">
           <div style="display:flex;align-items:center;gap:14px;padding:12px 14px;border-top:{{r.rule}}">
             <rl-map mini view="{{r.v}}" route="{{r.d}}" start="{{r.s}}" style="width:56px;height:56px;border-radius:12px;flex:none"></rl-map>
-            <div style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{r.name}}</span><span style="font-size:14px;color:var(--mute)">{{r.meta}}</span></div>
+            <div style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{r.name}}</span><span style="font-size:14px;color:var(--md-on-surface-variant)">{{r.meta}}</span></div>
           </div>
         </sc-for>
       </div>
-      <p style="margin:0;font-size:14px;color:var(--mute)">Routes show the general area and distance, never a start point.</p>
+      <p style="margin:0;font-size:14px;color:var(--md-on-surface-variant)">Routes show the general area and distance, never a start point.</p>
     </section>
     <section style="display:flex;flex-direction:column;gap:10px">
       <h2 class="hd" style="margin:6px 0 0;font-size:22px">Badges</h2>
@@ -163,14 +163,14 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div style="border-radius:16px;background:var(--bg);overflow:hidden">
         <sc-for list="{{det.events}}" as="e" hint-placeholder-count="2">
           <a href="Event.dc.html" style="display:flex;align-items:center;gap:14px;padding:12px 14px;border-top:{{e.rule}}">
-            <span style="width:44px;flex:none"><span style="display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--ink3)">{{e.mon}}</span><b class="hd" style="font-size:22px;line-height:1">{{e.day}}</b></span>
-            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{e.name}}</span><span style="font-size:14px;color:var(--mute)">{{e.meta}}</span></span>
+            <span style="width:44px;flex:none"><span style="display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--md-on-surface-variant)">{{e.mon}}</span><b class="hd" style="font-size:22px;line-height:1">{{e.day}}</b></span>
+            <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{e.name}}</span><span style="font-size:14px;color:var(--md-on-surface-variant)">{{e.meta}}</span></span>
           </a>
         </sc-for>
       </div>
     </section>
-    <a href="Runner.dc.html" style="display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;font-weight:600;color:var(--mute)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>Report or block {{det.first}}</a>
-    <p style="margin:0;font-size:12px;color:var(--ink3)">Sample profile. Name, stats and history are placeholder data.</p>
+    <a href="Runner.dc.html" style="display:flex;align-items:center;gap:10px;min-height:48px;font-size:15px;font-weight:600;color:var(--md-on-surface-variant)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M5.6 5.6l12.8 12.8"></path></svg>Report or block {{det.first}}</a>
+    <p style="margin:0;font-size:12px;color:var(--md-on-surface-variant)">Sample profile. Name, stats and history are placeholder data.</p>
   </div>
 </section>
 </sc-if>
@@ -190,7 +190,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 <section role="dialog" aria-labelledby="perm-h" style="position:absolute;left:20px;right:20px;top:280px;padding:24px;border-radius:24px;background:var(--sf);box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:12px;align-items:flex-start">
   <span class="ic" style="width:56px;height:56px;border-radius:28px;background:var(--sf2);display:flex;align-items:center;justify-content:center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 11.6-5.3M19 10c0 4.8-7 11-7 11"></path><path d="M3 3l18 18"></path></svg></span>
   <h2 id="perm-h" class="hd" style="margin:0;font-size:22px">Location is off for Runloop</h2>
-  <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">Turn it on to see runners near you, or choose an area to look around. Others only ever see your area.</p>
+  <p style="margin:0;font-size:16px;line-height:1.45;color:var(--md-on-surface-variant)">Turn it on to see runners near you, or choose an area to look around. Others only ever see your area.</p>
   <div style="display:flex;flex-direction:column;gap:8px;align-self:stretch;margin-top:4px">
     <button onClick="{{allowLoc}}" class="pill lime">Turn on location</button>
     <button onClick="{{allowLoc}}" class="pill line">Choose an area</button>
@@ -204,24 +204,24 @@ button{font:inherit;color:inherit;cursor:pointer}
   <span class="grab" aria-hidden="true"></span>
   <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
     <h2 id="cl-h" class="hd" style="margin:0;font-size:22px;flex:1">4 runners in Thamel</h2>
-    <button onClick="{{closeCluster}}" aria-label="Close" style="width:44px;height:44px;border-radius:22px;border:0;background:var(--sf2);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    <button onClick="{{closeCluster}}" aria-label="Close" class="md-icon-btn tonal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
   </div>
   <sc-for list="{{thamel}}" as="p" hint-placeholder-count="4">
     <a href="Runner.dc.html" style="display:flex;align-items:center;gap:14px;min-height:64px;border-top:{{p.rule}}">
       <span style="width:44px;height:44px;border-radius:22px;background:{{p.c}};color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">{{p.i}}</span>
-      <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{p.name}}</span><span style="font-size:14px;color:var(--mute)">{{p.line}}</span></span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--ink3)"><path d="M9 6l6 6-6 6"></path></svg>
+      <span style="flex:1;min-width:0"><span style="display:block;font-size:16px;font-weight:600">{{p.name}}</span><span style="font-size:14px;color:var(--md-on-surface-variant)">{{p.line}}</span></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--md-on-surface-variant)"><path d="M9 6l6 6-6 6"></path></svg>
     </a>
   </sc-for>
 </section>
 </sc-if>
 
-<nav aria-label="Main" style="z-index:45;position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:8px 8px 22px;background:var(--bg);border-top:1px solid var(--hair);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
-  <a href="Home.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Home</a>
-  <a href="Nearby.dc.html" aria-current="page" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink)"><span style="position:absolute;top:-8px;left:50%;width:20px;height:2px;margin-left:-10px;border-radius:1px;background:var(--ink)"></span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Runners</a>
-  <a href="Events.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Events</a>
-  <a href="Chat.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Chats</a>
-  <a href="Settings.dc.html" style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600;letter-spacing:.01em;color:var(--ink3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Profile</a>
+<nav aria-label="Main" class="md-nav">
+  <a href="Home.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+  <a href="Nearby.dc.html" aria-current="page"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Runners</a>
+  <a href="Events.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Events</a>
+  <a href="Chat.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Chats</a>
+  <a href="Settings.dc.html"><span class="ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>Profile</a>
 </nav>
 </div>
 </x-dc>
@@ -248,7 +248,7 @@ class Component extends DCLogic {
     ];
     const kid = m === 'under18';
     const F = [{ k: 'pace', label: 'Pace 5:00–6:00' }, { k: 'dist', label: '5–10 km' }, { k: 'time', label: 'Mornings' }, { k: 'size', label: 'Groups up to 6' }];
-    const filters = F.map((f) => { const on = !s.off[f.k]; return { ...f, on, tick: on ? 'block' : 'none', fg: on ? 'var(--ink)' : 'var(--mute)', bd: on ? 'var(--ink)' : 'transparent', toggle: () => this.setState({ off: { ...s.off, [f.k]: on } }) }; });
+    const filters = F.map((f) => { const on = !s.off[f.k]; return { ...f, on, tick: on ? 'block' : 'none', fg: on ? 'var(--ink)' : 'var(--md-on-surface-variant)', bd: on ? 'var(--ink)' : 'transparent', toggle: () => this.setState({ off: { ...s.off, [f.k]: on } }) }; });
     const activeCount = filters.filter((f) => f.on).length;
     const strict = m === 'no-results' && activeCount === 4;
     const base = s.loading || s.perm || strict ? [] : kid ? YOUTH : ADULTS;
@@ -310,7 +310,7 @@ class Component extends DCLogic {
       isMap, isList: !isMap, card, runners, pins: isMap ? runners : [], filters, sel: sel || ADULTS[0], activeCount,
       hasRunners: runners.length > 0, loading: s.loading, skel: [1, 2, 3, 4],
       showYou: !s.perm, showCluster: !s.loading && !s.perm && !strict && !kid, mapOp: s.perm ? 0.35 : 1,
-      noMatch: strict && isMap, perm: s.perm, cluster: s.cluster, fabBottom, listTop: BN ? 250 : 176,
+      noMatch: strict && isMap, perm: s.perm, cluster: s.cluster, fabBottom, listTop: BN ? 290 : 216,
       count: s.loading ? 'Looking…' : s.perm ? 'Location off' : strict ? '0 runners' : kid ? '5 youth runners' : '12 runners',
       bn: !!BN, bnKind: BN ? BN[0] : '', bnText: BN ? BN[1] : '', bnIcon: BN ? BN[2] : '', bnLink: BN ? BN[3] : false,
       viewText: isMap ? 'List' : 'Map', viewAria: isMap ? 'Show as a list' : 'Show on the map',

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runloop: case study</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--ink3:#666666;--line:#D2D2CC;--hair:#E4E4DE;--acc:#C6F21C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Barlow,system-ui,sans-serif;text-wrap:pretty}
+  h1,h2,h3,h4{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+  h1{font-size:56px}
+  h2{font-size:34px;margin:0 0 16px}
+  h3{font-size:22px;margin:28px 0 8px}
+  h4{font-size:18px;margin:0 0 6px}
+  a{color:var(--ink)}
+  .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 32px}
+  nav{position:sticky;top:0;align-self:start;padding:40px 0;display:flex;flex-direction:column;gap:2px}
+  nav b{font-family:'Barlow Semi Condensed',sans-serif;font-size:22px;margin-bottom:12px}
+  nav a{text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;color:var(--mute)}
+  nav a:hover{background:var(--sf2);color:var(--ink)}
+  nav .back{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;border-radius:0}
+  main{padding:40px 0 120px;min-width:0}
+  section{padding:40px 0;border-top:1.5px solid var(--line)}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+  .lede{font-size:21px;max-width:760px;margin:16px 0 0}
+  p{max-width:760px;margin:0 0 12px}
+  ul,ol{margin:0;padding-left:20px;max-width:760px}
+  li{margin:4px 0}
+  .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .box{background:var(--sf);border-radius:16px;padding:18px 20px}
+  .box p:last-child,.box ul:last-child{margin-bottom:0}
+  .box h4+ul,.box h4+p{margin-top:6px}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:28px 0 0;background:var(--sf);border-radius:16px;overflow:hidden}
+  .facts div{padding:16px 20px;border-right:1px solid var(--hair)}
+  .facts div:last-child{border-right:0}
+  .facts p{margin:0;font-size:15px;line-height:1.4}
+  .cta{display:inline-flex;align-items:center;height:48px;padding:0 22px;border-radius:999px;background:var(--acc);font-weight:700;text-decoration:none;margin-top:24px}
+  .quote{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:30px;line-height:1.15;max-width:800px;margin:20px 0;padding-left:20px;border-left:4px solid var(--acc)}
+  table{width:100%;border-collapse:collapse;background:var(--sf);border-radius:16px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--hair);vertical-align:top}
+  th{background:var(--sf2);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--sf2);padding:1px 6px;border-radius:6px}
+
+  /* Problem statement */
+  .ps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--sf);border-radius:16px;overflow:hidden;margin-top:8px}
+  .ps div{padding:18px 20px;border-right:1px solid var(--hair)}
+  .ps div:last-child{border-right:0}
+  .ps p{margin:0;font-size:15px}
+
+  /* Sitemap */
+  .entry{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 18px}
+  .node{display:inline-block;background:var(--sf);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+  .node.root{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .node.acc{background:var(--acc);border-color:var(--acc)}
+  .node.todo{border-style:dashed;color:var(--ink3)}
+  .arr{color:var(--ink3);font-weight:700}
+  .tree{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;padding-top:22px}
+  .tree::before{content:"";position:absolute;top:0;left:10%;right:10%;height:12px;border:1.5px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+  .col{background:var(--sf);border-radius:16px;padding:14px 14px 16px;position:relative}
+  .col::before{content:"";position:absolute;top:-22px;left:50%;height:22px;border-left:1.5px solid var(--line)}
+  .col h4{font-size:19px;display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--hair)}
+  .col h4 span{font:600 12px Barlow,sans-serif;color:var(--ink3);letter-spacing:.03em}
+  .col ul{list-style:none;padding:0;margin:0;font-size:14px;line-height:1.35}
+  .col li{margin:0;padding:5px 0 5px 12px;border-left:1.5px solid var(--line);position:relative}
+  .col li::before{content:"";position:absolute;left:0;top:13px;width:8px;border-top:1.5px solid var(--line)}
+  .col li ul{margin:4px 0 0 4px}
+  .col li.x{color:var(--ink3);font-style:italic}
+  .col .lvl{font-weight:700}
+  .col .lvl ul{font-weight:500}
+  .legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--mute)}
+  .legend span{display:flex;align-items:center;gap:8px}
+
+  /* Flows */
+  .flow{background:var(--sf);border-radius:16px;padding:18px 20px;margin:12px 0}
+  .flow-head{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:12px}
+  .flow-head p{margin:0;color:var(--mute);font-size:15px}
+  .steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .taps{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:22px;white-space:nowrap}
+  .taps small{font:600 13px Barlow,sans-serif;color:var(--mute)}
+
+  /* Decisions */
+  .dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;background:var(--sf);border-radius:16px;padding:20px 22px;margin:12px 0}
+  .dec h4{grid-column:1/-1;font-size:20px;margin:0}
+  .dec p{margin:0;font-size:15px}
+  .note{background:#FFE2B8;border:1px solid #E9A100;border-radius:16px;padding:14px 18px;max-width:760px;font-size:15px}
+  @media (max-width:1000px){.wrap{grid-template-columns:1fr}nav{position:static;flex-direction:row;flex-wrap:wrap}.tree,.facts,.ps,.dec,.grid3{grid-template-columns:1fr 1fr}.tree::before,.col::before{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Case study contents">
+  <b>Runloop</b>
+  <a href="#top">Summary</a>
+  <a href="#problem">Problem statement</a>
+  <a href="#goals">Goals &amp; non-goals</a>
+  <a href="#users">Users &amp; context</a>
+  <a href="#assumptions">Assumptions</a>
+  <a href="#ia">Information architecture</a>
+  <a href="#flows">Key flows</a>
+  <a href="#process">Process</a>
+  <a href="#decisions">Key decisions</a>
+  <a href="#evolution">How it evolved</a>
+  <a href="#outcome">Outcome</a>
+  <a href="#metrics">Measuring success</a>
+  <a href="#next">Next steps</a>
+  <a class="back" href="index.html">← Design doc</a>
+</nav>
+<main>
+  <header id="top">
+    <p class="eyebrow">Case study · Product design</p>
+    <h1>Runloop: from running alone to running together</h1>
+    <p class="lede">How I took Runloop from a one-line idea to a fully specified, clickable prototype: the problem I chose to solve, how I structured the product around two jobs, what I deliberately left out, and the decisions that shaped it.</p>
+    <div class="facts">
+      <div><p class="k">My role</p><p>Product designer, end to end: problem framing, information architecture, interaction, visual system, prototype and spec</p></div>
+      <div><p class="k">Platform</p><p>Mobile app, 390×844, light and dark</p></div>
+      <div><p class="k">Stage</p><p>Version 0.1, December 2026. Pre-launch, not yet tested with users</p></div>
+      <div><p class="k">Output</p><p>Clickable prototype, 10 screens and 102 states, design system, written spec</p></div>
+    </div>
+    <a class="cta" href="http://127.0.0.1:4323/">Open the clickable prototype</a>
+  </header>
+
+  <section id="problem">
+    <p class="eyebrow">01</p>
+    <h2>Problem statement</h2>
+    <p>Plenty of people want to run regularly, and most of them stop. The usual reason isn't fitness. It's that running alone is easy to skip. In Kathmandu, the places where a runner might find company are general-purpose platforms: club runs, race registrations and route tips are spread across Facebook pages, Instagram accounts and messaging groups, and they sit between unrelated posts and ads. A runner who wants a partner at 6 AM tomorrow has no reliable place to look, and a race announcement can scroll past before registration closes.</p>
+
+    <div class="ps">
+      <div><p class="k">Who</p><p>People of any age who want to stay fit through running or walk-running, from beginners to racers</p></div>
+      <div><p class="k">Need</p><p>Someone at their pace to run with nearby, and a reliable view of upcoming running events</p></div>
+      <div><p class="k">Today</p><p>They search scattered social feeds, run alone, or miss registrations buried under unrelated content</p></div>
+      <div><p class="k">Because</p><p>No place holds only running, and meeting a stranger to run with feels uncertain and unsafe</p></div>
+    </div>
+
+    <p class="quote">How might we help anyone who wants to stay fit find someone to run with nearby, and never miss a running event, without asking them to join yet another social network?</p>
+
+    <h3>Why it's worth solving</h3>
+    <ul>
+      <li><b>Company is what makes running stick.</b> A fixed time with another person is harder to skip than a plan made alone.</li>
+      <li><b>Missing an event is a real cost.</b> Popular races fill up, and an announcement seen late can mean no place in the race.</li>
+      <li><b>Safety is the barrier, not interest.</b> If meeting a stranger doesn't feel safe, no matching feature will get people to the start line.</li>
+    </ul>
+  </section>
+
+  <section id="goals">
+    <p class="eyebrow">02</p>
+    <h2>Goals &amp; non-goals</h2>
+    <div class="grid3">
+      <div class="box"><h4>User goals</h4><ul><li>Find someone at my pace who runs near me.</li><li>Turn "want to run together?" into a fixed time, place and pace in a few taps.</li><li>See every upcoming race and community run in one place.</li><li>Feel safe meeting someone new.</li></ul></div>
+      <div class="box"><h4>Product goals</h4><ul><li>Become the place runners check before planning a run.</li><li>Get a new runner to their first joined run quickly.</li><li>Earn trust before scale: safety and privacy are part of the product, not settings.</li><li>Give organisers a direct line to runners who follow them.</li></ul></div>
+      <div class="box"><h4>Design goals</h4><ul><li>Usable one-handed, outdoors, in bright sun.</li><li>Works for every age: large type, plain words, no hidden gestures.</li><li>One obvious main action per screen area.</li><li>Every state designed, not only the happy path.</li></ul></div>
+    </div>
+    <h3>Non-goals for v0.1</h3>
+    <table>
+      <tr><th style="width:32%">Not building</th><th>Why</th></tr>
+      <tr><td>Run tracking and GPS recording</td><td>Existing apps do this well. Competing on it would dilute the core job of finding people to run with.</td></tr>
+      <tr><td>Leaderboards and speed rankings</td><td>They push away beginners and older runners, who are exactly the people least likely to have a running group.</td></tr>
+      <tr><td>Payments</td><td>Registration hands off to the organiser's site. Taking payments adds risk and support work without helping the core jobs.</td></tr>
+      <tr><td>A general social feed</td><td>A feed is what made running content hard to find in the first place. Whether runners can post at all is still an open question.</td></tr>
+    </table>
+  </section>
+
+  <section id="users">
+    <p class="eyebrow">03</p>
+    <h2>Users &amp; context</h2>
+    <p>I started with a narrower audience (adults aged 18–45) and widened it on purpose. People in their fifties and sixties who walk-run to stay healthy, and teenagers training for school races, face the same problem: no one to go with. Designing for both ends of the age range improved the product for everyone in the middle.</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box"><h4>Adults looking for company</h4><p>Beginners on a first 5K to weekly runners. They want a partner at their pace or a group run nearby.</p></div>
+      <div class="box"><h4>Racers planning a season</h4><p>They want distance, climb, cost and who else is going, plus a group to train with for that race.</p></div>
+      <div class="box"><h4>Older adults staying active</h4><p>Walkers and walk-runners who want an easy pace, a regular group, a familiar meeting point and nothing to figure out.</p></div>
+      <div class="box"><h4>Runners under 18</h4><p>Students who need company that is safe, with a parent or guardian who knows where they are.</p></div>
+    </div>
+    <h3>The constraint that shaped most decisions</h3>
+    <p>It wasn't a persona. It was the setting: <b>one hand, outdoors, in direct sun, sometimes mid-run</b>. That led to high-contrast ink on off-white, 44px minimum targets, main actions in the lower half of the screen and quick replies in chat, so no one has to type while running.</p>
+  </section>
+
+  <section id="assumptions">
+    <p class="eyebrow">04</p>
+    <h2>Assumptions to validate</h2>
+    <p>No user research has been done yet. These are the assumptions the design rests on, ranked by risk. Each needs evidence before launch.</p>
+    <table>
+      <tr><th style="width:40px">#</th><th>Assumption</th><th>Risk if wrong</th><th>How to test it</th></tr>
+      <tr><td>1</td><td>People will meet a stranger to run if the app makes it feel safe</td><td>The core job fails</td><td>A concierge pilot: one real weekly group run, organised by hand</td></tr>
+      <tr><td>2</td><td>Neighbourhood-level location is precise enough to match people</td><td>Matches feel random</td><td>Test matching with real runners' areas and usual times</td></tr>
+      <tr><td>3</td><td>Organisers will list events, or events can be curated reliably</td><td>An empty or out-of-date Events tab</td><td>Talk to five local organisers. Try curating one month of events by hand</td></tr>
+      <tr><td>4</td><td>Older adults can complete onboarding without help</td><td>The widest audience gets lost on day one</td><td>Moderated usability sessions with people over 50</td></tr>
+      <tr><td>5</td><td>Guardians will consent by text for runners under 18</td><td>Young runners stuck at setup</td><td>Legal review, then a consent-flow test with parents</td></tr>
+    </table>
+  </section>
+
+  <section id="ia">
+    <p class="eyebrow">05</p>
+    <h2>Information architecture</h2>
+    <p>I structured the app around the two jobs, <b>find someone to run with</b> and <b>don't miss an event</b>, instead of around features. Five tabs, each answering one question. Most destinations sit one level below a tab, and the places where the jobs meet (an event that leads to a training group, a chat that becomes a run) are linked directly rather than sent back through navigation.</p>
+
+    <h3>Entry</h3>
+    <div class="entry">
+      <span class="node root">Welcome</span><span class="arr">→</span>
+      <span class="node">Onboarding: 5 questions</span><span class="arr">→</span>
+      <span class="node todo" style="color:var(--ink)">If under 18: guardian consent</span><span class="arr">→</span>
+      <span class="node">Summary</span><span class="arr">→</span>
+      <span class="node acc">Home</span>
+    </div>
+    <div class="entry">
+      <span class="node root">Welcome</span><span class="arr">→</span>
+      <span class="node">Log in: password · one-time code · forgot password</span><span class="arr">→</span>
+      <span class="node acc">Home</span>
+    </div>
+
+    <h3>Sitemap</h3>
+    <div class="tree">
+      <div class="col"><h4>Home <span>Today</span></h4><ul>
+        <li>Top bar<ul><li>Start a group run → Group runs</li><li class="x">Search</li><li class="x">Notifications</li></ul></li>
+        <li>Weather &amp; air quality</li>
+        <li>Find a running partner → Runners</li>
+        <li>Get started checklist</li>
+        <li>Runs near you today<ul><li>Join (inline) → Going</li></ul></li>
+        <li>Upcoming events → Event detail</li>
+      </ul></div>
+      <div class="col"><h4>Runners <span>Who</span></h4><ul>
+        <li>Map | List</li>
+        <li>Search &amp; filters</li>
+        <li>Cluster → runners in area</li>
+        <li class="lvl">Preview sheet<ul><li>Say hi → Chat</li><li>Invite to run → Chat invite</li></ul></li>
+        <li class="lvl">Runner profile<ul><li>Overview</li><li>Routes</li><li>Events</li><li>More: share · report · block</li></ul></li>
+      </ul></div>
+      <div class="col"><h4>Events <span>What's on</span></h4><ul>
+        <li>List | Map</li>
+        <li>Search &amp; filters: distance · date · city · difficulty</li>
+        <li class="lvl">Event detail<ul><li>Follow organiser</li><li>Save · share</li><li>Distance options &amp; fees</li><li>Elevation · who's going</li><li>Register → organiser's site</li><li>Find a training group → Group runs</li></ul></li>
+      </ul></div>
+      <div class="col"><h4>Chats <span>Plans</span></h4><ul>
+        <li class="x">Conversation list</li>
+        <li class="lvl">Chat<ul><li>Invite card: I'm in · Can't make it · Change</li><li>Quick replies</li><li>Invite (header)</li></ul></li>
+      </ul></div>
+      <div class="col"><h4>Profile <span>You</span></h4><ul>
+        <li>Profile header<ul><li>Edit profile</li><li>Share profile</li></ul></li>
+        <li class="lvl">Progress<ul><li>This week</li><li>12-week chart</li><li>Recent runs</li></ul></li>
+        <li class="lvl">Privacy &amp; safety<ul><li>Location visibility</li><li>Live-run sharing</li><li>Trusted contact</li><li>Blocked runners</li><li>Settings</li></ul></li>
+      </ul></div>
+    </div>
+    <div class="box" style="margin-top:12px"><h4>Group runs <span style="font:600 13px Barlow;color:var(--ink3)">· reached from Home and Event detail, not a tab</span></h4><p><b>Join:</b> open runs nearby with spots left, pace and host. <b>Create:</b> day, time, public meeting point, distance, pace band and who can join (including Women only).</p></div>
+    <div class="legend">
+      <span><i class="node" style="padding:2px 10px">Screen</i> designed</span>
+      <span><i class="node todo" style="padding:2px 10px">Italic / dashed</i> in the IA, not yet designed</span>
+      <span><b>→</b> links to another branch</span>
+    </div>
+
+    <h3>Navigation model</h3>
+    <table>
+      <tr><th>Tab</th><th>Question it answers</th><th>Job</th><th>Main way in</th></tr>
+      <tr><td><b>Home</b></td><td>Who can I run with today?</td><td>Both</td><td>App launch</td></tr>
+      <tr><td><b>Runners</b></td><td>Who runs near me at my pace?</td><td>Find someone</td><td>Tab, or "Find a running partner" on Home</td></tr>
+      <tr><td><b>Events</b></td><td>What's coming up, and should I enter?</td><td>Don't miss an event</td><td>Tab, Home, or a followed organiser's notification</td></tr>
+      <tr><td><b>Chats</b></td><td>What have I planned, and with whom?</td><td>Find someone</td><td>Tab, or Say hi / Invite to run</td></tr>
+      <tr><td><b>Profile</b></td><td>How am I doing, and who can see me?</td><td>Trust</td><td>Tab, or the settings button</td></tr>
+    </table>
+
+    <h3>IA principles</h3>
+    <div class="grid2">
+      <div class="box"><h4>Tabs follow jobs, not features</h4><p>Group runs isn't a tab, because it's a way of doing either job. It's reached from where the need comes up: Home and an event you're training for.</p></div>
+      <div class="box"><h4>Act where you see it</h4><p>Join, Say hi and Invite to run work from cards and preview sheets, so the main jobs never need a detail screen.</p></div>
+      <div class="box"><h4>Every map has a list</h4><p>Runners and Events both switch between Map and List with the same results, for people who find maps hard to use.</p></div>
+      <div class="box"><h4>Safety is never more than one tap away</h4><p>Privacy &amp; safety is a tab on your profile, not a submenu. Report and block sit in every runner's top bar.</p></div>
+    </div>
+  </section>
+
+  <section id="flows">
+    <p class="eyebrow">06</p>
+    <h2>Key flows</h2>
+    <p>I sized each core flow by the taps from its starting screen to the moment the job is done, and removed screens until no step could be cut without losing clarity or safety.</p>
+
+    <div class="flow">
+      <div class="flow-head"><div><h4>Join a run today</h4><p>The shortest path to running with others</p></div><div class="taps">1 <small>tap</small></div></div>
+      <div class="steps"><span class="node">Home</span><span class="arr">→</span><span class="node">Runs near you today</span><span class="arr">→</span><span class="node acc">Join</span><span class="arr">→</span><span class="node">Going ✓</span></div>
+    </div>
+    <div class="flow">
+      <div class="flow-head"><div><h4>Find a running partner</h4><p>From "I want company" to a fixed time, place and pace</p></div><div class="taps">4 <small>taps</small></div></div>
+      <div class="steps"><span class="node">Home</span><span class="arr">→</span><span class="node">Find a running partner</span><span class="arr">→</span><span class="node">Tap a pin</span><span class="arr">→</span><span class="node acc">Invite to run</span><span class="arr">→</span><span class="node">Send invite card</span><span class="arr">→</span><span class="node">They tap "I'm in"</span></div>
+    </div>
+    <div class="flow">
+      <div class="flow-head"><div><h4>Never miss a race</h4><p>Discover, decide, and register or get told when it opens</p></div><div class="taps">3 <small>taps</small></div></div>
+      <div class="steps"><span class="node">Events</span><span class="arr">→</span><span class="node">Filter: distance · date</span><span class="arr">→</span><span class="node">Event detail</span><span class="arr">→</span><span class="node">Choose a distance</span><span class="arr">→</span><span class="node acc">Register</span><span class="arr">or</span><span class="node">Follow organiser</span></div>
+    </div>
+    <div class="flow">
+      <div class="flow-head"><div><h4>Train for a race with a group</h4><p>Where the two jobs meet</p></div><div class="taps">2 <small>taps</small></div></div>
+      <div class="steps"><span class="node">Event detail</span><span class="arr">→</span><span class="node">Find a training group</span><span class="arr">→</span><span class="node">Group runs: Join</span><span class="arr">→</span><span class="node acc">Join</span></div>
+    </div>
+    <div class="flow">
+      <div class="flow-head"><div><h4>First run as a new runner</h4><p>Onboarding hands over to a checklist, not an empty screen</p></div><div class="taps">~7 <small>taps</small></div></div>
+      <div class="steps"><span class="node root">Welcome</span><span class="arr">→</span><span class="node">5 questions, one per screen</span><span class="arr">→</span><span class="node acc">Show runs near me</span><span class="arr">→</span><span class="node">Home + Get started checklist</span><span class="arr">→</span><span class="node">First joined run</span></div>
+    </div>
+  </section>
+
+  <section id="process">
+    <p class="eyebrow">07</p>
+    <h2>Process</h2>
+    <ol>
+      <li><b>Frame the job.</b> I reduced the product to two jobs and tested every proposed feature against them. Anything that served neither was cut.</li>
+      <li><b>Structure before screens.</b> I set the tabs, the cross-links and onboarding before drawing anything, so screens filled a structure rather than defining one.</li>
+      <li><b>Borrow what runners already know.</b> Familiar fitness-app patterns (a map with a bottom sheet, label-over-number stats, a profile header with two actions, a 12-week chart), restyled in Runloop's own system.</li>
+      <li><b>Design the unhappy paths as first-class screens.</b> Every screen is specified in its empty, loading, offline, error and edge-case states, plus an under-18 version: 102 states, all reachable in the prototype.</li>
+      <li><b>Iterate the visual system in versions</b>, keeping each previous version as a backup so every change could be compared with what it replaced.</li>
+    </ol>
+  </section>
+
+  <section id="decisions">
+    <p class="eyebrow">08</p>
+    <h2>Key decisions</h2>
+    <div class="dec">
+      <h4>1. Only running</h4>
+      <div><p class="k">Problem</p><p>Running content is lost inside general feeds.</p></div>
+      <div><p class="k">Decision</p><p>Runloop holds only events, group runs, runners and running posts. Off-topic content can be reported and removed. Following an organiser notifies you when registration opens.</p></div>
+      <div><p class="k">Trade-off</p><p>A narrow app has fewer reasons to open it daily. I accepted that: trust that "everything here is running" is the product.</p></div>
+    </div>
+    <div class="dec">
+      <h4>2. Area, not location</h4>
+      <div><p class="k">Problem</p><p>Showing people nearby on a map is exactly what makes a meeting app feel unsafe.</p></div>
+      <div><p class="k">Decision</p><p>Runners appear by neighbourhood with an approximate distance, never as a dot on a street. Visibility has three plain levels, with "Only connections" as the default. Routes never show a start point, and group runs meet at public places.</p></div>
+      <div><p class="k">Trade-off</p><p>Less precise matching. Neighbourhood-level precision is enough to plan a run, and the risk of anything finer is too high.</p></div>
+    </div>
+    <div class="dec">
+      <h4>3. An invite is a card, not a message</h4>
+      <div><p class="k">Problem</p><p>"Run tomorrow morning?" in free text leaves time, place and pace open to misreading.</p></div>
+      <div><p class="k">Decision</p><p>A structured invite card in the chat with route, time, meeting point and pace, answered with "I'm in" or "Can't make it", and changeable later.</p></div>
+      <div><p class="k">Trade-off</p><p>A bit more structure than a chat app. It's what turns a conversation into a plan.</p></div>
+    </div>
+    <div class="dec">
+      <h4>4. Join in one tap, and a "Going" state that doesn't look disabled</h4>
+      <div><p class="k">Problem</p><p>Detail screens between "I see a run" and "I've joined" cost people. A faded "joined" button reads as unavailable.</p></div>
+      <div><p class="k">Decision</p><p>Join works from the run card. Once joined, the button becomes a full-contrast "Going" status with a check mark, and leaving is a separate "Can't make it?" link with Undo.</p></div>
+      <div><p class="k">Trade-off</p><p>Two controls instead of one toggle. Leaving should take deliberate intent, and joining shouldn't.</p></div>
+    </div>
+    <div class="dec">
+      <h4>5. Colour follows importance</h4>
+      <div><p class="k">Problem</p><p>Early versions used the accent widely, so nothing stood out in bright sun.</p></div>
+      <div><p class="k">Decision</p><p>One black, one lime. Lime is only a fill, for one main action per area. Text steps down in three measured contrast levels, all passing WCAG AA. Colour never carries meaning alone.</p></div>
+      <div><p class="k">Trade-off</p><p>A quieter, less "branded" look. Restraint is what lets the one main action stand out.</p></div>
+    </div>
+    <div class="dec">
+      <h4>6. Under-18 runners are protected by design</h4>
+      <div><p class="k">Problem</p><p>Opening the app to teenagers means minors meeting strangers in person.</p></div>
+      <div><p class="k">Decision</p><p>Guardian consent at sign-up, no visibility to unconnected adults, youth-only or accompanied group runs, and live-run sharing to the guardian on by default.</p></div>
+      <div><p class="k">Trade-off</p><p>More friction for young runners. This is a proposal that needs legal review for Nepal before launch.</p></div>
+    </div>
+  </section>
+
+  <section id="evolution">
+    <p class="eyebrow">09</p>
+    <h2>How the design evolved</h2>
+    <table>
+      <tr><th>Version</th><th>What changed</th><th>Why</th></tr>
+      <tr><td><b>v1</b></td><td>Typeface changed from Archivo + Inter to Barlow Semi Condensed and Barlow</td><td>Condensed numerals read faster at a glance and suit pace, distance and dates. The earlier pairing felt generic.</td></tr>
+      <tr><td><b>v2</b></td><td>One black (<code>#1D1D1D</code>) everywhere, with colour assigned by importance</td><td>Several near-blacks were competing. One ink and three text levels made the hierarchy legible.</td></tr>
+      <tr><td><b>v3</b></td><td>"Minimal and classy": borderless cards, grouped lists with hairlines, pill buttons, a quiet tab bar</td><td>Borders, colour bands and coloured tags were adding noise without adding meaning.</td></tr>
+      <tr><td><b>v4</b></td><td>Familiar fitness-app patterns: round icon buttons, map with a bottom sheet, profile header, underline tabs, a getting-started checklist</td><td>Familiarity lowers the learning cost, especially for first-time and older users.</td></tr>
+    </table>
+  </section>
+
+  <section id="outcome">
+    <p class="eyebrow">10</p>
+    <h2>Outcome</h2>
+    <p>Version 0.1 is a complete, clickable prototype rather than a set of happy-path mockups. It covers 10 screens and 102 states in light and dark mode, with a documented design system (type scale, contrast-checked colour tokens, spacing, components) and a written spec that engineering can build from.</p>
+    <p class="note"><b>Honest status:</b> Runloop hasn't been tested with users or launched, so there are no results to report. The metrics below are a plan, not a claim. All runners, events and figures in the prototype are sample data.</p>
+  </section>
+
+  <section id="metrics">
+    <p class="eyebrow">11</p>
+    <h2>How I'd measure success</h2>
+    <div class="grid2">
+      <div class="box"><h4>North star</h4><p><b>Runs that actually happen:</b> group runs joined and invites accepted per active runner per week. It measures the real job, running together, rather than time spent in the app.</p></div>
+      <div class="box"><h4>Supporting signals</h4><ul><li>Time from sign-up to first joined run</li><li>Share of invites that get "I'm in"</li><li>A second run with the same buddy or group within 30 days</li><li>Event saves, organiser follows and registrations started</li></ul></div>
+      <div class="box"><h4>Guardrails</h4><ul><li>Reports and blocks per 1,000 meetings</li><li>Share of runners who hide themselves from the map</li><li>Under-18 accounts without guardian consent (should be zero)</li></ul></div>
+      <div class="box"><h4>Equity check</h4><p>Break every metric down by age range and pace band. If walk-runners or people over 50 join less, the design is failing them, even if the totals look healthy.</p></div>
+    </div>
+  </section>
+
+  <section id="next">
+    <p class="eyebrow">12</p>
+    <h2>Next steps &amp; reflection</h2>
+    <ul>
+      <li><b>Validate the riskiest assumption first:</b> that people will meet a stranger to run. A concierge pilot with one real weekly group run tests it before any engineering.</li>
+      <li><b>Usability testing across the age range</b>, outdoors and in daylight, with teenagers, adults and people over 50: onboarding, joining a run, sending an invite.</li>
+      <li><b>Finish the IA gaps:</b> the conversation list, search and notifications.</li>
+      <li><b>Settle the open questions:</b> map provider and server-side location blurring, the event data source, a Nepali-language version, and the legal review of the under-18 rules.</li>
+    </ul>
+    <h3>Reflection</h3>
+    <p>The most useful decision was saying what Runloop isn't. It isn't a tracker, a leaderboard or a social network. That focus made the hard calls easier: when a feature didn't help someone find a run or a race, it was cut. The biggest open risk is trust, not interface. Whether people will meet a stranger to run is something no prototype can answer, so it's the first thing I'd test with real runners.</p>
+  </section>
+</main>
+</div>
+</body>
+</html>

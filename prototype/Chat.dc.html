@@ -21,13 +21,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 </helmet>
 <div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column">
 
-  <header style="padding:48px 12px 10px;display:flex;align-items:center;gap:10px;background:var(--sf);border-bottom:1px solid var(--hair)">
-    <a href="Nearby.dc.html" aria-label="Back" style="width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+  <header class="md-top" style="height:auto;padding:44px 8px 8px 4px;gap:8px;background:var(--md-surface-container)">
+    <a href="Nearby.dc.html" aria-label="Back" class="md-icon-btn" style="color:var(--md-on-surface)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
     <a href="Runner.dc.html" style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
       <span style="width:44px;height:44px;border-radius:22px;background:#3E4C6D;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;flex:none">AG</span>
-      <span style="min-width:0"><b style="display:block;font-size:18px">Aasha Gurung</b><span style="font-size:14px;color:var(--mute)">5:40 /km · Lazimpat</span></span>
+      <span style="min-width:0"><b style="display:block;font-size:18px">Aasha Gurung</b><span style="font-size:14px;color:var(--md-on-surface-variant)">5:40 /km · Lazimpat</span></span>
     </a>
-    <a href="GroupRun.dc.html" style="height:44px;padding:0 14px;border-radius:22px;background:var(--acc);color:var(--on);font-size:16px;font-weight:600;display:flex;align-items:center;gap:6px;flex:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Invite</a>
+    <a href="GroupRun.dc.html" class="md-btn filled sm" style="padding:0 16px 0 12px;height:44px;border-radius:22px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Invite</a>
   </header>
 
   <sc-if value="{{offline}}" hint-placeholder-val="{{ false }}">
@@ -37,22 +37,22 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div style="flex:1;overflow-y:auto;padding:32px 24px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px">
     <span style="width:72px;height:72px;border-radius:36px;background:#3E4C6D;color:#fff;font-size:24px;font-weight:600;display:flex;align-items:center;justify-content:center">AG</span>
     <h2 class="hd" style="margin:0;font-size:28px">Say hi to Aasha</h2>
-    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">You both run around Lazimpat at about 5:40 /km, mostly in the mornings.</p>
+    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--md-on-surface-variant)">You both run around Lazimpat at about 5:40 /km, mostly in the mornings.</p>
     <div class="bn" style="text-align:left;margin-top:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg><span>Meet in a public place for your first run, and never share your home address. You can report or block from the profile.</span></div>
   </div>
   </sc-if>
   <sc-if value="{{hasThread}}" hint-placeholder-val="{{ true }}">
   <div data-chat style="flex:1;overflow-y:auto;padding:16px 16px 12px;display:flex;flex-direction:column;gap:10px">
-    <p style="margin:0 auto 4px;font-size:12px;font-weight:600;color:var(--ink3)">Today</p>
+    <p style="margin:0 auto 4px;font-size:12px;font-weight:600;color:var(--md-on-surface-variant)">Today</p>
     <div style="flex:none;align-self:flex-end;max-width:78%;padding:11px 14px;border-radius:20px 20px 6px 20px;background:var(--ink);color:var(--bg);font-size:16px;line-height:1.4">Hi Aasha! Saw you run the Ring Road stretch most mornings. I'm about 5:45 pace too.</div>
     <div style="flex:none;align-self:flex-start;max-width:78%;padding:11px 14px;border-radius:20px 20px 20px 6px;background:var(--sf);border:1px solid var(--hair);font-size:16px;line-height:1.4">Hey Ursha! Yes, Maharajgunj to Chabahil. Want to join Thursday?</div>
 
-    <article aria-label="Run invite" style="flex:none;align-self:flex-start;width:84%;border-radius:20px;background:var(--sf);border:1px solid var(--ink);overflow:hidden">
+    <article aria-label="Run invite" class="md-card outlined" style="align-self:flex-start;width:84%;background:var(--md-card);border-color:var(--md-outline)">
       <rl-map view="150 196 240 77" route="M200 194A168 236 0 0 1 329 278" start="200 194" end="329 278" style="height:96px;opacity:{{mapOp}}"></rl-map>
       <div style="padding:12px 14px;display:flex;flex-direction:column;gap:8px">
-        <span style="font-size:12px;font-weight:600;color:var(--ink3);letter-spacing:.04em">{{invEyebrow}}</span>
+        <span style="font-size:12px;font-weight:600;color:var(--md-on-surface-variant);letter-spacing:.04em">{{invEyebrow}}</span>
         <b class="hd" style="font-size:22px;line-height:1.05;text-decoration:{{invDeco}}">{{invWhen}}</b>
-        <span style="font-size:16px;color:var(--mute)">Meet: Maharajgunj chowk, by the bus stop<br>Ring Road to Chabahil · 7 km · 5:40–5:50 /km</span>
+        <span style="font-size:16px;color:var(--md-on-surface-variant)">Meet: Maharajgunj chowk, by the bus stop<br>Ring Road to Chabahil · 7 km · 5:40–5:50 /km</span>
         <sc-if value="{{invNote}}" hint-placeholder-val="{{ false }}"><p style="margin:4px 0 0;font-size:15px;line-height:1.4;font-weight:600">{{invNote}}</p></sc-if>
         <sc-if value="{{pending}}" hint-placeholder-val="{{ true }}">
           <div style="display:flex;gap:8px;margin-top:4px">
@@ -64,7 +64,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <div style="display:flex;align-items:center;gap:8px;margin-top:4px;min-height:48px">
             <span style="width:28px;height:28px;border-radius:14px;background:{{ansBg}};color:{{ansFg}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ansIcon}}"></path></svg></span>
             <b style="flex:1;font-size:16px">{{ansText}}</b>
-            <button onClick="{{reset}}" style="height:44px;padding:0 12px;border:0;background:transparent;font-size:14px;font-weight:600;text-decoration:underline">Change</button>
+            <button onClick="{{reset}}" class="md-btn text sm">Change</button>
           </div>
         </sc-if>
       </div>
@@ -74,7 +74,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <div style="flex:none;align-self:flex-end;max-width:78%;display:flex;flex-direction:column;align-items:flex-end;gap:4px">
         <div style="padding:11px 14px;border-radius:20px 20px 6px 20px;background:var(--ink);color:var(--bg);font-size:16px;line-height:1.4;opacity:{{m.op}}">{{m.t}}</div>
         <sc-if value="{{m.failed}}"><button onClick="{{m.retry}}" class="fielderr" style="margin:0;border:0;background:transparent;padding:4px 0;font:inherit;font-size:13px;font-weight:600;color:#B3261E;cursor:pointer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>Not sent. Tap to try again</button></sc-if>
-        <sc-if value="{{m.note}}"><span style="font-size:12px;font-weight:600;color:var(--ink3);display:flex;align-items:center;gap:6px">{{m.note}}</span></sc-if>
+        <sc-if value="{{m.note}}"><span style="font-size:12px;font-weight:600;color:var(--md-on-surface-variant);display:flex;align-items:center;gap:6px">{{m.note}}</span></sc-if>
       </div>
     </sc-for>
     <span data-scrollto="{{toBottom}}" style="height:1px;flex:none"></span>
@@ -88,15 +88,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   </div>
   </sc-if>
   <sc-if value="{{canSend}}" hint-placeholder-val="{{ true }}">
-  <div style="padding:8px 12px 6px;display:flex;gap:8px;overflow-x:auto;background:var(--bg)">
+  <div style="padding:8px 12px 6px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">
     <sc-for list="{{quick}}" as="q" hint-placeholder-count="3">
-      <button onClick="{{q.send}}" style="flex:none;height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--hair);background:var(--sf);font-size:14px;font-weight:600;white-space:nowrap">{{q.t}}</button>
+      <button onClick="{{q.send}}" class="md-chip">{{q.t}}</button>
     </sc-for>
   </div>
-  <div style="padding:6px 12px 28px;display:flex;gap:8px;align-items:center;background:var(--bg)">
-    <label style="flex:1;height:52px;border-radius:26px;background:var(--sf);border:1px solid var(--hair);display:flex;align-items:center;padding:0 18px;font-size:16px;color:var(--mute)">Message Aasha</label>
-    <button aria-label="Send" style="width:52px;height:52px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg></button>
-  </div>
+  <form onSubmit="{{sendTyped}}" style="padding:6px 12px 28px;display:flex;gap:8px;align-items:center;margin:0">
+    <label style="flex:1;display:block"><span class="vh">Message Aasha</span><input id="msg" autocomplete="off" placeholder="Message Aasha" style="width:100%;height:52px;box-sizing:border-box;border-radius:26px;border:0;background:var(--md-surface-high);color:var(--md-on-surface);padding:0 20px;font:500 16px Barlow,system-ui,sans-serif;outline-offset:2px"></label>
+    <button type="submit" aria-label="Send" class="md-icon-btn filled" style="width:52px;height:52px;border-radius:26px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-3-7z"></path></svg></button>
+  </form>
   </sc-if>
 </div>
 </x-dc>
@@ -148,6 +148,7 @@ class Component extends DCLogic {
       reset: () => this.setState({ ans: null }),
       unblock: () => this.setState({ blocked: false }),
       sent,
+      sendTyped: () => { const el = document.getElementById('msg'); const t = el && el.value.trim(); if (t) send(t)(); },
       quick: QUICK.map((t) => ({ t, send: send(t === 'Share my live run' ? 'Sharing my live run with you' : t) }))
     };
   }

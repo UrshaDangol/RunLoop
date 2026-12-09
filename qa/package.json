@@ -1,0 +1,12 @@
+{
+  "name": "runloop-qa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sweep": "node sweep.mjs",
+    "watch": "node sweep.mjs --headed --slow"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

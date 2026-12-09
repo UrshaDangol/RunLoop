@@ -27,10 +27,10 @@ button{font:inherit;color:inherit;cursor:pointer}
     <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><span class="sk" style="position:absolute;inset:0;border-radius:0;z-index:1"></span></sc-if>
     <rl-map view="-18 192 560 474" route="M230 350L205 400L195 470L205 540L205 640C240 650 270 640 290 625L330 560L300 470L250 440Z" start="230 350" label="Route map: a loop from Narayanhiti south through Thapathali to Patan and back via Baneshwor" style="position:absolute;inset:0"></rl-map>
     <span style="position:absolute;left:186px;top:96px;height:28px;padding:0 10px;border-radius:14px;background:var(--sf);display:flex;align-items:center;font-size:13px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)">Start · finish</span>
-    <a href="Events.dc.html" class="ib" aria-label="Back to events" style="position:absolute;left:16px;top:52px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <a href="Events.dc.html" class="md-icon-btn surface" aria-label="Back to events" style="position:absolute;left:16px;top:52px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
     <div style="position:absolute;right:16px;top:52px;display:flex;gap:10px">
-      <button class="ib" onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="{{saveLabel}}" style="background:{{saveBg}};color:{{saveFg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"></path></svg></button>
-      <button class="ib" aria-label="Share event"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
+      <button class="md-icon-btn surface" onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="{{saveLabel}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"></path></svg></button>
+      <button class="md-icon-btn surface" aria-label="Share event"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
     </div>
   </div>
 
@@ -50,18 +50,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 
     <div style="display:flex;align-items:center;gap:12px;margin-top:-4px">
       <span aria-hidden="true" style="width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:18px;flex:none">KRC</span>
-      <span style="flex:1;min-width:0"><b style="display:block;font-size:16px;font-weight:600">Kathmandu Running Club</b><span style="font-size:14px;color:var(--mute)">Organiser · 18 events on Runloop</span></span>
-      <button onClick="{{toggleFollow}}" aria-pressed="{{following}}" style="height:40px;padding:0 16px;border-radius:20px;border:1px solid {{followBd}};background:{{followBg}};color:{{followFg}};font-size:14px;font-weight:600;flex:none">{{followText}}</button>
+      <span style="flex:1;min-width:0"><b style="display:block;font-size:16px;font-weight:600">Kathmandu Running Club</b><span style="font-size:14px;color:var(--md-on-surface-variant)">Organiser · 18 events on Runloop</span></span>
+      <button onClick="{{toggleFollow}}" aria-pressed="{{following}}" class="md-btn sm {{followKind}}" style="flex:none">{{followText}}</button>
     </div>
 
     <div>
-      <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">{{eyebrow}}</span>
+      <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--md-on-surface-variant)">{{eyebrow}}</span>
       <h1 class="hd" style="margin:8px 0 0;font-size:34px;line-height:1;text-decoration:{{titleDeco}}">Kathmandu Valley Marathon</h1>
     </div>
 
     <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;text-align:center">
       <sc-for list="{{stats}}" as="t" hint-placeholder-count="4">
-        <div><dt style="font-size:14px;color:var(--mute)">{{t.k}}</dt><dd class="hd" style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.1">{{t.v}}</dd></div>
+        <div><dt style="font-size:14px;color:var(--md-on-surface-variant)">{{t.k}}</dt><dd class="hd" style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.1">{{t.v}}</dd></div>
       </sc-for>
     </dl>
 
@@ -74,10 +74,10 @@ button{font:inherit;color:inherit;cursor:pointer}
       <h2 class="hd" data-scrollto="{{focusDist}}" style="margin:0 0 10px;font-size:22px">Pick a distance</h2>
       <div role="radiogroup" aria-label="Distance category" style="display:flex;flex-direction:column;gap:8px">
         <sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
-          <button role="radio" aria-checked="{{c.on}}" aria-disabled="{{c.locked}}" onClick="{{c.pick}}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;border:1px solid {{c.bd}};background:{{c.bg}};text-align:left;opacity:{{c.op}}">
+          <button role="radio" aria-checked="{{c.on}}" aria-disabled="{{c.locked}}" onClick="{{c.pick}}" class="md-list-item" style="min-height:64px;border-radius:12px;border:{{c.bd}};background:{{c.bg}};opacity:{{c.op}};gap:12px"><span class="md-radio" aria-hidden="true"></span>
             <b class="hd" style="width:56px;font-size:28px;flex:none">{{c.k}}</b>
-            <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">{{c.name}}</b><span style="font-size:14px;color:var(--mute)">{{c.meta}}</span></span>
-            <b style="font-size:16px;text-align:right">{{c.fee}}<span style="display:{{c.tagShow}};font-size:12px;font-weight:700;color:var(--mute)">{{c.tag}}</span></b>
+            <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">{{c.name}}</b><span style="font-size:14px;color:var(--md-on-surface-variant)">{{c.meta}}</span></span>
+            <b style="font-size:16px;text-align:right">{{c.fee}}<span style="display:{{c.tagShow}};font-size:12px;font-weight:700;color:var(--md-on-surface-variant)">{{c.tag}}</span></b>
           </button>
         </sc-for>
       </div>
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
     <section aria-label="Elevation">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px">
         <h2 class="hd" style="margin:0;font-size:22px">Elevation</h2>
-        <span style="font-size:14px;font-weight:600;color:var(--mute)">{{elev}}</span>
+        <span style="font-size:14px;font-weight:600;color:var(--md-on-surface-variant)">{{elev}}</span>
       </div>
       <svg viewBox="0 0 350 90" width="100%" height="90" aria-label="{{elevAria}}" style="display:block;border-radius:14px;background:var(--sf);border:1px solid var(--hair)">
         <path d="{{elevArea}}" style="fill:var(--sf2)"></path>
@@ -101,22 +101,22 @@ button{font:inherit;color:inherit;cursor:pointer}
           <span style="width:36px;height:36px;border-radius:18px;background:#6E5A7E;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);margin-left:-10px">BS</span>
         </span>
         <span style="flex:1;min-width:0;font-size:16px;line-height:1.35">with <b style="font-weight:600">Aasha, Bibek</b> and 144 more</span>
-        <a href="GroupRun.dc.html" style="height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--ink);display:flex;align-items:center;font-size:14px;font-weight:600;flex:none">Train together</a>
+        <a href="GroupRun.dc.html" class="md-btn outlined sm" style="flex:none">Train together</a>
       </div>
     </section>
     </sc-if>
-    <p style="margin:0;font-size:12px;color:var(--ink3)">Sample event. Date, fees, route and counts are placeholder data; the organiser's site is the source of truth.</p>
+    <p style="margin:0;font-size:12px;color:var(--md-on-surface-variant)">Sample event. Date, fees, route and counts are placeholder data; the organiser's site is the source of truth.</p>
   </div>
 </div>
 
 <sc-if value="{{bar}}" hint-placeholder-val="{{ true }}">
-<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:var(--bg);border-top:1px solid var(--hair);display:flex;gap:12px;align-items:center">
-  <span style="flex:none;max-width:140px"><span style="display:block;font-size:12px;font-weight:600;color:var(--ink3)">{{barK}}</span><b class="hd" style="font-size:22px">{{barV}}</b></span>
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;display:flex;gap:12px;align-items:center">
+  <span style="flex:none;max-width:140px"><span style="display:block;font-size:12px;font-weight:600;color:var(--md-on-surface-variant)">{{barK}}</span><b class="hd" style="font-size:22px">{{barV}}</b></span>
   <sc-if value="{{ctaReg}}" hint-placeholder-val="{{ true }}">
-  <a href="#register" aria-label="Register on the organiser's site (opens in browser)" aria-disabled="{{regOff}}" style="flex:1;height:56px;border-radius:28px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:800;opacity:{{regOp}}">Register<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+  <a href="#register" aria-label="Register on the organiser's site (opens in browser)" aria-disabled="{{regOff}}" class="md-btn filled lg" style="flex:1">Register<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
   </sc-if>
   <sc-if value="{{ctaAlt}}" hint-placeholder-val="{{ false }}">
-  <button onClick="{{altAct}}" aria-pressed="{{altPressed}}" class="pill {{altKind}}" style="flex:1;height:56px;border-radius:28px;font-size:17px">{{altText}}</button>
+  <button onClick="{{altAct}}" aria-pressed="{{altPressed}}" class="pill lg {{altKind}}" style="flex:1">{{altText}}</button>
   </sc-if>
 </div>
 </sc-if>
@@ -173,7 +173,7 @@ class Component extends DCLogic {
       const full = m === 'sold-out' && c.k === '42K';
       const locked = kid && c.k !== '10K';
       return { ...c, on, locked, op: locked ? 0.5 : 1, tag: full ? 'Full' : locked ? '18+ only' : '', tagShow: full || locked ? 'block' : 'none',
-        bd: on ? 'var(--ink)' : 'var(--line)', bg: on ? 'var(--sf)' : 'transparent', pick: () => { if (!locked) this.setState({ cat: c.k }); } };
+        bd: on ? '2px solid var(--md-on-surface)' : '1px solid var(--md-outline-variant)', bg: on ? 'var(--md-secondary-container)' : 'var(--md-card)', pick: () => { if (!locked) this.setState({ cat: c.k }); } };
     });
     const sel = C.find((c) => c.k === s.cat);
     const n = sel.pts.length - 1;
@@ -192,6 +192,7 @@ class Component extends DCLogic {
       saveBg: s.saved ? 'var(--acc)' : 'var(--sf)', saveFg: s.saved ? 'var(--on)' : 'var(--ink)', saveFill: s.saved ? 'currentColor' : 'none',
       stats: [{ k: 'Date', v: this.mode === 'postponed' ? 'Sun 7 Mar' : 'Sun 21 Feb' }, { k: 'Flag-off', v: '6:00 AM' }, { k: 'Distance', v: sel.km }, { k: 'Total climb', v: '+' + sel.gain + ' m' }],
       following: s.following, followText: s.following ? 'Following' : 'Follow',
+      followKind: s.following ? 'tonal' : 'outlined',
       followBg: s.following ? 'var(--ink)' : 'transparent', followFg: s.following ? 'var(--bg)' : 'var(--ink)', followBd: s.following ? 'var(--ink)' : 'var(--line)',
       toggleFollow: () => this.setState({ following: !s.following }),
       toggleSave: () => { this.setState({ saved: !s.saved, toast: !s.saved }); clearTimeout(this.tt); if (!s.saved) this.tt = setTimeout(() => this.setState({ toast: false }), 3500); },

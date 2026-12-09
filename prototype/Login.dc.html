@@ -17,88 +17,90 @@ body{margin:0}
 .hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;cursor:pointer}
-.fld{display:block;width:100%;height:56px;box-sizing:border-box;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:0 16px;font:500 18px Barlow,system-ui,sans-serif}
-.fld[aria-invalid="true"]{border:2px solid #B3261E}
-.fld:focus{outline:2px solid var(--ink);outline-offset:1px}
-.lbl{display:block;font-size:14px;font-weight:600;margin:0 0 8px}
-.big{height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
-.big2{height:56px;border-radius:16px;border:1px solid var(--line);background:transparent;font-size:16px;font-weight:600;width:100%;display:flex;align-items:center;justify-content:center}
-.lnk{border:0;background:transparent;padding:0;min-height:44px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.md-field input.auto{background:var(--md-primary-container);color:var(--md-on-primary-container)}
+.md-field .tr{position:absolute;right:4px;top:4px}
 </style>
 </helmet>
-<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:52px 24px 34px">
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column;padding:40px 24px 34px">
 
-  <div style="display:flex;align-items:center;margin-bottom:24px">
-    <button onClick="{{back}}" aria-label="{{backAria}}" style="width:48px;height:48px;border-radius:24px;border:1px solid var(--hair);background:var(--sf);display:flex;align-items:center;justify-content:center;flex:none">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+  <div class="md-top" style="margin:0 -20px 12px">
+    <button onClick="{{back}}" aria-label="{{backAria}}" class="md-icon-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg>
     </button>
   </div>
 
-  <h1 class="hd" style="margin:0;font-size:34px;line-height:1.05">{{title}}</h1>
-  <p style="margin:8px 0 22px;font-size:16px;line-height:1.45;color:var(--mute)">{{sub}}</p>
+  <h1 class="hd" style="margin:0;font-size:34px;line-height:40px">{{title}}</h1>
+  <p style="margin:8px 0 24px;font-size:16px;line-height:24px;color:var(--md-on-surface-variant)">{{sub}}</p>
 
   <sc-if value="{{bn}}" hint-placeholder-val="{{ false }}">
-    <div class="bn {{bnKind}}" role="alert" style="margin-bottom:18px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bnIcon}}"></path></svg><span><b>{{bnTitle}}</b> {{bnText}} <sc-if value="{{bnCreate}}"><a href="Main.dc.html">Create an account</a></sc-if></span></div>
+    <div class="bn {{bnKind}}" role="alert" style="margin-bottom:20px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bnIcon}}"></path></svg><span><b>{{bnTitle}}</b> {{bnText}} <sc-if value="{{bnCreate}}"><a href="Main.dc.html">Create an account</a></sc-if></span></div>
   </sc-if>
 
   <!-- Log in with password -->
   <sc-if value="{{vLogin}}" hint-placeholder-val="{{ true }}">
   <form onSubmit="{{submit}}" novalidate style="display:flex;flex-direction:column;flex:1">
-    <label class="lbl" for="lid">Phone number or email</label>
-    <input class="fld" id="lid" name="username" autocomplete="username" inputmode="email" value="{{f.id}}" aria-invalid="{{idErr}}" aria-describedby="lid-err" placeholder="98XXXXXXXX or name@example.com">
-    <sc-if value="{{idErr}}"><p id="lid-err" class="fielderr" style="margin:8px 0 0">{{idErrText}}</p></sc-if>
+    <label class="md-field {{idCls}}">
+      <input id="lid" name="username" autocomplete="username" inputmode="email" value="{{f.id}}" class="{{autoCls}}" onFocus="{{autofill}}" aria-invalid="{{idErr}}" aria-describedby="lid-err lid-help" placeholder="98XXXXXXXX or name@example.com">
+      <span>Phone number or email</span>
+    </label>
+    <sc-if value="{{idErr}}"><p id="lid-err" class="fielderr">{{idErrText}}</p></sc-if>
+    <sc-if value="{{autoNote}}"><p id="lid-help" class="md-supporting" role="status" style="display:flex;align-items:center;gap:6px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg><span style="flex:1">Filled in from your saved password</span><button type="button" onClick="{{clearAuto}}" class="md-btn text sm" style="margin:-12px -12px -12px 0;font-size:12px">Clear</button></p></sc-if>
 
-    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px">
-      <label class="lbl" for="lpw">Password</label>
-    </div>
-    <div style="position:relative">
-      <input class="fld" id="lpw" name="password" type="{{pwType}}" autocomplete="current-password" value="{{f.pw}}" aria-invalid="{{pwErr}}" aria-describedby="lpw-err" style="padding-right:84px">
-      <button type="button" onClick="{{togglePw}}" aria-pressed="{{pwShown}}" aria-label="{{pwAria}}" style="position:absolute;right:6px;top:6px;height:44px;padding:0 12px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px">{{pwBtn}}</button>
-    </div>
-    <sc-if value="{{pwErr}}"><p id="lpw-err" class="fielderr" style="margin:8px 0 0">Enter your password</p></sc-if>
-    <button type="button" onClick="{{goForgot}}" class="lnk" style="align-self:flex-end;margin-top:6px">Forgot password?</button>
+    <label class="md-field {{pwCls}}" style="margin-top:24px">
+      <input id="lpw" name="password" type="{{pwType}}" autocomplete="current-password" value="{{f.pw}}" class="{{autoCls}}" onFocus="{{autofill}}" aria-invalid="{{pwErr}}" aria-describedby="lpw-err" style="padding-right:56px">
+      <span>Password</span>
+    </label>
+    <button type="button" onClick="{{togglePw}}" aria-pressed="{{pwShown}}" aria-label="{{pwAria}}" class="md-icon-btn" style="align-self:flex-end;margin:-52px 4px 4px 0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle><path d="{{pwSlash}}"></path></svg>
+    </button>
+    <sc-if value="{{pwErr}}"><p id="lpw-err" class="fielderr">Enter your password</p></sc-if>
+    <button type="button" onClick="{{goForgot}}" class="md-btn text" style="align-self:flex-end;margin:4px -12px 0 0">Forgot password?</button>
 
     <div style="flex:1"></div>
-    <button type="submit" class="big" aria-disabled="{{loginOff}}" style="opacity:{{loginOp}}"><sc-if value="{{busy}}"><span class="spin"></span></sc-if>{{loginText}}</button>
-    <button type="button" onClick="{{goCode}}" class="big2" style="margin-top:10px">Log in with a one-time code instead</button>
-    <p style="margin:14px 0 0;text-align:center;font-size:15px;color:var(--mute)">New to Runloop? <a href="Main.dc.html" style="font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px">Create an account</a></p>
+    <button type="submit" class="md-btn filled lg block" aria-disabled="{{loginOff}}"><sc-if value="{{busy}}"><span class="spin"></span></sc-if>{{loginText}}</button>
+    <button type="button" onClick="{{goCode}}" class="md-btn outlined lg block" style="margin-top:12px">Log in with a one-time code</button>
+    <p style="margin:12px 0 0;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--md-on-surface-variant)">New to Runloop?<a href="Main.dc.html" class="md-btn text" style="margin-left:-4px">Create an account</a></p>
   </form>
   </sc-if>
 
   <!-- One-time code -->
   <sc-if value="{{vCode}}" hint-placeholder-val="{{ false }}">
   <form onSubmit="{{verify}}" novalidate style="display:flex;flex-direction:column;flex:1">
-    <label class="lbl" for="lcode">6-digit code</label>
-    <input class="fld" id="lcode" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="{{f.code}}" aria-invalid="{{codeErr}}" aria-describedby="lcode-err" style="height:68px;font-size:30px;font-weight:700;letter-spacing:.5em;text-align:center;padding-left:.5em">
-    <sc-if value="{{codeErr}}"><p id="lcode-err" class="fielderr" style="margin:8px 0 0">That code isn’t right. Check the latest text and try again.</p></sc-if>
-    <p style="margin:14px 0 0;font-size:15px;color:var(--mute)">{{resendText}} <button type="button" onClick="{{resend}}" class="lnk" style="min-height:32px">{{resendBtn}}</button></p>
+    <label class="md-field {{codeCls}}">
+      <input id="lcode" name="code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" value="{{f.code}}" aria-invalid="{{codeErr}}" aria-describedby="lcode-err" style="height:72px;font-size:30px;font-weight:700;letter-spacing:.5em;text-align:center;padding-left:.5em">
+      <span>6-digit code</span>
+    </label>
+    <sc-if value="{{codeErr}}"><p id="lcode-err" class="fielderr">That code isn’t right. Check the latest text and try again.</p></sc-if>
+    <p style="margin:12px 0 0;display:flex;align-items:center;gap:4px;font-size:14px;color:var(--md-on-surface-variant)">{{resendText}} <button type="button" onClick="{{resend}}" class="md-btn text" style="margin-left:-8px">{{resendBtn}}</button></p>
     <div style="flex:1"></div>
-    <button type="submit" class="big"><sc-if value="{{busy}}"><span class="spin"></span></sc-if>{{verifyText}}</button>
-    <button type="button" onClick="{{goLogin}}" class="big2" style="margin-top:10px">Use my password instead</button>
+    <button type="submit" class="md-btn filled lg block"><sc-if value="{{busy}}"><span class="spin"></span></sc-if>{{verifyText}}</button>
+    <button type="button" onClick="{{goLogin}}" class="md-btn outlined lg block" style="margin-top:12px">Use my password instead</button>
   </form>
   </sc-if>
 
   <!-- Forgot password -->
   <sc-if value="{{vForgot}}" hint-placeholder-val="{{ false }}">
   <form onSubmit="{{sendReset}}" novalidate style="display:flex;flex-direction:column;flex:1">
-    <label class="lbl" for="fid">Phone number or email</label>
-    <input class="fld" id="fid" name="username" autocomplete="username" inputmode="email" value="{{f.id}}" aria-invalid="{{idErr}}" aria-describedby="fid-err">
-    <sc-if value="{{idErr}}"><p id="fid-err" class="fielderr" style="margin:8px 0 0">{{idErrText}}</p></sc-if>
+    <label class="md-field {{idCls}}">
+      <input id="fid" name="username" autocomplete="username" inputmode="email" value="{{f.id}}" aria-invalid="{{idErr}}" aria-describedby="fid-err">
+      <span>Phone number or email</span>
+    </label>
+    <sc-if value="{{idErr}}"><p id="fid-err" class="fielderr">{{idErrText}}</p></sc-if>
     <div style="flex:1"></div>
-    <button type="submit" class="big"><sc-if value="{{busy}}"><span class="spin"></span></sc-if>Send reset link</button>
+    <button type="submit" class="md-btn filled lg block"><sc-if value="{{busy}}"><span class="spin"></span></sc-if>Send reset link</button>
   </form>
   </sc-if>
 
   <!-- Reset sent -->
   <sc-if value="{{vSent}}" hint-placeholder-val="{{ false }}">
-  <div style="display:flex;flex-direction:column;flex:1;gap:14px">
-    <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--sf)">
-      <span style="width:44px;height:44px;border-radius:22px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
-      <span style="font-size:16px;line-height:1.4">If there’s an account for <b>{{maskedId}}</b>, a reset link is on its way. It works for 30 minutes.</span>
+  <div style="display:flex;flex-direction:column;flex:1;gap:16px">
+    <div class="md-card" style="display:flex;align-items:center;gap:16px;padding:16px">
+      <span style="width:40px;height:40px;border-radius:20px;background:var(--md-primary);color:var(--md-on-primary);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span>
+      <span style="font-size:16px;line-height:24px">If there’s an account for <b>{{maskedId}}</b>, a reset link is on its way. It works for 30 minutes.</span>
     </div>
-    <p style="margin:0;font-size:15px;color:var(--mute);line-height:1.45">Nothing after a few minutes? Check the number or email, or log in with a one-time code.</p>
+    <p style="margin:0;font-size:14px;color:var(--md-on-surface-variant);line-height:20px">Nothing after a few minutes? Check the number or email, or log in with a one-time code.</p>
     <div style="flex:1"></div>
-    <button onClick="{{goLogin}}" class="big">Back to log in</button>
+    <button onClick="{{goLogin}}" class="md-btn filled lg block">Back to log in</button>
   </div>
   </sc-if>
 </div>
@@ -112,13 +114,13 @@ class Component extends DCLogic {
     const filled = { id: '9841234567', pw: 'kathmandu-runs', code: '' };
     const P = {
       default: {}, filled: { f: filled }, 'show-password': { f: filled, shown: true },
-      missing: { tried: true }, 'logging-in': { f: filled, busy: true },
+      missing: { tried: true }, autofill: { f: filled, auto: true }, 'logging-in': { f: filled, busy: true },
       'wrong-password': { f: { ...filled, pw: '' }, err: 'wrong' }, 'not-found': { f: { id: 'aasha.runs@example.com', pw: '' }, err: 'notfound' },
       locked: { f: { ...filled, pw: '' }, err: 'locked' }, offline: { f: filled, err: 'offline' },
       code: { view: 'code', f: filled }, 'code-wrong': { view: 'code', f: { ...filled, code: '482193' }, codeErr: true },
       forgot: { view: 'forgot', f: filled }, 'reset-sent': { view: 'sent', f: filled }
     };
-    this.state = { view: 'login', f: { id: '', pw: '', code: '' }, shown: false, tried: false, busy: false, err: null, codeErr: false, resent: false, ...(P[st] || {}) };
+    this.state = { view: 'login', f: { id: '', pw: '', code: '' }, shown: false, tried: false, busy: false, err: null, codeErr: false, resent: false, auto: false, ...(P[st] || {}) };
   }
   grab() {
     const root = document.querySelector('[data-dc-root]');
@@ -132,6 +134,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const s = this.state, f = s.f;
+    const SAVED = { id: '9841234567', pw: 'kathmandu-runs' };
     const go = (patch) => () => this.setState({ f: this.grab(), ...patch });
     const locked = s.err === 'locked', offline = s.err === 'offline';
     const idErr = s.tried && !f.id.trim();
@@ -158,15 +161,21 @@ class Component extends DCLogic {
       bn: !!BN && s.view === 'login', bnKind: BN ? BN[0] : '', bnTitle: BN ? BN[1] : '', bnText: BN ? BN[2] : '', bnIcon: BN ? BN[3] : '', bnCreate: BN ? !!BN[4] : false,
       idErr, idErrText: 'Enter the phone number or email you signed up with',
       pwErr: s.tried && !f.pw && s.view === 'login',
+      // Tapping either field while both are empty fills in the saved sign-in (like the phone's password manager).
+      autofill: () => { const g = this.grab(); if (s.view !== 'login' || s.cleared || g.id || g.pw || s.busy) return; this.setState({ f: { ...g, id: SAVED.id, pw: SAVED.pw }, auto: true, tried: false }); },
+      clearAuto: () => this.setState({ f: { ...this.grab(), id: '', pw: '' }, auto: false, cleared: true }),
+      autoNote: s.auto && s.view === 'login', autoCls: s.auto && s.view === 'login' ? 'auto' : '',
+      idCls: idErr ? 'err' : '', pwCls: s.tried && !f.pw && s.view === 'login' ? 'err' : '', codeCls: s.codeErr ? 'err' : '',
+      pwSlash: s.shown ? '' : 'M3 3l18 18',
       pwType: s.shown ? 'text' : 'password', pwShown: s.shown, pwBtn: s.shown ? 'Hide' : 'Show', pwAria: s.shown ? 'Hide password' : 'Show password',
       togglePw: go({ shown: !s.shown }),
       busy: s.busy, loginText: s.busy ? 'Logging in…' : 'Log in',
-      loginOff: s.busy || locked || offline, loginOp: locked || offline ? 0.45 : 1,
+      loginOff: s.busy || locked || offline,
       submit: () => {
         if (s.busy || locked || offline) return;
         const g = this.grab();
         if (!g.id.trim() || !g.pw) return this.setState({ f: g, tried: true, err: null });
-        finish({ err: null, tried: false });
+        finish({ err: null, tried: false, auto: false });
       },
       goForgot: go({ view: 'forgot', err: null, tried: false }), goCode: go({ view: 'code', err: null, tried: false }), goLogin: go({ view: 'login', codeErr: false, tried: false, err: locked ? 'locked' : null }),
       codeErr: s.codeErr, verifyText: s.busy ? 'Checking…' : 'Log in',

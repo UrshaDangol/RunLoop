@@ -6,6 +6,7 @@ This document is the source of truth for how Runloop looks and behaves. When cod
 
 - **Prototype:** [`prototype/`](../prototype/) (served on :4323), one clickable phone starting at onboarding.
 - **Visual doc with screenshots:** [`docs/index.html`](index.html) and [`docs/screens/`](screens/) (served on :4324).
+- **Case study:** a separate page, [`docs/case-study.html`](case-study.html): problem statement, goals and non-goals, users, assumptions to validate, information architecture (sitemap, navigation model, key flows), key decisions, how the design evolved, success metrics and next steps.
 - **Format:** mobile, 390 × 844, light and dark. 10 screens (102 states) plus dark variants.
 
 > This file replaces the earlier CuraSaathi (medicine reminder) spec. All CuraSaathi work (spec review, research, briefs, prototype) is kept in [`archive/curasaathi/`](../archive/curasaathi/) and doesn't apply to Runloop.
@@ -42,114 +43,113 @@ Both groups often use the app **one-handed, outdoors, in bright sun, sometimes m
 ## 2. Design principles
 
 1. **Readable in sunlight.** Near-black ink on off-white, with one accent colour. Numbers use heavy, condensed type. Colour never carries meaning on its own.
-2. **One hand, mid-run.** Every target is at least 44 px. Main actions are 52–60 px tall and sit in the lower half of the screen. Chat quick replies mean no typing while running.
+2. **One hand, mid-run.** Every target is at least 48 px (the Material minimum). Main actions are 56 px Material buttons in the lower half of the screen. Chat quick replies mean no typing while running.
 3. **Private by default.** The map shows neighbourhoods, never exact spots. Location sharing has three plain choices. Safety features are on the profile screen, not hidden in a submenu.
 4. **Local content, portable layout.** Kathmandu appears only in the content: place names, rupees and events. Layouts, units and components work in any city.
-5. **Minimal and classy.** Borderless white cards, grouped lists divided by hairlines, pill-shaped buttons and chips, and quiet navigation. No colour bands, coloured tags or decoration. Lime is kept for the one main action.
+5. **Material 3, in Runloop's colours.** Every control is a Material Design 3 component with its standard anatomy, states and sizes (§4). The brand (lime, near-black ink, Barlow) is mapped onto Material's colour roles and type scale. No colour bands, coloured tags or decoration; lime is kept for the one main action.
 
 ---
 
 ## 3. Visual system
 
-### 3.1 Colour
+Since 9 December 2026 Runloop follows **Material Design 3**. The whole Material layer (colour roles, state layers and every component) lives in [`prototype/support.js`](../prototype/support.js), which every screen loads, so there is one source for all of it. A backup of the pre-Material build is in `prototype/versions/v5-before-material/`.
 
-Colours are assigned **by importance**: the more a piece of the screen matters, the higher its contrast. There is one black (`#1D1D1D`) and one accent (lime). **Lime is only ever a fill with black text on it, never text or a thin line.**
+### 3.1 Colour: Material roles built from the Runloop palette
 
-**Actions**
+**Lime is the Material primary colour and is only ever a fill** with ink on it (filled buttons, FAB, switch track). Lime fails 3:1 as a line or text on light surfaces, so wherever Material would draw primary as text, an icon, a focus ring or a progress line, Runloop uses **on-surface** ink instead. Selection (navigation indicator, selected chips and segments, tonal buttons) uses a quiet green-grey **secondary container**, which keeps lime for the main action.
 
-| Level | Token | Light | Dark | Use | Contrast |
-|---|---|---|---|---|---|
-| 1 · Primary | `--acc` + `--on` | `#C6F21C` fill, `#1D1D1D` text | same | One main action per area: Invite to run, Register, Post run. Also selected chips and the active state | 12.9:1 |
-| 2 · Secondary | `--ink` outline | `#1D1D1D` | `#F2F2F2` | The alternative action: Say hi, Join, Can't make it | ≥ 13:1 |
-| 3 · Tertiary | text link | text colour, no box | same | Change, See all, I already have an account | ≥ 13:1 |
-
-**Text**
-
-| Level | Token | Light | Dark | Use | Contrast |
-|---|---|---|---|---|---|
-| 1 · Primary | `--ink` | `#1D1D1D` | `#F2F2F2` | Headings, names, numbers, button labels | 13.9–16.9:1 |
-| 2 · Secondary | `--mute` | `#4A4A4A` | `#C4C4C4` | Supporting lines: place, distance, descriptions | 7.2–9.7:1 |
-| 3 · Tertiary | `--ink3` | `#666666` | `#A0A0A0` | 12 px captions, stat labels, map labels, sample-data notes. Never on lime | 4.7–6.4:1 |
-
-**Surfaces (back to front)**
-
-| Level | Token | Light | Dark | Use |
+| Role | Token | Light | Dark | Use |
 |---|---|---|---|---|
-| 0 · Page | `--bg` | `#F3F4EF` | `#1D1D1D` | Screen background |
-| 1 · Card | `--sf` | `#FFFFFF` | `#282828` | Cards, sheets, the tab bar |
-| 2 · Inset | `--sf2` | `#E8EAE3` | `#333333` | Stat tiles, tags, date blocks inside cards |
-| Edge | `--line` | `#D2D2CC` | `#444444` | Outlines on buttons, chips and inputs |
-| Hairline | `--hair` | `#E4E4DE` | `#333333` | Dividers inside grouped lists, the tab bar edge. Cards themselves have no border |
+| Primary / on primary | `--md-primary`, `--md-on-primary` | `#C6F21C` / `#1D1D1D` | same | Filled button, FAB, switch track. One main action per area (12.9:1) |
+| Primary container | `--md-primary-container` | `#E6F7A6` | `#3D4A10` | Autofilled text fields |
+| Secondary container | `--md-secondary-container` | `#E2E6D6` | `#3A3F2E` | Navigation indicator, selected chips/segments, tonal buttons, toggled icon buttons |
+| Surface | `--md-surface` | `#F3F4EF` | `#1D1D1D` | Screen background |
+| Card | `--md-card` | `#FFFFFF` | `#282828` | Elevated cards and lists |
+| Surface container low → highest | `--md-surface-low`, `-container`, `-high`, `-highest` | `#EEF0E9` `#E8EAE3` `#E2E4DC` `#DCDED6` | `#232323` `#282828` `#333333` `#3D3D3D` | Sheets; navigation bar and chat header; search bar and dialogs; filled cards |
+| On surface | `--md-on-surface` | `#1D1D1D` | `#F2F2F2` | Text, icons, focus ring, outlined/text button labels, active tab (13.9–16.9:1) |
+| On surface variant | `--md-on-surface-variant` | `#4A4A4A` | `#C4C4C4` | Supporting text, inactive navigation and tabs (7.2–9.7:1) |
+| Outline | `--md-outline` | `#75786E` | `#8E9186` | Outlined buttons, text fields, segmented buttons (≥ 3:1) |
+| Outline variant | `--md-outline-variant` | `#D2D2CC` | `#444444` | Chips, dividers in lists |
+| Inverse surface / inverse primary | `--md-inverse-surface`, `--md-inverse-primary` | `#2F312B` / `#C6F21C` | `#E6E7E0` / `#4C6700` | Snackbars and their action |
+| Error / error container | `--md-error`, `--md-error-container` | `#B3261E` / `#F9DEDC` | `#FFB4AB` / `#93000A` | Field errors, failed messages, Block, cancelled events |
+| Route | `--blue` | `#1F4FE0` | `#86A6FF` | Routes and "you are here" on maps; never buttons |
+| Warning (Runloop addition) | `.bn.warn` | `#FFE2B8` | `#4A3B1C` | Offline, unhealthy air, missing safety contact. Material has no warning role |
 
-**Information (not actions)**
+Map colours (`--map`, `--park`, `--water`, `--road`) are unchanged. All text passes WCAG AA (4.5:1) at its size.
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--blue` | `#1F4FE0` | `#86A6FF` | Routes and "you are here". Never used for buttons |
-| `--map` | `#E3E7DA` | `#252525` | Map land |
-| `--park` | `#C9E0AC` | `#1D3323` | Parks |
-| `--water` | `#AFCDEE` | `#1A3452` | Water |
-| `--road` | `#FFFFFF` | `#3A3A3A` | Roads |
+**Higher contrast (still open):** a "Higher contrast" button in the prototype previews a white background with darker secondary text (`#3D3D3D`) and borders, for very bright sun.
 
-Contrast figures are WCAG ratios measured against every surface the colour sits on. All text passes AA (4.5:1) at its size.
+### 3.2 Typography: the Material type scale in Barlow
 
-**Higher contrast (still open):** a "Higher contrast" button in the prototype previews a white background with darker secondary text (`#3D3D3D`) and borders, for very bright sun. The off-white background and lime haven't changed.
+Barlow Semi Condensed 700 for display, headline and title roles; Barlow 500 for body; Barlow 600 for labels.
 
-### 3.2 Typography
-
-- **Barlow Semi Condensed 700** for headings, stats and dates.
-- **Barlow 500** for body text and labels; UI text is semibold (600). Bold is kept for the display face.
-- Use only these sizes:
-
-| Size (px) | Use | Sample |
+| Size (px) | M3 role | Use |
 |---|---|---|
-| 44 | Onboarding headline | Find your people. |
-| 34 | Screen titles (profile, event) | Kathmandu Valley Marathon |
-| 28 | Screen titles, big stats and dates | 5:40 /km |
-| 22 | Section headings, card stats | Runs near you today |
-| 18 | Emphasised body text, list titles | Ratna Park easy loop |
-| 16 | Body text, buttons | Meet at the Bhrikuti Mandap gate |
-| 14 | Secondary text, chips, tab labels | 1.2 km away · 14 going |
-| 12 | Captions and small print only (the minimum) | Sample data |
+| 44 | Display medium | Onboarding headline |
+| 34 | Display small | Screen titles (profile, event, log in) |
+| 28 | Headline medium | Big stats and dates |
+| 24 | Headline small | Dialog titles |
+| 22 | Title large | Section headings, top app bar titles |
+| 16 | Title medium / body large | List headlines (600), body text, text fields |
+| 14–15 | Label large / body medium | Buttons, chips, tabs, supporting text |
+| 12 | Label medium / body small | Navigation labels, field labels, captions (the minimum) |
 
-### 3.3 Spacing, shape and touch
+### 3.3 Shape, elevation, states and touch
 
-- **Side margin:** 24 px. Sections are 28–32 px apart. Spacing steps: 4 / 8 / 12 / 16 / 24 / 32.
-- **Corner radius:** 16 px on cards and grouped lists. Every button and chip is a full pill.
-- **Borders:** 1 px everywhere. Cards are separated by colour, not outlines.
-- **Touch:** minimum tap target 44 px; main buttons are 52–60 px.
+- **Corners (Material scale):** text fields 4 px, chips 8 px, cards and lists 12 px, FAB 16 px, bottom sheets and dialogs 28 px. Buttons, icon buttons and the search bar are fully round.
+- **Elevation:** cards and lists level 1; FAB, dialogs and snackbars level 3; filled cards and sheets flat.
+- **State layers:** 8% overlay on hover, 10% when pressed; a 3 px ink focus ring on every control.
+- **Touch:** 48 px minimum target. Buttons are 48 px, main actions 56 px, chips 40 px.
+- **Spacing:** 24 px side margin; steps 4 / 8 / 12 / 16 / 24 / 32.
 
 ### 3.4 Icons
 
-22 px line icons with a 1.6–1.9 px stroke, always next to a text label in navigation.
+24 px line icons with a 1.9–2 px stroke, matching Material Symbols Outlined. Navigation icons always have a text label.
 
 ### 3.5 Dark mode
 
-The same layout and the same lime. Surfaces step up in brightness from the background (`#1D1D1D` → `#282828` → `#333333`), and routes switch to a lighter blue (`#86A6FF`) so they show up on the dark map.
+The same layout and the same lime. Surfaces use the dark Material roles (`#1D1D1D` surface, `#282828` cards, `#333333`–`#3D3D3D` containers), and routes switch to a lighter blue (`#86A6FF`) so they show up on the dark map.
 
 ---
 
-## 4. Components
+## 4. Components (Material 3)
 
-| Component | Rules |
-|---|---|
-| **Main button** | Lime fill, ink label, 52–60 px tall. At most one per screen area ("Invite to run", "Register", "Post run"). |
-| **Secondary button** | 1 px grey outline pill, no fill ("Say hi", "Join", "Invite"). Fills with ink once done ("Going"). |
-| **Filter chip** | 40 px pill. Off: no fill, grey outline, grey text. On: white fill, 1 px ink outline, ink text. On the Events screen, tapping a chip steps through its options. |
-| **Segmented toggle** | Map/List and Join/Create. The selected side is a white pill with a soft shadow on a grey track. |
-| **Tab bar** | 5 labelled tabs: Home, Runners, Events, Chats, Profile. The active tab is ink with a short bar above it; the others are tertiary grey. No fill. |
-| **Grouped list** | One white card with 16 px corners holding rows divided by hairlines: runs, events, routes, runners, settings. Replaces separate bordered cards. Dates and times sit in a fixed 44 px column as plain text, not in a box. |
-| **Runner pin** | 48 px initials circle with a white ring. The selected pin is 60 px with a lime ring and opens a preview card. |
-| **Date block** | Month abbreviation above a large day number. Used for events and run times in every list. |
-| **Invite card** | An item in the chat: route preview, time, meeting point, pace, and "I'm in" / "Can't make it". After answering it shows the choice and a "Change" link. |
-| **Toggle (settings)** | Shows On/Off as text, not just colour. |
-| **Avatars** | Initials on muted tones until real photos replace them (§10). |
+Class names are from `support.js`.
+
+| Component | Class | Where | Rules |
+|---|---|---|---|
+| **Filled button** | `.md-btn.filled` (`.lg` = 56 px) | Get started, Log in, Invite to run, Register, Post run, Join this run | Lime fill, ink label. 56 px for the main action at the bottom of a screen, 48 px inside cards. One per area. |
+| **Outlined button** | `.md-btn.outlined` | Say hi, I already have an account, one-time code, Edit profile | 1 px outline, ink label. The alternative to a filled button. |
+| **Tonal button** | `.md-btn.tonal` | Use my current location, Going / You're going, List ↔ Map | Secondary-container fill. Also the "done" state after joining: full-contrast ink with a check, never faded. Leaving is a separate text button that confirms with a snackbar and Undo. |
+| **Text button** | `.md-btn.text` | See all, Forgot password?, Create an account, Change, Clear | No container; underlined ink label so it reads as a link outdoors. 48 px tall (`.sm` 40 px). |
+| **Icon button** | `.md-icon-btn` (`.tonal`, `.surface`, `.outlined`, `.filled`) | Back, search, notifications, settings, share, save, close, send | 48 px with an accessible name. Tonal in top bars, surface over maps, standard in app bars. Toggles (save, follow) turn secondary-container when on. |
+| **FAB** | `.md-fab.surface.sm` | Show my location | 48 px, 16 px corners, level 3 shadow. |
+| **Badge** | `.md-badge.lg` | Notifications | Large badge with the count, error colour. |
+| **Filter chip** | `.md-chip` + `aria-pressed` | Map filters, Events filters, run time, who can join | 8 px corners, 40 px. Selected: secondary-container with a leading check. Over maps: `.elevated`. Events chips step through options with a dropdown arrow. |
+| **Assist / suggestion chip** | `.md-chip.assist`, `.md-chip` | "Did you mean" areas, chat quick replies | One tap does the thing; no check. |
+| **Segmented button** | `.md-seg` | List / Map on Events | 48 px, outlined; the selected segment gets secondary-container and a check. |
+| **Primary tabs** | `.md-tabs` | Runner profile, your profile, group runs | 48 px, equal widths, 3 px rounded indicator; sticky while scrolling. |
+| **Navigation bar** | `.md-nav` | Home, Runners, Events, Chats, Profile | Surface-container bar; the active destination has a 64×32 pill indicator in secondary-container behind its icon and a bold label. |
+| **Top app bar** | `.md-top` | Log in, onboarding steps, chat | 64 px, leading back-arrow icon button, title-large title. |
+| **Search bar** | — | Events, runners map | 56 px, fully round, surface-container-high, clear icon button. |
+| **Outlined text field** | `.md-field` (`.err`) | Log in, onboarding area, guardian details | 56 px, 4 px corners, label in the outline. Focus: 2 px ink. Error: 2 px error outline, red label, message below. |
+| **Cards** | `.md-card` (`.outlined`, `.filled`, `.primary`) | Runs, events, run invite, find-a-partner | 12 px corners. Elevated by default; outlined for the chat invite; filled for insets; "Find a running partner" is the one primary (lime) card. |
+| **List** | `.md-list`, `.md-list-item` | Runs, events, routes, settings, onboarding options | Rows ≥ 56 px (72 px with two lines) in one elevated card, split by outline-variant dividers. Dates and times sit in a fixed 44 px leading column. |
+| **Radio / checkbox** | `.md-radio` | Map visibility, race distance, onboarding choices | Radio for one choice, checkbox (4 px corners) for several. The whole row is the target; selected rows also get a 2 px ink outline and secondary-container fill. |
+| **Switch** | `.md-switch` | Live run sharing, automatic sharing | 52×32; on = lime track with an ink handle, plus "On" written beside it. |
+| **Linear progress** | `.md-progress` | Onboarding steps | 4 px, secondary-container track, ink indicator. |
+| **Snackbar** | `.md-snackbar` / `.toast` | Undo leave, saved event, link copied, failed join | Inverse surface, 4 px corners, above the navigation bar, one lime text action. |
+| **Bottom sheet** | `.sheet` | Runner preview, cluster list, more options | 28 px top corners, 32×4 drag handle, over a scrim. |
+| **Dialog** | `.dlg` | Block a runner | 28 px corners, headline-small title, actions right-aligned: text "Cancel", red filled "Block". |
+| **Banner** (Runloop addition) | `.bn` | Offline, air quality, errors | Material 3 has no banner: a 12 px-corner card with icon and bold lead-in; neutral, warning or error. |
+| **Skeleton, empty state** | `.sk`, `.empty` | Loading, nothing here | Shimmering surface-container blocks (still under reduced motion); empty states have an icon, title, one sentence and one button. |
+| **Runloop-only** | — | Maps, pins, date block, stat grid, invite card content, elevation chart | Not Material components; they use Material colour roles and shapes. |
 
 ---
 
 ## 5. Screens
 
-Navigation is the 5-tab bar (§4). Onboarding comes first; everything else is reachable from the tabs.
+Navigation is the Material navigation bar with 5 destinations (§4). Onboarding comes first; everything else is reachable from the tabs.
 
 ### 5.1 Onboarding
 
@@ -163,10 +163,11 @@ Four short steps: **running level**, **usual pace**, **preferred distances** (yo
 
 "I already have an account" on the welcome screen opens **Log in**: phone number or email plus password, or a 6-digit one-time code by text. "Forgot password?" sends a reset link. Success goes straight to Home.
 
-- Visible labels, correct autofill types and a Show button on the password.
+- Material outlined text fields with the label in the outline, correct autofill types, and an eye icon button to show the password.
+- **Tap to autofill:** tapping either empty field fills in the saved phone number and password (sample: 9841234567). Both fields turn primary-container and a line under the first says "Filled in from your saved password" with **Clear**. After Clear, tapping doesn't fill again.
 - Errors sit under the field; a wrong password shows tries left, and too many wrong tries pause password login for 15 minutes (one-time code still works).
 - No account found → offers "Create an account". The reset screen never reveals whether an account exists and masks where it sent the link.
-- Prototype states: empty, filled, show password, missing details, logging in, code, wrong code, forgot, reset sent, wrong password, not found, locked, offline. The prototype panel's "Start as" chips jump to New user (onboarding) or Returning user (Log in).
+- Prototype states: empty, filled, filled in automatically, show password, missing details, logging in, code, wrong code, forgot, reset sent, wrong password, not found, locked, offline. The prototype panel's "Start as" chips jump to New user (onboarding) or Returning user (Log in).
 
 ### 5.2 Home
 
@@ -256,8 +257,8 @@ Home, Nearby and Event detail have dark versions in the prototype (§3.5).
 Target: WCAG 2.2 AA.
 
 - **Contrast:** all text passes 4.5:1 at its size against every surface it sits on (§3.1). Tertiary grey is never placed on lime.
-- **Targets:** at least 44 px; main actions 52–60 px, in the lower half of the screen.
-- **Not colour alone:** difficulty is written as a word, toggles show On/Off text, selected chips change outline and text as well as fill, and the active tab has a bar as well as a colour change.
+- **Targets:** at least 48 px (Material); main actions 56 px, in the lower half of the screen. Chips are 40 px.
+- **Not colour alone:** difficulty is written as a word, switches show On/Off text, selected chips and segments add a check mark, selected rows add a 2 px outline, and the active navigation destination has a pill indicator and a bold label.
 - **Maps:** every map has a List view with the same results (Nearby, Events).
 - **Text size:** never below 12 px, and 12 px only for captions. Layouts should reflow when the system font size is increased; this still needs testing on a device.
 - **Outdoors:** "Higher contrast" is being evaluated for very bright sun (§3.1).
