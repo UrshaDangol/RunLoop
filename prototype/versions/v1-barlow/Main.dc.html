@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runloop onboarding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#0D0F12;--mute:#4A5059;--line:#CDD1C6;--acc:#C6F21C;--on:#0D0F12;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#0B0D10;--sf:#16191E;--sf2:#20252C;--ink:#F2F4EE;--mute:#A8AFB9;--line:#323840;--blue:#86A6FF;--map:#181C22;--road:#2D343D;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column">
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column">
+  <div style="height:470px;background:var(--acc);color:var(--on);position:relative;overflow:hidden">
+    <svg viewBox="0 0 390 470" width="390" height="470" aria-hidden="true" style="position:absolute;inset:0">
+      <path d="M60 330 C20 230 90 120 200 120 C320 120 360 230 300 300 C250 360 150 380 120 300 C95 235 170 190 220 215 C265 238 250 290 205 290" fill="none" stroke="#0D0F12" stroke-width="10" stroke-linecap="round"></path>
+      <path d="M60 330 C20 230 90 120 200 120 C320 120 360 230 300 300 C250 360 150 380 120 300" fill="none" stroke="#C6F21C" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round"></path>
+      <circle cx="60" cy="330" r="16" fill="#0D0F12"></circle>
+      <circle cx="300" cy="300" r="13" fill="#0D0F12"></circle>
+      <circle cx="200" cy="120" r="13" fill="#0D0F12"></circle>
+      <circle cx="205" cy="290" r="9" fill="#0D0F12"></circle>
+    </svg>
+    <p class="hd" style="position:absolute;left:24px;top:56px;margin:0;font-size:22px;font-family:Barlow,sans-serif;font-weight:800">runloop</p>
+    <p style="position:absolute;right:24px;top:60px;margin:0;font-size:13px;font-weight:600">Kathmandu</p>
+  </div>
+  <div style="padding:28px 24px 34px;display:flex;flex-direction:column;gap:14px;flex:1">
+    <h1 class="hd" style="margin:0;font-size:44px;line-height:1">Find your running people.</h1>
+    <p style="margin:0;font-size:17px;line-height:1.45;color:var(--mute)">Join runs near you, meet partners at your pace, and never miss a race in the valley.</p>
+    <div style="flex:1"></div>
+    <button onClick="{{start}}" style="height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:700">Get started</button>
+    <a href="Home.dc.html" style="height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">I already have an account</a>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{inFlow}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:52px 24px 34px;gap:22px;box-sizing:border-box;min-height:0">
+  <div style="display:flex;align-items:center;gap:14px">
+    <button onClick="{{back}}" aria-label="Back" style="width:48px;height:48px;border-radius:24px;border:1.5px solid var(--line);background:var(--sf);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </button>
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:13px;font-weight:600;color:var(--mute)">{{stepLabel}}</span>
+      <div style="height:6px;border-radius:3px;background:var(--sf2)"><div style="height:6px;border-radius:3px;background:var(--ink);width:{{pct}}%"></div></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h1 class="hd" style="margin:0;font-size:34px;line-height:1.05">{{q}}</h1>
+    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">{{sub}}</p>
+  </div>
+
+  <sc-if value="{{opts}}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{options}}" as="item" hint-placeholder-count="4">
+      <button onClick="{{item.pick}}" aria-pressed="{{item.on}}" style="min-height:68px;border-radius:16px;border:2px solid {{item.bd}};background:{{item.bg}};color:var(--ink);display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left">
+        <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:700">{{item.t}}</span><span style="font-size:14px;color:var(--mute)">{{item.d}}</span></span>
+        <span style="width:26px;height:26px;border-radius:13px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:{{item.dot}}">
+          <sc-if value="{{item.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C6F21C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{s4}}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <button onClick="{{useLoc}}" style="min-height:60px;border-radius:16px;border:2px solid var(--ink);background:var(--sf);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:17px;font-weight:700">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+      Use my current location
+    </button>
+    <label for="area" style="font-size:14px;font-weight:600">Or type your neighbourhood</label>
+    <input id="area" value="{{area}}" style="height:56px;border-radius:14px;border:2px solid var(--line);background:var(--sf);color:var(--ink);padding:0 16px;font-size:17px;font-family:inherit">
+    <div style="display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--sf2)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg>
+      <p style="margin:0;font-size:14px;line-height:1.45">Others only ever see your <b>area</b>, never your exact spot. You can turn sharing off any time in Settings.</p>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="flex:1"></div>
+  <p style="margin:0;font-size:14px;color:var(--mute);text-align:center">{{hint}}</p>
+  <button onClick="{{next}}" disabled="{{blocked}}" style="height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:700;opacity:{{op}}">{{nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{s5}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:84px 24px 34px;gap:18px">
+  <div style="width:72px;height:72px;border-radius:36px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:var(--on)">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+  </div>
+  <h1 class="hd" style="margin:0;font-size:40px;line-height:1">You're in the loop.</h1>
+  <div style="display:flex;flex-direction:column;border-radius:18px;background:var(--sf);border:1.5px solid var(--line)">
+    <sc-for list="{{summary}}" as="row" hint-placeholder-count="4">
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px"><span style="color:var(--mute)">{{row.k}}</span><b style="text-align:right">{{row.v}}</b></div>
+    </sc-for>
+  </div>
+  <p style="margin:0;font-size:15px;color:var(--mute);line-height:1.45">12 runners near Lazimpat match your pace. (Placeholder count.)</p>
+  <div style="flex:1"></div>
+  <a href="Home.dc.html" style="height:60px;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center">Show runs near me</a>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 0, level: null, pace: null, dist: [], area: 'Lazimpat, Kathmandu' };
+  }
+  renderVals() {
+    const s = this.state;
+    const LEVEL = [
+      { t: 'Just starting', d: 'Run-walk, usually under 5 km' },
+      { t: 'Running regularly', d: '2–4 runs a week, no race plan' },
+      { t: 'Training for a race', d: 'Following a plan, chasing a time' }
+    ];
+    const PACE = [
+      { t: 'Slower than 7:00 /km', d: 'Easy, chatty pace' },
+      { t: '6:00 – 7:00 /km', d: 'Comfortable steady runs' },
+      { t: '5:00 – 6:00 /km', d: 'Moderate to tempo' },
+      { t: 'Faster than 5:00 /km', d: 'Quick groups and intervals' }
+    ];
+    const DIST = [
+      { t: '5K', d: 'Short and social' },
+      { t: '10K', d: 'The weekday classic' },
+      { t: 'Half marathon', d: '21.1 km' },
+      { t: 'Marathon', d: '42.2 km' },
+      { t: 'Trail', d: 'Hills like Phulchoki and Shivapuri' }
+    ];
+    const STEPS = {
+      1: { q: 'How do you run right now?', sub: 'We match you with runners at a similar level.', key: 'level', list: LEVEL },
+      2: { q: 'What is your usual pace?', sub: 'A rough guess is fine. You can change it later.', key: 'pace', list: PACE },
+      3: { q: 'Which distances do you like?', sub: 'Pick all that apply.', key: 'dist', list: DIST, multi: true },
+      4: { q: 'Where do you usually run?', sub: 'We show runs and runners around this area.' }
+    };
+    const cur = STEPS[s.step] || {};
+    const options = cur.key ? cur.list.map((o) => {
+      const on = cur.multi ? s.dist.includes(o.t) : s[cur.key] === o.t;
+      return {
+        ...o, on,
+        bg: on ? 'var(--acc)' : 'var(--sf)', bd: on ? 'var(--ink)' : 'var(--line)', dot: on ? 'var(--ink)' : 'transparent',
+        pick: () => {
+          if (cur.multi) this.setState({ dist: on ? s.dist.filter((x) => x !== o.t) : [...s.dist, o.t] });
+          else this.setState({ [cur.key]: o.t });
+        }
+      };
+    }) : [];
+    const ok = s.step === 1 ? !!s.level : s.step === 2 ? !!s.pace : s.step === 3 ? s.dist.length > 0 : true;
+    const go = (n) => () => this.setState({ step: Math.max(0, Math.min(5, n)) });
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      s0: s.step === 0, inFlow: s.step >= 1 && s.step <= 4, opts: s.step >= 1 && s.step <= 3, s4: s.step === 4, s5: s.step === 5,
+      q: cur.q || '', sub: cur.sub || '', options,
+      stepLabel: 'Step ' + s.step + ' of 4', pct: s.step * 25,
+      start: go(1), back: go(s.step - 1), next: ok ? go(s.step + 1) : () => {},
+      blocked: !ok, op: ok ? 1 : 0.45,
+      hint: ok ? '' : 'Choose an option to continue',
+      nextLabel: s.step === 4 ? 'Finish' : 'Continue',
+      area: s.area,
+      useLoc: () => this.setState({ area: 'Lazimpat, Kathmandu (from GPS)' }),
+      summary: [
+        { k: 'Level', v: s.level || '—' },
+        { k: 'Usual pace', v: s.pace || '—' },
+        { k: 'Distances', v: s.dist.join(', ') || '—' },
+        { k: 'Area', v: s.area }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kathmandu Valley Marathon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#0D0F12;--mute:#4A5059;--line:#CDD1C6;--acc:#C6F21C;--on:#0D0F12;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#0B0D10;--sf:#16191E;--sf2:#20252C;--ink:#F2F4EE;--mute:#A8AFB9;--line:#323840;--blue:#86A6FF;--map:#181C22;--road:#2D343D;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0 0 100px 0;overflow-y:auto">
+
+  <div style="position:relative;height:270px;background:var(--map)">
+    <svg viewBox="0 0 390 270" width="390" height="270" aria-label="Route map: loop from Narayanhiti through Ring Road and Patan" style="position:absolute;inset:0">
+      <path d="M-10 210 C70 180 130 250 210 214 S330 170 400 196" style="fill:none;stroke:var(--water);stroke-width:12"></path>
+      <rect x="168" y="120" width="38" height="30" rx="6" style="fill:var(--park)"></rect>
+      <ellipse cx="200" cy="150" rx="150" ry="104" style="fill:none;stroke:var(--road);stroke-width:9"></ellipse>
+      <path d="M190 92 C120 70 62 110 54 150 S92 236 170 240 S330 230 346 160 S280 70 190 92 Z" style="fill:none;stroke:var(--blue);stroke-width:5;stroke-linejoin:round"></path>
+      <circle cx="190" cy="92" r="11" style="fill:#C6F21C;stroke:#0D0F12;stroke-width:3"></circle>
+      <text x="206" y="88" style="fill:var(--ink);font:700 14px Barlow,sans-serif">Start / finish</text>
+      <text x="56" y="252" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Bagmati</text>
+      <text x="230" y="260" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Patan</text>
+    </svg>
+    <a href="Events.dc.html" aria-label="Back to events" style="position:absolute;left:14px;top:48px;width:44px;height:44px;border-radius:22px;background:var(--sf);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.18)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <button onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="{{saveLabel}}" style="position:absolute;right:14px;top:48px;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:{{saveBg}};color:{{saveFg}};font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.18)">{{saveText}}</button>
+  </div>
+
+  <div style="padding:18px 20px 24px;display:flex;flex-direction:column;gap:18px">
+    <div>
+      <span style="display:inline-block;padding:3px 9px;border-radius:10px;background:#1F4FE0;color:#fff;font-size:12px;font-weight:700">Road race · Intermediate</span>
+      <h1 class="hd" style="margin:8px 0 0;font-size:34px;line-height:1">Kathmandu Valley Marathon</h1>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+      <div style="padding:12px;border-radius:16px;background:var(--sf);border:1.5px solid var(--line)"><span style="display:block;font-size:12px;font-weight:600;color:var(--mute)">Date &amp; start</span><b style="font-size:16px">Sun 21 Feb 2027</b><span style="display:block;font-size:14px;color:var(--mute)">Flag-off 6:00 AM</span></div>
+      <div style="padding:12px;border-radius:16px;background:var(--sf);border:1.5px solid var(--line)"><span style="display:block;font-size:12px;font-weight:600;color:var(--mute)">Start location</span><b style="font-size:16px">Narayanhiti gate</b><span style="display:block;font-size:14px;color:var(--mute)">Durbar Marg</span></div>
+    </div>
+
+    <section>
+      <h2 class="hd" style="margin:0 0 10px;font-size:22px">Pick a distance</h2>
+      <div role="radiogroup" aria-label="Distance category" style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;border:2px solid {{c.bd}};background:{{c.bg}};text-align:left">
+            <b class="hd" style="width:56px;font-size:28px;flex:none">{{c.k}}</b>
+            <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">{{c.name}}</b><span style="font-size:14px;color:var(--mute)">{{c.meta}}</span></span>
+            <b style="font-size:16px">{{c.fee}}</b>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Elevation">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px">
+        <h2 class="hd" style="margin:0;font-size:22px">Elevation</h2>
+        <span style="font-size:14px;font-weight:600;color:var(--mute)">{{elev}}</span>
+      </div>
+      <svg viewBox="0 0 350 90" width="100%" height="90" aria-label="{{elevAria}}" style="display:block;border-radius:14px;background:var(--sf);border:1.5px solid var(--line)">
+        <path d="{{elevArea}}" style="fill:var(--sf2)"></path>
+        <path d="{{elevLine}}" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round"></path>
+      </svg>
+    </section>
+
+    <section>
+      <h2 class="hd" style="margin:0 0 10px;font-size:22px">Runners you know</h2>
+      <div style="padding:14px;border-radius:16px;background:var(--sf);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="display:flex">
+            <span style="width:40px;height:40px;border-radius:20px;background:#1F4FE0;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--sf)">AG</span>
+            <span style="width:40px;height:40px;border-radius:20px;background:#7A3DB8;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--sf);margin-left:-10px">BS</span>
+            <span style="width:40px;height:40px;border-radius:20px;background:#3B4250;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid var(--sf);margin-left:-10px">SR</span>
+          </span>
+          <span style="flex:1;font-size:16px;line-height:1.35"><b>Aasha, Bibek, Sunita</b> and 143 others from Runloop are going</span>
+        </div>
+        <a href="GroupRun.dc.html" style="height:48px;border-radius:14px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">Find a training group for this race</a>
+      </div>
+    </section>
+    <p style="margin:0;font-size:12px;color:var(--mute)">Sample event. Date, fees, route and counts are placeholder data; the organiser's site is the source of truth.</p>
+  </div>
+</div>
+
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:var(--bg);border-top:1.5px solid var(--line);display:flex;gap:12px;align-items:center">
+  <span style="flex:none"><span style="display:block;font-size:12px;font-weight:600;color:var(--mute)">{{selName}}</span><b class="hd" style="font-size:22px">{{selFee}}</b></span>
+  <a href="#register" aria-label="Register on the organiser's site (opens in browser)" style="flex:1;height:56px;border-radius:16px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:800">Register<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cat: '21K', saved: false };
+  }
+  renderVals() {
+    const s = this.state;
+    const C = [
+      { k: '42K', name: 'Full marathon', meta: 'Cut-off 6 h · 2 laps', fee: 'Rs 2,500', gain: 310, pts: [20, 34, 26, 48, 40, 58, 30, 44, 24, 36, 20] },
+      { k: '21K', name: 'Half marathon', meta: 'Cut-off 3 h 30 · 1 lap', fee: 'Rs 1,800', gain: 160, pts: [20, 30, 42, 36, 52, 40, 30, 24, 20] },
+      { k: '10K', name: '10K fun run', meta: 'Cut-off 1 h 45 · city loop', fee: 'Rs 1,200', gain: 60, pts: [20, 26, 32, 28, 24, 20] }
+    ];
+    const cats = C.map((c) => {
+      const on = c.k === s.cat;
+      return { ...c, on, bd: on ? 'var(--ink)' : 'var(--line)', bg: on ? 'var(--sf)' : 'transparent', pick: () => this.setState({ cat: c.k }) };
+    });
+    const sel = C.find((c) => c.k === s.cat);
+    const n = sel.pts.length - 1;
+    const xy = sel.pts.map((v, i) => [Math.round(10 + (i / n) * 330), 80 - v]);
+    const line = 'M' + xy.map((p) => p.join(' ')).join(' L');
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      cats, selName: sel.name, selFee: sel.fee,
+      elev: '+' + sel.gain + ' m total climb',
+      elevAria: 'Elevation profile for the ' + sel.name + ', ' + sel.gain + ' metres of climbing',
+      elevLine: line, elevArea: line + ' L340 90 L10 90 Z',
+      saved: s.saved, saveText: s.saved ? 'Saved' : 'Save',
+      saveLabel: s.saved ? 'Saved. Tap to remove' : 'Save this event',
+      saveBg: s.saved ? 'var(--acc)' : 'var(--sf)', saveFg: s.saved ? 'var(--on)' : 'var(--ink)',
+      toggleSave: () => this.setState({ saved: !s.saved })
+    };
+  }
+}
+</script>
+</body>
+</html>

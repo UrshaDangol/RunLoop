@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runloop: design doc</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--line:#D2D2CC;--acc:#C6F21C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Barlow,system-ui,sans-serif;text-wrap:pretty}
+  h1,h2,h3{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+  h1{font-size:56px}
+  h2{font-size:34px;margin:0 0 16px}
+  h3{font-size:22px;margin:0 0 6px}
+  a{color:var(--ink)}
+  .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;max-width:1240px;margin:0 auto;padding:0 32px}
+  nav{position:sticky;top:0;align-self:start;padding:40px 0;display:flex;flex-direction:column;gap:2px}
+  nav b{font-family:'Barlow Semi Condensed',sans-serif;font-size:22px;margin-bottom:12px}
+  nav a{text-decoration:none;padding:6px 10px;border-radius:8px;font-weight:600;color:var(--mute)}
+  nav a:hover{background:var(--sf2);color:var(--ink)}
+  main{padding:40px 0 120px;min-width:0}
+  section{padding:40px 0;border-top:1.5px solid var(--line)}
+  .lede{font-size:21px;max-width:760px;margin:16px 0 0}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .tag{padding:4px 12px;border-radius:14px;background:var(--sf2);font-size:14px;font-weight:700}
+  .cta{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:14px;background:var(--acc);font-weight:700;text-decoration:none;margin-top:24px}
+  p{max-width:760px;margin:0 0 12px}
+  ul{margin:0;padding-left:20px;max-width:760px}
+  li{margin:4px 0}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .box{background:var(--sf);border:1.5px solid var(--line);border-radius:16px;padding:18px 20px}
+  .box p{margin:0}
+  .num{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1}
+  table{width:100%;border-collapse:collapse;background:var(--sf);border:1.5px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1.5px solid var(--line);vertical-align:middle}
+  th{background:var(--sf2);font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--sf2);padding:1px 6px;border-radius:6px}
+  .sw{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid rgba(0,0,0,.18);margin-right:8px}
+  .screen{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1.5px dashed var(--line)}
+  .screen:last-child{border-bottom:0}
+  .screen img{width:260px;border-radius:24px;box-shadow:0 8px 24px rgba(0,0,0,.14);display:block}
+  .screen .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:14px 0 4px}
+  .pair{display:flex;gap:16px}
+  .pair img{width:200px}
+  .note{background:#FFE2B8;border:1.5px solid #E9A100;border-radius:16px;padding:16px 20px;max-width:760px}
+  .samp{font-family:'Barlow Semi Condensed',sans-serif;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <b>Runloop</b>
+  <a href="#overview">Overview</a>
+  <a href="#audience">Who it's for</a>
+  <a href="#why">Why Runloop</a>
+  <a href="#patterns">Patterns</a>
+  <a href="#principles">Principles</a>
+  <a href="#system">Design system</a>
+  <a href="#components">Components</a>
+  <a href="#screens">Screens</a>
+  <a href="#maps">Maps</a>
+  <a href="#states">States &amp; edge cases</a>
+  <a href="#privacy">Privacy &amp; safety</a>
+  <a href="#content">Content &amp; data</a>
+  <a href="#open">Open questions</a>
+</nav>
+<main>
+  <header id="overview">
+    <h1>Runloop design doc</h1>
+    <p class="lede">Runloop is a running-only app for anyone who wants to stay fit and would rather not do it alone, from teenagers to people in their seventies. It helps you find a running buddy or group nearby and see every upcoming running event, from community 5Ks to marathons and trail races, in one feed that holds nothing but running. It launches in Kathmandu, and nothing in the design is tied to one city.</p>
+    <div class="meta"><span class="tag">Mobile, 390×844</span><span class="tag">Light + dark</span><span class="tag">10 screens, 102 states</span><span class="tag">Updated 9 Dec 2026</span></div>
+    <a class="cta" href="http://127.0.0.1:4323/">Open the clickable prototype</a>
+  </header>
+
+  <section id="audience">
+    <h2>Who it's for</h2>
+    <p>Every age group, from legal minors to older adults. What they share is a goal (stay fit) and a wish (a buddy to do it with). Ability ranges from brisk walking to racing marathons.</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box"><h3>Young runners (under 18)</h3><p>School and college students starting out or training for a school race. They need company that is safe, and a parent or guardian who knows where they are.</p></div>
+      <div class="box"><h3>Adults looking for company</h3><p>From beginners on their first 5K to people who run every week. They want a partner at their pace, a group run nearby, or simply company on the Ring Road at 6 AM.</p></div>
+      <div class="box"><h3>Older adults staying active</h3><p>People in their fifties, sixties and beyond who walk, walk-run or jog to stay healthy. They want an easy pace, a regular group and a familiar meeting point, with large, clear text and nothing to figure out.</p></div>
+      <div class="box"><h3>Racers planning their season</h3><p>Any age. They want to know what races are coming up, the distance and climb, the cost, and who else is going, without searching through Facebook pages.</p></div>
+    </div>
+    <p style="margin-top:16px">All of them often use the app one-handed, outdoors, in bright sun, sometimes mid-run. That context drives most of the decisions below.</p>
+  </section>
+
+  <section id="why">
+    <h2>Why Runloop: only running</h2>
+    <p>Today, running news is scattered across Facebook, Instagram and messaging groups, mixed in with everything else those feeds show. Runners miss marathon registrations, club runs and race-day updates because they're buried under unrelated posts, ads and videos.</p>
+    <p>Runloop shows <b>only running</b>: events, group runs, running partners and posts from runners and organisers. There's no general news feed, no unrelated videos and no ads for other things.</p>
+    <div class="grid2" style="margin-top:16px">
+      <div class="box"><h3>Never miss an event</h3><p>Every race and community run in your area is listed in one place, with registration dates and reminders, so a marathon isn't missed because a post scrolled past.</p></div>
+      <div class="box"><h3>Running content, nothing else</h3><p>Posts must be about running: run plans, routes, results, event updates and training tips. Off-topic posts can be reported and are removed.</p></div>
+    </div>
+  </section>
+
+  <section id="patterns">
+    <h2>Patterns borrowed from fitness apps</h2>
+    <p>Some patterns follow what runners already know from popular fitness apps, so the app feels familiar from the first day. They are restyled in Runloop's own type, colours and shapes and are not copied:</p>
+    <ul>
+      <li>Round icon buttons in the top bar and over maps</li>
+      <li>A full-width map with the details on a bottom sheet</li>
+      <li>Stats shown as a small label above a large number</li>
+      <li>A profile header with two equal buttons and underline tabs below</li>
+      <li>A weekly progress card with a 12-week chart</li>
+      <li>A getting-started checklist with a segmented progress bar</li>
+    </ul>
+    <p style="margin-top:12px">What Runloop doesn't adopt: a floating tab bar, a bright brand colour on every button, paid-feature banners, and challenges for other sports.</p>
+  </section>
+
+  <section id="principles">
+    <h2>Principles</h2>
+    <div class="grid2">
+      <div class="box"><h3>Readable in sunlight</h3><p>Near-black ink on off-white, with one accent colour. Numbers use heavy, condensed type. Colour never carries meaning on its own.</p></div>
+      <div class="box"><h3>One hand, mid-run</h3><p>Every target is at least 44px. Main actions are 52–60px and sit in the lower half of the screen. Chat quick replies mean no typing while running.</p></div>
+      <div class="box"><h3>Private by default</h3><p>The map shows neighbourhoods, never exact spots. Location sharing has three plain choices. Safety features are on the profile screen, not hidden in a submenu.</p></div>
+      <div class="box"><h3>Only running</h3><p>Every screen and every post is about running. If something isn't helping someone run, find a buddy or join an event, it doesn't belong in the app.</p></div>
+      <div class="box"><h3>Works for every age</h3><p>Large text and big targets by default, plain words, no gestures you have to discover. Paces include walk-run, so no one is too slow to join.</p></div>
+      <div class="box"><h3>Local content, portable layout</h3><p>Kathmandu appears only in the content: place names, rupees and events. Layouts, units and components work in any city.</p></div>
+    </div>
+  </section>
+
+  <section id="system">
+    <h2>Design system</h2>
+    <h3>Type</h3>
+    <p>Barlow Semi Condensed 700 for headings, stats and dates. Barlow 500 for body text and labels. Use only these sizes:</p>
+    <table style="margin:12px 0 28px">
+      <tr><th>Size</th><th>Use</th><th>Sample</th></tr>
+      <tr><td>44</td><td>Onboarding headline</td><td class="samp" style="font-size:44px">Find your people.</td></tr>
+      <tr><td>34</td><td>Screen titles (profile, event)</td><td class="samp" style="font-size:34px">Kathmandu Valley Marathon</td></tr>
+      <tr><td>28</td><td>Screen titles, big stats and dates</td><td class="samp" style="font-size:28px">5:40 /km</td></tr>
+      <tr><td>22</td><td>Section headings, card stats</td><td class="samp" style="font-size:22px">Runs near you today</td></tr>
+      <tr><td>18</td><td>Emphasised body text, list titles</td><td style="font-size:18px;font-weight:700">Ratna Park easy loop</td></tr>
+      <tr><td>16</td><td>Body text, buttons</td><td style="font-size:16px">Meet at the Bhrikuti Mandap gate</td></tr>
+      <tr><td>14</td><td>Secondary text, chips, tab labels</td><td style="font-size:14px">1.2 km away · 14 going</td></tr>
+      <tr><td>12</td><td>Captions and small print only (minimum)</td><td style="font-size:12px">Sample data</td></tr>
+    </table>
+
+    <h3>Colour</h3>
+    <p>Colours are assigned by <b>importance</b>. The more a piece of the screen matters, the higher its contrast. There is one black (<code>#1D1D1D</code>) and one accent (lime). Lime is only ever a <b>fill</b> with black text on it, never text or a thin line.</p>
+    <table style="margin:12px 0 16px">
+      <tr><th>Level</th><th>Token</th><th>Light</th><th>Dark</th><th>Use</th><th>Contrast</th></tr>
+      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Actions</td></tr>
+      <tr><td>1 · Primary</td><td><code>--acc</code> + <code>--on</code></td><td><span class="sw" style="background:#C6F21C"></span>lime / #1D1D1D</td><td><span class="sw" style="background:#C6F21C"></span>same</td><td>One main action per area: Invite to run, Register, Post run. Also selected chips and the active tab</td><td>12.9:1</td></tr>
+      <tr><td>2 · Secondary</td><td><code>--ink</code> outline</td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td><span class="sw" style="background:#F2F2F2"></span>#F2F2F2</td><td>The alternative action: Say hi, Join, Can't make it</td><td>&ge;13:1</td></tr>
+      <tr><td>3 · Tertiary</td><td>text link</td><td colspan="2">same as the text colour, no box</td><td>Change, See all, I already have an account</td><td>&ge;13:1</td></tr>
+      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Text</td></tr>
+      <tr><td>1 · Primary</td><td><code>--ink</code></td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td><span class="sw" style="background:#F2F2F2"></span>#F2F2F2</td><td>Headings, names, numbers, button labels</td><td>13.9–16.9:1</td></tr>
+      <tr><td>2 · Secondary</td><td><code>--mute</code></td><td><span class="sw" style="background:#4A4A4A"></span>#4A4A4A</td><td><span class="sw" style="background:#C4C4C4"></span>#C4C4C4</td><td>Supporting lines: place, distance, descriptions</td><td>7.2–9.7:1</td></tr>
+      <tr><td>3 · Tertiary</td><td><code>--ink3</code></td><td><span class="sw" style="background:#666666"></span>#666666</td><td><span class="sw" style="background:#A0A0A0"></span>#A0A0A0</td><td>12px captions, stat labels, map labels, sample-data notes. Never on lime</td><td>4.7–6.4:1</td></tr>
+      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Surfaces (back to front)</td></tr>
+      <tr><td>0 · Page</td><td><code>--bg</code></td><td><span class="sw" style="background:#F3F4EF"></span>#F3F4EF</td><td><span class="sw" style="background:#1D1D1D"></span>#1D1D1D</td><td>Screen background</td><td></td></tr>
+      <tr><td>1 · Card</td><td><code>--sf</code></td><td><span class="sw" style="background:#FFFFFF"></span>#FFFFFF</td><td><span class="sw" style="background:#282828"></span>#282828</td><td>Cards, sheets, the tab bar</td><td></td></tr>
+      <tr><td>2 · Inset</td><td><code>--sf2</code></td><td><span class="sw" style="background:#E8EAE3"></span>#E8EAE3</td><td><span class="sw" style="background:#333333"></span>#333333</td><td>Stat tiles, tags, date blocks inside cards</td><td></td></tr>
+      <tr><td>Edge</td><td><code>--line</code></td><td><span class="sw" style="background:#D2D2CC"></span>#D2D2CC</td><td><span class="sw" style="background:#444444"></span>#444444</td><td>Outlines on buttons, chips and inputs</td><td></td></tr>
+      <tr><td>Hairline</td><td><code>--hair</code></td><td><span class="sw" style="background:#E4E4DE"></span>#E4E4DE</td><td><span class="sw" style="background:#333333"></span>#333333</td><td>Dividers inside grouped lists, the tab bar edge. Cards themselves have no border</td><td></td></tr>
+      <tr><td colspan="6" style="background:var(--sf2);font-weight:700">Information (not actions)</td></tr>
+      <tr><td>Route</td><td><code>--blue</code></td><td><span class="sw" style="background:#1F4FE0"></span>#1F4FE0</td><td><span class="sw" style="background:#86A6FF"></span>#86A6FF</td><td>Routes and "you are here". Never used for buttons</td><td></td></tr>
+      <tr><td>Map</td><td><code>--m-*</code></td><td><span class="sw" style="background:#EEECE7"></span><span class="sw" style="background:#FFFFFF"></span><span class="sw" style="background:#FADF8E"></span><span class="sw" style="background:#A6D0EF"></span><span class="sw" style="background:#C7E4BE"></span></td><td><span class="sw" style="background:#202226"></span><span class="sw" style="background:#3A3F46"></span><span class="sw" style="background:#6B5A2F"></span><span class="sw" style="background:#1A2C42"></span><span class="sw" style="background:#1D3125"></span></td><td>Land, streets, ring road, water, parks. See <a href="#maps">Maps</a></td><td></td></tr>
+      <tr><td>Warning</td><td><code>.bn.warn</code></td><td><span class="sw" style="background:#FFE2B8"></span>#FFE2B8</td><td><span class="sw" style="background:#4A3B1C"></span>#4A3B1C</td><td>Offline, unhealthy air, date changed, missing safety contact</td><td>&ge;12:1</td></tr>
+      <tr><td>Error</td><td><code>.bn.err</code> / <code>.fielderr</code></td><td><span class="sw" style="background:#FAD4CC"></span><span class="sw" style="background:#B3261E"></span></td><td><span class="sw" style="background:#4D2620"></span><span class="sw" style="background:#FF9A8A"></span></td><td>Cancelled events, field errors, failed messages, Block</td><td>&ge;4.5:1</td></tr>
+    </table>
+    <p>Contrast figures are WCAG ratios measured against every surface the colour sits on. All text passes AA (4.5:1) at its size.</p>
+    <p class="note"><b>Still open:</b> the "Higher contrast" button in the prototype previews a white background with darker secondary text (#3D3D3D) and borders, for very bright sun. The off-white background and lime haven't changed.</p>
+
+    <h3 style="margin-top:28px">Spacing, shape and touch</h3>
+    <div class="grid4">
+      <div class="box"><div class="num">24</div><p>Side margin in px. Sections are 28–32px apart. Spacing steps: 4 / 8 / 12 / 16 / 24 / 32.</p></div>
+      <div class="box"><div class="num">16 / pill</div><p>Corner radius: 16px on cards and grouped lists; every button and chip is a full pill.</p></div>
+      <div class="box"><div class="num">44+</div><p>Minimum tap target in px. Main buttons are 52–60px.</p></div>
+      <div class="box"><div class="num">1</div><p>Border width in px, everywhere. Cards are separated by colour, not outlines.</p></div>
+    </div>
+    <p style="margin-top:16px">Icons are 22px line icons with a 1.6–1.9px stroke, always next to a text label in navigation. UI text is semibold (600); bold is kept for the display face.</p>
+  </section>
+
+  <section id="components">
+    <h2>Components</h2>
+    <table>
+      <tr><th>Component</th><th>Rules</th></tr>
+      <tr><td><b>Main button</b></td><td>Lime fill, ink label, 52–60px tall. At most one per screen area ("Invite to run", "Register", "Post run").</td></tr>
+      <tr><td><b>Secondary button</b></td><td>1px grey outline pill, no fill ("Say hi", "Join", "Invite").</td></tr>
+      <tr><td><b>Done status ("Going")</b></td><td>After joining, the button turns into a status you can't tap: a soft grey pill with a check mark and "Going" (or "You're going") in full-contrast ink. It isn't faded, so it doesn't look unavailable, and it can't be tapped by accident. Screen readers hear "Going to Ratna Park easy loop. Joined, dimmed". Leaving is a separate underlined link, "Can't make it?", which confirms with a toast and Undo and tells the host.</td></tr>
+      <tr><td><b>Filter chip</b></td><td>40px pill. Off: no fill, grey outline, grey text. On: white fill, 1px ink outline, ink text. On the events screen, tapping a chip steps through its options.</td></tr>
+      <tr><td><b>Segmented toggle</b></td><td>Map/List only. The selected side is a white pill with a soft shadow on a grey track.</td></tr>
+      <tr><td><b>Underline tabs</b></td><td>For sections of one screen: Overview / Routes / Events on a runner profile, Progress / Privacy &amp; safety on your own profile, Join / Create on group runs. Full-width row of equal tabs, 52px tall; the active tab is ink with a 2px ink underline, the others tertiary grey. The row sticks to the top while scrolling.</td></tr>
+      <tr><td><b>Round icon button</b></td><td>44px white circle, no border, one 22px icon and an accessible name. Sits in the top bar (start a group run, search, notifications, settings) and floats over maps with a soft shadow (back, save, share). Used only for actions people already recognise from other apps; anything less familiar keeps a text label.</td></tr>
+      <tr><td><b>Bottom sheet</b></td><td>On screens led by a map (event detail), the content sits on a sheet with 24px top corners and a grabber, overlapping the map by 28px.</td></tr>
+      <tr><td><b>Stat grid</b></td><td>Small secondary label above a large 28px number, centred, in two or three columns, with no boxes or dividers. Used for event facts, runner stats and weekly progress.</td></tr>
+      <tr><td><b>Profile header</b></td><td>88px avatar beside the name and area, a counts line ("23 running buddies · 12 group runs"), then two equal pill buttons. On someone else's profile the second is the lime "Invite to run".</td></tr>
+      <tr><td><b>Checklist</b></td><td>"Get started" on Home for new runners: a segmented progress bar (one segment per step) above a grouped list. Done steps get a lime tick and stay visible; every step links to where it's done.</td></tr>
+      <tr><td><b>Tab bar</b></td><td>5 labelled tabs: Home, Runners, Events, Chats, Profile. The active tab is ink with a short bar above it; the others are tertiary grey. No fill.</td>
+      <tr><td><b>Grouped list</b></td><td>One white card with 16px corners holding rows split by hairlines: runs, events, routes, runners, settings. Replaces separate bordered cards. Dates and times sit in a fixed 44px column as plain text, not in a box.</td></tr></tr>
+      <tr><td><b>Runner pin</b></td><td>48px initials circle with a white ring and a small pointer underneath, so it points at its area like a map marker. The selected pin is 60px with a lime ring and opens a preview sheet.</td></tr>
+      <tr><td><b>Event pin</b></td><td>Ink teardrop marker with a lime centre, with the event's short name and date beside it in text with a halo.</td></tr>
+      <tr><td><b>Banner</b></td><td>Icon plus one or two plain sentences, bold lead-in. Neutral (grey), warning (amber) or error (red). Never colour alone: the words say what happened and what still works.</td></tr>
+      <tr><td><b>Skeleton</b></td><td>Grey blocks in the shape of the content that is loading, with a soft shimmer that stops when the phone asks for reduced motion.</td></tr>
+      <tr><td><b>Toast</b></td><td>Ink bar above the tab bar for results of an action, with one lime action (Undo, Try again). Disappears after a few seconds.</td></tr>
+      <tr><td><b>Empty state</b></td><td>Round icon, a one-line title that says what's missing, one sentence on why or what to do, and one button.</td></tr>
+      <tr><td><b>Sheet and dialog</b></td><td>Menus open as a bottom sheet with a grabber. Destructive actions (Block) ask first in a centred dialog with a red button and say exactly what will happen.</td></tr>
+      <tr><td><b>Date block</b></td><td>Month abbreviation above a large day number. Used for events and run times in every list.</td></tr>
+      <tr><td><b>Invite card</b></td><td>An item in the chat: route preview, time, meeting point, pace, and "I'm in" / "Can't make it". After answering it shows the choice and a "Change" link.</td></tr>
+    </table>
+  </section>
+
+  <section id="screens">
+    <h2>Screens</h2>
+
+    <div class="screen"><img src="screens/Main.png" alt="Onboarding welcome screen"><div>
+      <h3>Onboarding</h3>
+      <p>Five short steps: running level, usual pace (including walk-run), preferred distances (you can pick several), age range and neighbourhood. Then a summary and "Show runs near me". Runners under 18 add a parent or guardian, who gets a text to agree; they can finish setup but can't join runs until the guardian agrees.</p>
+      <div class="k">Decisions</div>
+      <ul><li>One question per screen, answered with big option cards. No typing until the location step.</li><li>Age is asked as a range, is used only for safety and suggestions, and is never shown on a profile.</li><li>Continue stays disabled until you choose, and you can always go back.</li><li>The location step says up front that others only see your area.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Login.png" alt="Log in screen"><div>
+      <h3>Log in</h3>
+      <p>"I already have an account" on the welcome screen opens Log in. Returning runners enter the phone number or email they signed up with and their password, or ask for a 6-digit one-time code by text instead. "Forgot password?" sends a reset link. After logging in they go straight to Home, skipping the onboarding questions.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Each field has a visible label, the right autofill type (username, current password, one-time code) and a Show button for the password, so older runners and password managers both work.</li><li>Errors appear next to the field that needs fixing; a wrong password says how many tries are left, and after too many wrong tries, password login pauses for 15 minutes with the one-time code offered as a way in.</li><li>When no account matches, the screen offers "Create an account" instead of a dead end.</li><li>The reset screen never says whether an account exists, and masks the number or email it sent to.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Home.png" alt="Home screen"><div>
+      <h3>Home</h3>
+      <p>Answers "who can I run with today?" A top bar of round buttons (start a group run, search, notifications), weather and air quality, a lime "Find a running partner" card, a "Get started" checklist for new runners, today's runs nearby and upcoming events.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Air quality is shown up front. It matters in Kathmandu and changes whether people run.</li><li>Join works from the run card itself, with no detail screen in between.</li><li>Only one lime card per screen, so the main action is obvious.</li><li>The checklist leads new runners, of any age, through the four steps to a first run: pace and area, say hi, join a group run, add a safety contact. It disappears once all four are done.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Nearby.png" alt="Nearby runners map"><div>
+      <h3>Nearby runners</h3>
+      <p>A full-screen map of runners by area. A search bar, the filter chips and a runner count float over the map; a round button shows your location, and a scale bar sits in the corner. Tapping a pin opens a preview sheet with pace, usual distance, usual time, "Say hi" and "Invite to run". Swiping the sheet up opens the runner's full profile as a full page (bio, routes, badges, events, report or block); swiping down returns to the map, and swiping down again closes it. The List button switches to a list of the same runners.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Pins are placed by neighbourhood, not exact location, and the screen says so.</li><li>Swiping isn't the only way: tapping the grabber, the runner's name or "Swipe up for full profile" expands the sheet, and a "Map" button collapses it. A scroll or trackpad gesture works on desktop too.</li><li>Busy areas collapse into a "+4" cluster instead of overlapping pins; tapping it lists those runners in a sheet.</li><li>The List view gives the same results for people who find maps hard to use.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Runner.png" alt="Runner profile"><div>
+      <h3>Runner profile</h3>
+      <p>A profile header (avatar, name, area, a one-line bio, running buddies and group runs), the actions "Say hi", "Invite to run" and connect, then underline tabs: <b>Overview</b> (easy pace, usual run, runs per week, badges), <b>Routes</b> and <b>Events</b>.</p>
+      <div class="k">Decisions</div>
+      <ul><li>The actions sit above the stats: you came here to decide whether to run together.</li><li>Report and block are under the "more" button in the top bar, always one tap away.</li><li>Routes show general areas and distance, never a start point.</li><li>Badges reward consistency (group runs, early mornings), not only speed, so beginners can earn them too.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Chat.png" alt="Chat with an invite card"><div>
+      <h3>Chat &amp; invites</h3>
+      <p>A one-to-one chat with a run invite you can answer inside the chat. Quick replies for the run itself: "Running late, 5 min", "I'm at the start", "Share my live run".</p>
+      <div class="k">Decisions</div>
+      <ul><li>An invite is a structured card, not just text, so time, place and pace can't be misread.</li><li>"Invite" stays in the chat header, so a conversation can become a plan in one tap.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Events.png" alt="Events list"><div>
+      <h3>Events</h3>
+      <p>Search, filters for distance, date, city and difficulty, and a List/Map toggle. Each card shows the date, place, distances, difficulty, community going and fee.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Difficulty is written as a word, not shown by colour alone.</li><li>"31 from Runloop going" gives social proof without listing names.</li><li>If no events match, the screen offers one-tap "Clear filters".</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Event.png" alt="Event detail"><div>
+      <h3>Event detail</h3>
+      <p>A full-width route map with round back, save and share buttons, and the details on a bottom sheet: the organiser with a Follow button, the title, a stat grid (date, flag-off, distance, total climb), the start location, distance options with fees, the elevation profile, who you know that's going, and Register.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Following an organiser means you're told when they announce a new event or open registration, so you don't miss it.</li><li>Choosing a distance updates the distance and climb in the stat grid, the elevation chart and the fee in the fixed bottom bar.</li><li>Register opens the organiser's site (shown by the external-link icon). Runloop doesn't take payments.</li><li>"Find a training group for this race" links events to group runs.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/GroupRun.png" alt="Create a group run"><div>
+      <h3>Group runs</h3>
+      <p>Two underline tabs. <b>Create:</b> day, time, meeting point, distance stepper, pace band and who can join. <b>Join:</b> open runs nearby showing spots left, pace and host.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Meeting points are public places, not home addresses.</li><li>A "Mixed / no one left behind" pace option makes groups welcoming for beginners.</li><li>"Who can join" includes Women only.</li></ul>
+    </div></div>
+
+    <div class="screen"><img src="screens/Settings.png" alt="Profile and privacy"><div>
+      <h3>Your profile, progress &amp; privacy</h3>
+      <p>The same profile header as other runners see, with "Edit profile" and "Share profile". Two tabs: <b>Progress</b> (this week's distance, time and runs, a 12-week chart and recent runs) and <b>Privacy &amp; safety</b> (location visibility, live-run sharing with a trusted contact, and the usual settings). The settings button in the top bar opens Privacy &amp; safety.</p>
+      <div class="k">Decisions</div>
+      <ul><li>Each privacy choice explains in plain words who will see what.</li><li>Toggles show On/Off as text, not just colour.</li><li>Progress counts every run, walk-runs included, so older and newer runners see their effort too. There is no leaderboard.</li></ul>
+    </div></div>
+
+    <div class="screen"><div class="pair" style="grid-column:1/-1"><img src="screens/Home-dark.png" alt="Home, dark"><img src="screens/Nearby-dark.png" alt="Nearby, dark"><img src="screens/Event-dark.png" alt="Event detail, dark"></div></div>
+    <div><h3>Dark mode</h3><p>The same layout and the same lime. Surfaces step up in brightness from the background, and routes switch to a lighter blue so they show up on the dark map.</p></div>
+  </section>
+
+  <section id="maps">
+    <h2>Maps</h2>
+    <p>Every map in the app (runners, events, event routes, invites, meeting points and route thumbnails) uses one shared base map, so they look the same everywhere. It follows the conventions people already know from everyday map apps, in Runloop's own colours:</p>
+    <ul>
+      <li><b>Readable base:</b> light land, a real street grid in white, main roads with a soft grey edge, the Ring Road highlighted in pale yellow, blue rivers and green parks.</li>
+      <li><b>Labels with a halo:</b> neighbourhoods in grey, parks in green, rivers in blue italics, all with a white outline so they stay readable over streets.</li>
+      <li><b>Roads keep their width</b> at every zoom, from the full-screen map to a 56px route thumbnail.</li>
+      <li><b>Routes</b> are a blue line with a white edge. A lime dot marks the start; a black dot marks the finish.</li>
+      <li><b>Floating controls:</b> a search bar and filter chips over the map, a round "my location" button, a scale bar, and details in a bottom sheet so the map stays visible.</li>
+      <li><b>Your location</b> is a blue dot with a soft halo. Everyone else is shown by area only.</li>
+    </ul>
+    <p class="note"><b>Prototype only:</b> the map is drawn, not real. The product would use a map service styled with these colours (see Open questions).</p>
+  </section>
+
+  <section id="states">
+    <h2>States &amp; edge cases</h2>
+    <p>Every screen is designed for more than its happy path. In the prototype, the panel beside the phone lists each screen's states as chips; choosing one loads that screen in that state. Two "Start as" chips at the top jump straight into a flow: New user opens the first onboarding question, Returning user opens Log in. The interactions also pass through them (for example, Join shows "Joining…", then "Going").</p>
+    <table style="margin-top:12px;font-size:14px">
+      <tr><th>Screen</th><th>Main</th><th>Interactions</th><th>Empty</th><th>Loading &amp; errors</th><th>Edge cases</th></tr>
+      <tr><td><b>Onboarding</b></td><td>Welcome · several distances · age step · all set</td><td>Nothing chosen yet (Continue disabled with a reason)</td><td>—</td><td>Finding location · location blocked · area not found</td><td>Under 18: ask a guardian · waiting for guardian · all set under 18</td></tr><tr><td><b>Log in</b></td><td>Empty form · filled in · one-time code · forgot password · reset link sent</td><td>Show password · logging in… · wrong code</td><td>Missing details (error under each field)</td><td>Offline</td><td>Wrong password (tries left) · no account found · locked for 15 minutes</td></tr><tr><td><b>Home</b></td><td>New runner (checklist) · returning runner</td><td>Joining… · join failed (toast, Try again)</td><td>No runs today</td><td>Loading · offline</td><td>Unhealthy air (AQI 182) · under 18 · a run is full</td></tr><tr><td><b>Runners map</b></td><td>Runner selected · full profile (swiped up) · nobody selected · list view</td><td>Cluster opened</td><td>No runners match the filters</td><td>Loading · offline · location off</td><td>You’re hidden · under 18</td></tr><tr><td><b>Runner profile</b></td><td>Overview · routes · connected</td><td>Request sent · more menu · confirm block</td><td>No events</td><td>Loading</td><td>Private profile · blocked</td></tr><tr><td><b>Chat</b></td><td>Invite waiting · accepted · declined</td><td>Sending</td><td>New conversation (openers and a safety tip)</td><td>Not sent · offline</td><td>Run cancelled · run finished · blocked</td></tr><tr><td><b>Events</b></td><td>List · map · search results</td><td>—</td><td>No filter matches · no search results</td><td>Loading · couldn’t load · offline</td><td>Far-away events shown at the map edge</td></tr><tr><td><b>Event detail</b></td><td>Open for registration</td><td>Just saved (toast with Undo)</td><td>—</td><td>Loading · offline</td><td>Opens soon · closed · distance full · date changed · cancelled · finished · under 18</td></tr><tr><td><b>Group runs</b></td><td>Create · join · joined · women only</td><td>Missing time · posting… · posted</td><td>No open runs</td><td>Offline (kept as a draft)</td><td>A run is full (waitlist) · under 18</td></tr><tr><td><b>Your profile</b></td><td>Progress · privacy & safety</td><td>—</td><td>No runs yet</td><td>Loading</td><td>No trusted contact · hidden from the map · under 18 (guardian manages settings)</td></tr>
+    </table>
+    <h3 style="margin-top:24px">Rules every state follows</h3>
+    <ul>
+      <li><b>Say what happened and what still works.</b> "You're offline. Showing runs saved at 6:12 AM. You can join again when you're back online."</li>
+      <li><b>Keep what the runner did.</b> Filters survive errors, an offline group run is kept as a draft, and a failed message can be sent again with one tap.</li>
+      <li><b>No dead ends.</b> Every empty or error state has one clear next step: Clear filters, Try again, Start a group run, Choose an area.</li>
+      <li><b>Disabled buttons explain why</b> in a line next to them, rather than just turning grey.</li>
+      <li><b>Loading looks like the content</b> (skeletons), and buttons that are working show a spinner and can't be tapped twice.</li>
+      <li><b>Destructive actions ask first</b> and say what will happen and who will (or won't) be told.</li>
+      <li><b>Under-18 versions</b> follow the rules in Privacy &amp; safety: youth runs only, not visible to adults, guardian informed, some settings locked with a reason.</li>
+    </ul>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy &amp; safety</h2>
+    <ul>
+      <li><b>Area, not location.</b> Other runners see a neighbourhood and an approximate distance ("Lazimpat · 0.8 km"), never a dot on your street.</li>
+      <li><b>Three visibility levels:</b> Everyone, Only connections (the default) or Off. Turning it off hides you from the map, but you can still join runs.</li>
+      <li><b>Live run sharing:</b> a trusted contact gets an SMS link to your live route and an alert if you stop moving for 10 minutes. It can switch on automatically for runs before 6 AM or after 7 PM.</li>
+      <li><b>Public meeting points</b> for group runs, and a <b>Women only</b> option.</li>
+      <li><b>Blocked runners</b> can be managed from the profile screen.</li>
+    </ul>
+    <h3 style="margin-top:28px">Under-18 runners (proposed)</h3>
+    <p>Because the app helps people meet strangers in person, minors get extra protection. These rules are a proposal and need legal review before launch.</p>
+    <ul>
+      <li><b>Guardian consent</b> at sign-up, and the guardian can see the runs the young runner joins.</li>
+      <li><b>Not shown to adults</b> on the runners map or list, and adults they aren't connected with can't message them.</li>
+      <li><b>Youth-only or guardian-accompanied</b> group runs only; they can see and register for events as normal.</li>
+      <li><b>Live run sharing to the guardian</b> is on by default.</li>
+    </ul>
+  </section>
+
+  <section id="content">
+    <h2>Content &amp; data</h2>
+    <p>The content is set in Kathmandu: Ring Road, Ratna Park, Tundikhel, Phulchoki, Shivapuri, prices in rupees and distances in km.</p>
+    <p class="note"><b>Placeholder data:</b> every runner (apart from the signed-in user), run, event name, date, fee, route, count and statistic is invented sample content. Replace all of it before testing with real users or showing it publicly. The maps are drawn as simple shapes; the real product would use a map service.</p>
+  </section>
+
+  <section id="open">
+    <h2>Open questions</h2>
+    <ul>
+      <li><b>Contrast:</b> keep the off-white background or switch to the "Higher contrast" option? (Compare them with the button in the prototype.)</li>
+      <li><b>Map provider</b> and how runners' areas are approximated on the server, so that exact locations never reach the app.</li>
+      <li><b>Event data source:</b> organisers listing events themselves, curated listings, or partnerships?</li>
+      <li><b>Nepali language:</b> event names and places are Nepali, but the interface is English. Should there be a Nepali version?</li>
+      <li><b>Minimum age</b> to sign up, how guardian consent is verified, and whether ages are checked at all. Needs a legal review for Nepal.</li>
+      <li><b>A running feed:</b> the prototype has no posts screen yet. Decide whether runners and organisers can post (and who moderates), or whether events and group runs are the only content.</li>
+      <li><b>Age-based groups:</b> should group runs offer an age band (for example 50+) alongside Women only?</li>
+      <li><b>Real photos</b> for profiles and events to replace the initials and colour placeholders.</li>
+    </ul>
+  </section>
+</main>
+</div>
+</body>
+</html>

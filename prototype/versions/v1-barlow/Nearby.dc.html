@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runners near you</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#0D0F12;--mute:#4A5059;--line:#CDD1C6;--acc:#C6F21C;--on:#0D0F12;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#0B0D10;--sf:#16191E;--sf2:#20252C;--ink:#F2F4EE;--mute:#A8AFB9;--line:#323840;--blue:#86A6FF;--map:#181C22;--road:#2D343D;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;inset:0">
+  <svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position:absolute;inset:0">
+    <rect width="390" height="844" style="fill:var(--map)"></rect>
+    <path d="M-10 640 C60 600 110 680 190 640 S320 590 400 630" style="fill:none;stroke:var(--water);stroke-width:16"></path>
+    <path d="M60 180 C80 300 50 420 110 520 S150 620 170 650" style="fill:none;stroke:var(--water);stroke-width:9"></path>
+    <rect x="176" y="408" width="44" height="34" rx="6" style="fill:var(--park)"></rect>
+    <rect x="214" y="450" width="30" height="62" rx="6" style="fill:var(--park)"></rect>
+    <rect x="296" y="150" width="70" height="60" rx="10" style="fill:var(--park)"></rect>
+    <ellipse cx="200" cy="430" rx="168" ry="236" style="fill:none;stroke:var(--line);stroke-width:16"></ellipse>
+    <ellipse cx="200" cy="430" rx="168" ry="236" style="fill:none;stroke:var(--road);stroke-width:11"></ellipse>
+    <path d="M200 194 V666 M32 430 H368 M80 260 L320 600 M330 270 L90 590 M200 300 C260 330 300 330 368 320" style="fill:none;stroke:var(--road);stroke-width:5"></path>
+    <text x="236" y="230" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Lazimpat</text>
+    <text x="118" y="378" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Thamel</text>
+    <text x="150" y="402" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Ratna Park</text>
+    <text x="300" y="384" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Boudha</text>
+    <text x="200" y="708" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Patan</text>
+    <text x="22" y="692" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Bagmati</text>
+    <text x="300" y="560" transform="rotate(58 300 560)" style="fill:var(--mute);font:700 11px Barlow,sans-serif;letter-spacing:.08em">RING ROAD</text>
+  </svg>
+  <div aria-hidden="true" style="position:absolute;left:176px;top:376px;width:48px;height:48px;border-radius:24px;background:rgba(31,79,224,.18)"></div>
+  <div aria-hidden="true" style="position:absolute;left:191px;top:391px;width:18px;height:18px;border-radius:9px;background:var(--blue);border:3px solid #fff;box-sizing:border-box"></div>
+  <sc-for list="{{runners}}" as="p" hint-placeholder-count="5">
+    <button onClick="{{p.pick}}" aria-label="{{p.aria}}" aria-pressed="{{p.on}}" style="position:absolute;left:{{p.x}}px;top:{{p.y}}px;width:{{p.size}}px;height:{{p.size}}px;border-radius:50%;border:3px solid {{p.ring}};background:{{p.c}};color:#fff;font-size:14px;font-weight:700;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.25)">{{p.i}}</button>
+  </sc-for>
+  <button aria-label="4 more runners in Thamel" style="position:absolute;left:70px;top:430px;height:44px;padding:0 14px;border-radius:22px;border:2px solid var(--ink);background:var(--sf);font-size:15px;font-weight:700">+4</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;inset:206px 0 84px 0;overflow-y:auto;padding:12px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px">
+  <sc-for list="{{runners}}" as="p" hint-placeholder-count="5">
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:var(--sf);border:1.5px solid var(--line)">
+      <span style="width:48px;height:48px;border-radius:24px;background:{{p.c}};color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">{{p.i}}</span>
+      <a href="Runner.dc.html" style="flex:1;min-width:0"><b style="display:block;font-size:16px">{{p.name}}</b><span style="font-size:14px;color:var(--mute)">{{p.line}}</span></a>
+      <button style="height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--acc);color:var(--on);font-size:15px;font-weight:700">Invite</button>
+    </div>
+  </sc-for>
+</div>
+</sc-if>
+
+<div style="position:absolute;left:0;right:0;top:0;padding:52px 20px 14px;background:var(--bg);border-bottom:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;align-items:center;gap:10px">
+    <h1 class="hd" style="margin:0;font-size:28px;flex:1">Runners near you</h1>
+    <div role="group" aria-label="View" style="display:flex;padding:3px;border-radius:24px;background:var(--sf2)">
+      <button onClick="{{showMap}}" aria-pressed="{{isMap}}" style="height:42px;padding:0 14px;border-radius:21px;border:0;background:{{mapBg}};color:{{mapFg}};font-size:14px;font-weight:700">Map</button>
+      <button onClick="{{showList}}" aria-pressed="{{isList}}" style="height:42px;padding:0 14px;border-radius:21px;border:0;background:{{listBg}};color:{{listFg}};font-size:14px;font-weight:700">List</button>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+    <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+      <button onClick="{{f.toggle}}" aria-pressed="{{f.on}}" style="flex:none;height:44px;padding:0 14px;border-radius:22px;border:2px solid {{f.bd}};background:{{f.bg}};color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap">{{f.label}}</button>
+    </sc-for>
+  </div>
+  <p style="margin:0;font-size:13px;font-weight:600;color:var(--mute)">{{count}} · areas shown, never exact spots</p>
+</div>
+
+<sc-if value="{{card}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Runner preview" style="position:absolute;left:12px;right:12px;bottom:96px;padding:16px;border-radius:22px;background:var(--sf);border:1.5px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.22);display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;gap:12px;align-items:center">
+    <span style="width:56px;height:56px;border-radius:28px;background:{{sel.c}};color:#fff;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">{{sel.i}}</span>
+    <a href="Runner.dc.html" style="flex:1;min-width:0">
+      <b style="display:block;font-size:18px">{{sel.name}}</b>
+      <span style="font-size:14px;color:var(--mute)">{{sel.area}}</span>
+    </a>
+    <button onClick="{{close}}" aria-label="Close preview" style="width:44px;height:44px;border-radius:22px;border:0;background:var(--sf2);display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <div style="padding:8px 10px;border-radius:12px;background:var(--sf2)"><span style="display:block;font-size:12px;font-weight:600;color:var(--mute)">Pace</span><b class="hd" style="font-size:20px">{{sel.pace}}</b></div>
+    <div style="padding:8px 10px;border-radius:12px;background:var(--sf2)"><span style="display:block;font-size:12px;font-weight:600;color:var(--mute)">Usual run</span><b class="hd" style="font-size:20px">{{sel.dist}}</b></div>
+    <div style="padding:8px 10px;border-radius:12px;background:var(--sf2)"><span style="display:block;font-size:12px;font-weight:600;color:var(--mute)">Runs at</span><b class="hd" style="font-size:20px">{{sel.when}}</b></div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <a href="Chat.dc.html" style="flex:1;height:52px;border-radius:16px;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">Say hi</a>
+    <a href="GroupRun.dc.html" style="flex:1.3;height:52px;border-radius:16px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700">Invite to run</a>
+  </div>
+</section>
+</sc-if>
+
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:6px 6px 20px;background:var(--sf);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+  <a href="Home.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+  <a href="Nearby.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700"><span style="width:52px;height:30px;border-radius:15px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Runners</a>
+  <a href="Events.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Events</a>
+  <a href="Chat.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Chats</a>
+  <a href="Settings.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'map', sel: 'AG', off: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const P = [
+      { i: 'AG', name: 'Aasha Gurung', area: 'Lazimpat · 0.8 km', pace: '5:40', dist: '10K', when: '6 AM', c: '#1F4FE0', x: 214, y: 262 },
+      { i: 'BS', name: 'Bibek Shrestha', area: 'Maharajgunj · 1.9 km', pace: '4:50', dist: '21K', when: '5 AM', c: '#7A3DB8', x: 262, y: 330 },
+      { i: 'PS', name: 'Pema Sherpa', area: 'Boudha · 3.1 km', pace: '6:10', dist: 'Trail', when: 'Sat', c: '#0E7A5F', x: 306, y: 452 },
+      { i: 'RM', name: 'Rohan Maharjan', area: 'Kupondole · 2.6 km', pace: '7:05', dist: '5K', when: '6 PM', c: '#B4462B', x: 132, y: 528 },
+      { i: 'SR', name: 'Sunita Rai', area: 'Tripureshwor · 1.7 km', pace: '5:55', dist: '10K', when: '6 AM', c: '#3B4250', x: 236, y: 560 }
+    ];
+    const runners = P.map((p) => {
+      const on = s.sel === p.i;
+      return { ...p, on, size: on ? 60 : 48, x: on ? p.x - 6 : p.x, y: on ? p.y - 6 : p.y, ring: on ? '#C6F21C' : '#FFFFFF',
+        aria: p.name + ', pace ' + p.pace + ' per km', line: p.pace + ' /km · ' + p.dist + ' · ' + p.area,
+        pick: () => this.setState({ sel: p.i }) };
+    });
+    const F = [
+      { k: 'pace', label: 'Pace 5:00–6:00' },
+      { k: 'dist', label: '5–10 km' },
+      { k: 'time', label: 'Mornings' },
+      { k: 'size', label: 'Groups up to 6' }
+    ];
+    const filters = F.map((f) => {
+      const on = !s.off[f.k];
+      return { ...f, on, bg: on ? 'var(--acc)' : 'var(--sf)', bd: on ? 'var(--ink)' : 'var(--line)',
+        toggle: () => this.setState({ off: { ...s.off, [f.k]: on } }) };
+    });
+    const sel = P.find((p) => p.i === s.sel) || P[0];
+    const isMap = s.view === 'map';
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      isMap, isList: !isMap, card: isMap && !!s.sel,
+      runners, filters, sel,
+      count: '12 runners within 3 km',
+      mapBg: isMap ? 'var(--ink)' : 'transparent', mapFg: isMap ? 'var(--bg)' : 'var(--ink)',
+      listBg: !isMap ? 'var(--ink)' : 'transparent', listFg: !isMap ? 'var(--bg)' : 'var(--ink)',
+      showMap: () => this.setState({ view: 'map' }), showList: () => this.setState({ view: 'list' }),
+      close: () => this.setState({ sel: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

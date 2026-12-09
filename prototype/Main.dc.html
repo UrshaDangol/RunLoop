@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runloop onboarding</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--ink3:#666666;--line:#D2D2CC;--hair:#E4E4DE;--acc:#C6F21C;--on:#1D1D1D;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#1D1D1D;--sf:#282828;--sf2:#333333;--ink:#F2F2F2;--mute:#C4C4C4;--ink3:#A0A0A0;--line:#444444;--hair:#333333;--blue:#86A6FF;--map:#252525;--road:#3A3A3A;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column">
+
+<sc-if value="{{s0}}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;display:flex;flex-direction:column">
+  <div style="height:470px;background:var(--acc);color:var(--on);position:relative;overflow:hidden">
+    <svg viewBox="0 0 390 470" width="390" height="470" aria-hidden="true" style="position:absolute;inset:0">
+      <path d="M60 330 C20 230 90 120 200 120 C320 120 360 230 300 300 C250 360 150 380 120 300 C95 235 170 190 220 215 C265 238 250 290 205 290" fill="none" stroke="#1D1D1D" stroke-width="10" stroke-linecap="round"></path>
+      <path d="M60 330 C20 230 90 120 200 120 C320 120 360 230 300 300 C250 360 150 380 120 300" fill="none" stroke="#C6F21C" stroke-width="2.5" stroke-dasharray="2 14" stroke-linecap="round"></path>
+      <circle cx="60" cy="330" r="16" fill="#1D1D1D"></circle>
+      <circle cx="300" cy="300" r="13" fill="#1D1D1D"></circle>
+      <circle cx="200" cy="120" r="13" fill="#1D1D1D"></circle>
+      <circle cx="205" cy="290" r="9" fill="#1D1D1D"></circle>
+    </svg>
+    <p class="hd" style="position:absolute;left:24px;top:56px;margin:0;font-size:22px;font-family:Barlow,sans-serif;font-weight:800">runloop</p>
+    <p style="position:absolute;right:24px;top:60px;margin:0;font-size:14px;font-weight:600">Kathmandu</p>
+  </div>
+  <div style="padding:28px 24px 34px;display:flex;flex-direction:column;gap:14px;flex:1">
+    <h1 class="hd" style="margin:0;font-size:44px;line-height:1">Find your running people.</h1>
+    <p style="margin:0;font-size:18px;line-height:1.45;color:var(--mute)">Join runs near you, meet partners at your pace, and never miss a race in the valley.</p>
+    <div style="flex:1"></div>
+    <button onClick="{{start}}" style="height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600">Get started</button>
+    <a href="Login.dc.html" style="height:48px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600">I already have an account</a>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{inFlow}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:52px 24px 34px;gap:22px;box-sizing:border-box;min-height:0">
+  <div style="display:flex;align-items:center;gap:14px">
+    <button onClick="{{back}}" aria-label="Back" style="width:48px;height:48px;border-radius:24px;border:1px solid var(--hair);background:var(--sf);display:flex;align-items:center;justify-content:center;flex:none">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+    </button>
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px">
+      <span style="font-size:14px;font-weight:600;color:var(--mute)">{{stepLabel}}</span>
+      <div style="height:6px;border-radius:3px;background:var(--sf2)"><div style="height:6px;border-radius:3px;background:var(--ink);width:{{pct}}%"></div></div>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h1 class="hd" style="margin:0;font-size:34px;line-height:1.05">{{q}}</h1>
+    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">{{sub}}</p>
+  </div>
+
+  <sc-if value="{{opts}}" hint-placeholder-val="{{ true }}">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <sc-for list="{{options}}" as="item" hint-placeholder-count="4">
+      <button onClick="{{item.pick}}" aria-pressed="{{item.on}}" style="min-height:68px;border-radius:16px;border:1px solid {{item.bd}};background:{{item.bg}};color:var(--ink);display:flex;align-items:center;gap:14px;padding:12px 16px;text-align:left">
+        <span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:18px;font-weight:600">{{item.t}}</span><span style="font-size:14px;color:var(--mute)">{{item.d}}</span></span>
+        <span style="width:26px;height:26px;border-radius:13px;border:1px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none;background:{{item.dot}}">
+          <sc-if value="{{item.on}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C6F21C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></sc-if>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{sLoc}}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <sc-if value="{{locDenied}}" hint-placeholder-val="{{ false }}">
+      <div class="bn warn" role="alert"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"></path><circle cx="12" cy="12" r="9"></circle></svg><span><b>Location is blocked for Runloop.</b> Type your neighbourhood below, or allow location in your phone’s settings.</span></div>
+    </sc-if>
+    <sc-if value="{{locBtn}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{useLoc}}" aria-disabled="{{locating}}" style="min-height:60px;border-radius:16px;border:1px solid var(--ink);background:var(--sf);display:flex;align-items:center;gap:12px;padding:0 16px;font-size:18px;font-weight:600">
+      <sc-if value="{{locating}}"><span class="spin"></span></sc-if>
+      <sc-if value="{{locIdle}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></sc-if>
+      {{locText}}
+    </button>
+    </sc-if>
+    <label for="area" style="font-size:14px;font-weight:600">{{areaLabel}}</label>
+    <input id="area" value="{{area}}" aria-invalid="{{areaErr}}" aria-describedby="area-err" style="height:56px;border-radius:14px;border:{{areaBd}};background:var(--sf);color:var(--ink);padding:0 16px;font-size:18px;font-family:inherit">
+    <sc-if value="{{areaErr}}" hint-placeholder-val="{{ false }}">
+      <div id="area-err" role="alert" style="margin-top:-6px">
+        <p class="fielderr" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01"></path><circle cx="12" cy="12" r="9"></circle></svg>We couldn’t find “{{area}}”. Did you mean:</p>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <sc-for list="{{guesses}}" as="g"><button onClick="{{g.pick}}" class="pill line" style="height:44px;font-size:15px">{{g.t}}</button></sc-for>
+        </div>
+      </div>
+    </sc-if>
+    <div style="display:flex;gap:12px;padding:14px 16px;border-radius:14px;background:var(--sf2)">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg>
+      <p style="margin:0;font-size:14px;line-height:1.45">Others only ever see your <b>area</b>, never your exact spot. You can turn sharing off any time in Settings.</p>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{sG1}}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <label for="gname" style="font-size:14px;font-weight:600">Parent or guardian’s name</label>
+    <input id="gname" value="Maya Dangol" style="height:56px;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:0 16px;font-size:18px;font-family:inherit">
+    <label for="gphone" style="font-size:14px;font-weight:600;margin-top:4px">Their mobile number</label>
+    <input id="gphone" value="+977 980-000-0000" inputmode="tel" style="height:56px;border-radius:14px;border:1px solid var(--line);background:var(--sf);color:var(--ink);padding:0 16px;font-size:18px;font-family:inherit">
+    <div class="bn" style="margin-top:4px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg><span>We text them a link to agree. They’ll see the runs you join and get your live run while you’re out. Adults won’t see you on the map.</span></div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{sG2}}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;flex-direction:column;gap:14px">
+    <div style="display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--sf)">
+      <span class="spin" style="width:24px;height:24px;border-width:3px"></span>
+      <span style="flex:1"><b style="display:block;font-size:16px;font-weight:600">Waiting for Maya to agree</b><span style="font-size:14px;color:var(--mute)">Texted +977 980-000-0000 at 6:12 AM</span></span>
+    </div>
+    <p style="margin:0;font-size:16px;line-height:1.45;color:var(--mute)">You can finish setting up now. You’ll be able to join runs once Maya agrees.</p>
+    <div style="display:flex;gap:16px">
+      <button onClick="{{resend}}" style="height:44px;border:0;background:transparent;padding:0;font-size:16px;font-weight:600;text-decoration:underline">{{resendText}}</button>
+      <button onClick="{{back}}" style="height:44px;border:0;background:transparent;padding:0;font-size:16px;font-weight:600;text-decoration:underline">Change guardian</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <div style="flex:1"></div>
+  <p style="margin:0;font-size:14px;color:var(--mute);text-align:center">{{hint}}</p>
+  <button onClick="{{next}}" aria-disabled="{{blocked}}" style="height:60px;border:0;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600;opacity:{{op}}">{{nextLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sDone}}" hint-placeholder-val="{{ false }}">
+<div style="flex:1;display:flex;flex-direction:column;padding:84px 24px 34px;gap:18px">
+  <div style="width:72px;height:72px;border-radius:36px;background:var(--acc);display:flex;align-items:center;justify-content:center;color:var(--on)">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+  </div>
+  <h1 class="hd" style="margin:0;font-size:44px;line-height:1">You're in the loop.</h1>
+  <div style="display:flex;flex-direction:column;border-radius:16px;background:var(--sf)">
+    <sc-for list="{{summary}}" as="row" hint-placeholder-count="4">
+      <div style="display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px"><span style="color:var(--mute)">{{row.k}}</span><b style="text-align:right">{{row.v}}</b></div>
+    </sc-for>
+  </div>
+  <p style="margin:0;font-size:16px;color:var(--mute);line-height:1.45">{{doneNote}}</p>
+  <div style="flex:1"></div>
+  <a href="Home.dc.html" style="height:60px;border-radius:16px;background:var(--acc);color:var(--on);font-size:18px;font-weight:600;display:flex;align-items:center;justify-content:center">Show runs near me</a>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = props.state || 'default';
+    const base = { level: 'Running regularly', pace: '5:00 – 6:00 /km', dist: ['10K'], age: '18–39', area: 'Lazimpat, Kathmandu', loc: 'idle', areaErr: false, resent: false };
+    const P = {
+      default: { step: 0 },
+      step1: { step: 1, level: null },
+      step3: { step: 3, dist: ['5K', '10K', 'Trail'] },
+      age: { step: 4, age: null },
+      under18: { step: 41, age: 'Under 18' },
+      'guardian-wait': { step: 42, age: 'Under 18' },
+      locating: { step: 5, loc: 'locating', area: '' },
+      'loc-denied': { step: 5, loc: 'denied', area: '' },
+      'area-unknown': { step: 5, area: 'Lazimpatt', areaErr: true },
+      done: { step: 6 },
+      'done-under18': { step: 6, age: 'Under 18' }
+    };
+    this.state = { ...base, ...(P[st] || P.default) };
+  }
+  renderVals() {
+    const s = this.state;
+    const LEVEL = [
+      { t: 'Just starting', d: 'Walking, or run-walk under 5 km' },
+      { t: 'Running regularly', d: '2–4 runs a week, no race plan' },
+      { t: 'Training for a race', d: 'Following a plan, chasing a time' }
+    ];
+    const PACE = [
+      { t: 'Walk-run or slower than 7:00 /km', d: 'Easy, chatty pace' },
+      { t: '6:00 – 7:00 /km', d: 'Comfortable steady runs' },
+      { t: '5:00 – 6:00 /km', d: 'Moderate to tempo' },
+      { t: 'Faster than 5:00 /km', d: 'Quick groups and intervals' }
+    ];
+    const DIST = [
+      { t: '5K', d: 'Short and social' }, { t: '10K', d: 'The weekday classic' }, { t: 'Half marathon', d: '21.1 km' },
+      { t: 'Marathon', d: '42.2 km' }, { t: 'Trail', d: 'Hills like Phulchoki and Shivapuri' }
+    ];
+    const AGE = [
+      { t: 'Under 18', d: 'A parent or guardian needs to agree' }, { t: '18–39', d: '' }, { t: '40–59', d: '' }, { t: '60 or older', d: 'Easy and walk-run groups are easy to find' }
+    ];
+    const STEPS = {
+      1: { q: 'How do you run right now?', sub: 'We match you with runners at a similar level.', key: 'level', list: LEVEL },
+      2: { q: 'What is your usual pace?', sub: 'A rough guess is fine. You can change it later.', key: 'pace', list: PACE },
+      3: { q: 'Which distances do you like?', sub: 'Pick all that apply.', key: 'dist', list: DIST, multi: true },
+      4: { q: 'How old are you?', sub: 'Used to keep young runners safe and to suggest groups. Never shown on your profile.', key: 'age', list: AGE },
+      41: { q: 'Ask a parent or guardian', sub: 'Runners under 18 need a parent or guardian to agree before joining runs.' },
+      42: { q: 'Request sent', sub: '' },
+      5: { q: 'Where do you usually run?', sub: 'We show runs and runners around this area.' }
+    };
+    const cur = STEPS[s.step] || {};
+    const options = cur.key ? cur.list.map((o) => {
+      const on = cur.multi ? s.dist.includes(o.t) : s[cur.key] === o.t;
+      return { ...o, on, bg: on ? 'var(--acc)' : 'var(--sf)', bd: on ? 'var(--ink)' : 'var(--line)', dot: on ? 'var(--ink)' : 'transparent',
+        pick: () => { if (cur.multi) this.setState({ dist: on ? s.dist.filter((x) => x !== o.t) : [...s.dist, o.t] }); else this.setState({ [cur.key]: o.t }); } };
+    }) : [];
+    const kid = s.age === 'Under 18';
+    const ok = s.step === 1 ? !!s.level : s.step === 2 ? !!s.pace : s.step === 3 ? s.dist.length > 0 : s.step === 4 ? !!s.age : s.step === 5 ? !!s.area && !s.areaErr && s.loc !== 'locating' : true;
+    const NEXT = { 0: 1, 1: 2, 2: 3, 3: 4, 4: kid ? 41 : 5, 41: 42, 42: 5, 5: 6 };
+    const PREV = { 1: 0, 2: 1, 3: 2, 4: 3, 41: 4, 42: 41, 5: kid ? 42 : 4, 6: 5 };
+    const go = (n) => () => this.setState({ step: n });
+    const num = s.step > 40 ? 4 : s.step;
+    const msg = { 1: 'Choose an option to continue', 2: 'Choose an option to continue', 3: 'Pick at least one distance', 4: 'Choose an option to continue', 5: s.areaErr ? 'Pick one of the suggestions' : s.loc === 'locating' ? 'Finding your location…' : 'Type your neighbourhood to continue' }[s.step] || '';
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      s0: s.step === 0, inFlow: s.step >= 1 && s.step <= 42 && s.step !== 6, opts: s.step >= 1 && s.step <= 4, sLoc: s.step === 5, sG1: s.step === 41, sG2: s.step === 42, sDone: s.step === 6,
+      q: cur.q || '', sub: cur.sub || '', options,
+      stepLabel: 'Step ' + num + ' of 5', pct: num * 20,
+      start: go(1), back: go(PREV[s.step] ?? 0), next: ok ? go(NEXT[s.step]) : () => {},
+      blocked: !ok, op: ok ? 1 : 0.45, hint: ok ? '' : msg,
+      nextLabel: s.step === 41 ? 'Send request' : s.step === 42 ? 'Continue setup' : s.step === 5 ? 'Finish' : 'Continue',
+      area: s.area, areaErr: s.areaErr, areaBd: s.areaErr ? '2px solid #B3261E' : '1px solid var(--line)',
+      areaLabel: s.loc === 'denied' ? 'Your neighbourhood' : 'Or type your neighbourhood',
+      locDenied: s.loc === 'denied', locBtn: s.loc !== 'denied', locating: s.loc === 'locating', locIdle: s.loc !== 'locating',
+      locText: s.loc === 'locating' ? 'Finding your location…' : 'Use my current location',
+      useLoc: () => { if (s.loc === 'locating') return; this.setState({ loc: 'locating', area: '', areaErr: false }); setTimeout(() => this.setState({ loc: 'idle', area: 'Lazimpat, Kathmandu' }), 1400); },
+      guesses: ['Lazimpat', 'Lainchaur'].map((t) => ({ t, pick: () => this.setState({ area: t + ', Kathmandu', areaErr: false }) })),
+      resendText: s.resent ? 'Sent again' : 'Resend text', resend: () => this.setState({ resent: true }),
+      doneNote: kid ? 'Waiting for Maya to agree. Until then you can browse events and youth groups. (Sample.)' : '12 runners near Lazimpat match your pace. (Placeholder count.)',
+      summary: [
+        { k: 'Level', v: s.level || '—' }, { k: 'Usual pace', v: s.pace || '—' }, { k: 'Distances', v: s.dist.join(', ') || '—' },
+        { k: 'Age', v: s.age || '—' }, { k: 'Area', v: s.area || '—' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

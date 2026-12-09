@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group run</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#0D0F12;--mute:#4A5059;--line:#CDD1C6;--acc:#C6F21C;--on:#0D0F12;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#0B0D10;--sf:#16191E;--sf2:#20252C;--ink:#F2F4EE;--mute:#A8AFB9;--line:#323840;--blue:#86A6FF;--map:#181C22;--road:#2D343D;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+
+  <header style="position:absolute;left:0;right:0;top:0;padding:48px 16px 12px;background:var(--bg);display:flex;flex-direction:column;gap:12px;z-index:2">
+    <div style="display:flex;align-items:center;gap:8px">
+      <a href="Home.dc.html" aria-label="Close" style="width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+      <h1 class="hd" style="margin:0;font-size:28px;flex:1">Group runs</h1>
+    </div>
+    <div role="tablist" style="display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:18px;background:var(--sf2)">
+      <button role="tab" aria-selected="{{isJoin}}" onClick="{{goJoin}}" style="height:44px;border-radius:14px;border:0;background:{{joinBg}};color:{{joinFg}};font-size:16px;font-weight:700">Join a run</button>
+      <button role="tab" aria-selected="{{isCreate}}" onClick="{{goCreate}}" style="height:44px;border-radius:14px;border:0;background:{{createBg}};color:{{createFg}};font-size:16px;font-weight:700">Create a run</button>
+    </div>
+  </header>
+
+  <sc-if value="{{isCreate}}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:170px 0 104px 0;overflow-y:auto;padding:4px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+
+    <section>
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:700">When</h2>
+      <div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 4px">
+        <sc-for list="{{days}}" as="d" hint-placeholder-count="5">
+          <button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="flex:none;width:60px;height:68px;border-radius:16px;border:2px solid {{d.bd}};background:{{d.bg}};color:{{d.fg}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px"><span style="font-size:12px;font-weight:700">{{d.w}}</span><b class="hd" style="font-size:28px;line-height:1">{{d.n}}</b></button>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px">
+        <sc-for list="{{times}}" as="t" hint-placeholder-count="4">
+          <button onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height:48px;border-radius:14px;border:2px solid {{t.bd}};background:{{t.bg}};color:{{t.fg}};font-size:16px;font-weight:700">{{t.t}}</button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:700">Meeting point</h2>
+      <div style="border-radius:18px;overflow:hidden;border:1.5px solid var(--line);background:var(--sf)">
+        <svg viewBox="0 0 350 110" width="100%" height="110" aria-hidden="true" style="display:block;background:var(--map)">
+          <rect x="140" y="30" width="70" height="50" rx="8" style="fill:var(--park)"></rect>
+          <path d="M0 90 H350 M110 0 V110 M240 0 V110" style="fill:none;stroke:var(--road);stroke-width:8"></path>
+          <path d="M175 70 s-13-11-13-20a13 13 0 0 1 26 0c0 9-13 20-13 20z" style="fill:#C6F21C;stroke:#0D0F12;stroke-width:2.5"></path>
+        </svg>
+        <div style="padding:12px 14px;display:flex;align-items:center;gap:10px">
+          <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Ratna Park, Bhrikuti Mandap gate</b><span style="font-size:14px;color:var(--mute)">Public spot · shown to everyone who joins</span></span>
+          <button style="height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:transparent;font-size:14px;font-weight:700">Change</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:700">Distance</h2>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px;border-radius:18px;background:var(--sf);border:1.5px solid var(--line)">
+        <button onClick="{{less}}" aria-label="Shorter" style="width:52px;height:52px;border-radius:14px;border:0;background:var(--sf2);font-size:28px;font-weight:700">–</button>
+        <b class="hd" aria-live="polite" style="flex:1;text-align:center;font-size:34px">{{km}} km</b>
+        <button onClick="{{more}}" aria-label="Longer" style="width:52px;height:52px;border-radius:14px;border:0;background:var(--sf2);font-size:28px;font-weight:700">+</button>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:700">Pace (per km)</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+        <sc-for list="{{paces}}" as="p" hint-placeholder-count="4">
+          <button onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid {{p.bd}};background:{{p.bg}};color:{{p.fg}};text-align:left"><b style="display:block;font-size:16px">{{p.t}}</b><span style="font-size:14px;opacity:.8">{{p.s}}</span></button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section>
+      <h2 style="margin:0 0 8px;font-size:16px;font-weight:700">Who can join</h2>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+        <sc-for list="{{whos}}" as="w" hint-placeholder-count="3">
+          <button onClick="{{w.pick}}" aria-pressed="{{w.on}}" style="height:48px;border-radius:14px;border:2px solid {{w.bd}};background:{{w.bg}};color:{{w.fg}};font-size:14px;font-weight:700">{{w.t}}</button>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:var(--bg);border-top:1.5px solid var(--line)">
+    <button onClick="{{post}}" style="width:100%;height:60px;border-radius:18px;border:0;background:{{postBg}};color:var(--on);font-size:18px;font-weight:800">{{postText}}</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isJoin}}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:170px 0 0 0;overflow-y:auto;padding:4px 20px 28px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <p style="margin:0;font-size:14px;font-weight:600;color:var(--mute)">Open runs this week near Lazimpat</p>
+    <sc-for list="{{open}}" as="r" hint-placeholder-count="3">
+      <div style="padding:14px 16px;border-radius:20px;background:var(--sf);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <span style="flex:1;min-width:0"><b style="display:block;font-size:18px">{{r.name}}</b><span style="font-size:14px;color:var(--mute)">{{r.when}}<br>{{r.where}}</span></span>
+          <span style="padding:4px 10px;border-radius:10px;background:var(--sf2);font-size:14px;font-weight:700;white-space:nowrap">{{r.spots}}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="padding:4px 10px;border-radius:10px;background:var(--sf2);font-size:14px;font-weight:700">{{r.km}}</span>
+          <span style="padding:4px 10px;border-radius:10px;background:var(--sf2);font-size:14px;font-weight:700">{{r.pace}}</span>
+          <span style="padding:4px 10px;border-radius:10px;background:var(--sf2);font-size:14px;font-weight:700">Host: {{r.host}}</span>
+        </div>
+        <button onClick="{{r.toggle}}" aria-pressed="{{r.on}}" style="height:50px;border-radius:14px;border:2px solid {{r.bd}};background:{{r.bg}};color:var(--ink);font-size:16px;font-weight:700">{{r.cta}}</button>
+      </div>
+    </sc-for>
+  </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'create', day: 1, time: '6:00 AM', km: 7, pace: 1, who: 0, posted: false, joined: {} };
+  }
+  renderVals() {
+    const s = this.state;
+    const sel = (on) => ({ bd: on ? 'var(--ink)' : 'var(--line)', bg: on ? 'var(--acc)' : 'var(--sf)', fg: on ? 'var(--on)' : 'var(--ink)' });
+    const D = [['WED', '9'], ['THU', '10'], ['FRI', '11'], ['SAT', '12'], ['SUN', '13'], ['MON', '14']];
+    const days = D.map((d, i) => ({ w: d[0], n: d[1], on: s.day === i, ...sel(s.day === i), pick: () => this.setState({ day: i }) }));
+    const times = ['5:30 AM', '6:00 AM', '6:30 AM', '6:00 PM'].map((t) => ({ t, on: s.time === t, ...sel(s.time === t), pick: () => this.setState({ time: t }) }));
+    const P = [['Easy', '6:30–7:00'], ['Steady', '5:40–6:00'], ['Tempo', '4:50–5:10'], ['Mixed', 'No one left behind']];
+    const paces = P.map((p, i) => ({ t: p[0], s: p[1], on: s.pace === i, ...sel(s.pace === i), pick: () => this.setState({ pace: i }) }));
+    const whos = ['Anyone', 'Connections', 'Women only'].map((t, i) => ({ t, on: s.who === i, ...sel(s.who === i), pick: () => this.setState({ who: i }) }));
+    const O = [
+      { id: 'a', name: 'Steady Ring Road 7K', when: 'Thu 10 Dec · 6:00 AM', where: 'Maharajgunj chowk', km: '7 km', pace: '5:40–5:50 /km', host: 'Aasha', spots: '4 of 8 spots' },
+      { id: 'b', name: 'Beginner-friendly Tundikhel 5K', when: 'Sat 12 Dec · 6:30 AM', where: 'Ratna Park, Bhrikuti Mandap gate', km: '5 km', pace: '6:30–7:00 /km', host: 'Rohan', spots: '9 of 15 spots' },
+      { id: 'c', name: 'Shivapuri trail long run', when: 'Sun 13 Dec · 5:30 AM', where: 'Budhanilkantha gate', km: '14 km', pace: 'Trail, mixed', host: 'Pema', spots: '3 of 6 spots' }
+    ];
+    const open = O.map((r) => {
+      const on = !!s.joined[r.id];
+      return { ...r, on, cta: on ? "You're going · Leave" : 'Join this run', bd: on ? 'var(--line)' : 'var(--ink)', bg: on ? 'var(--sf2)' : 'var(--acc)',
+        toggle: () => this.setState({ joined: { ...s.joined, [r.id]: !on } }) };
+    });
+    const isCreate = s.tab === 'create';
+    const tabOn = (on) => ({ bg: on ? 'var(--sf)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--mute)' });
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      isCreate, isJoin: !isCreate,
+      createBg: tabOn(isCreate).bg, createFg: tabOn(isCreate).fg, joinBg: tabOn(!isCreate).bg, joinFg: tabOn(!isCreate).fg,
+      goCreate: () => this.setState({ tab: 'create' }), goJoin: () => this.setState({ tab: 'join' }),
+      days, times, paces, whos, open, km: s.km,
+      less: () => this.setState({ km: Math.max(2, s.km - 1) }), more: () => this.setState({ km: Math.min(42, s.km + 1) }),
+      postText: s.posted ? 'Posted · share the invite' : 'Post run · ' + D[s.day][0].charAt(0) + D[s.day][0].slice(1).toLowerCase() + ' ' + s.time,
+      postBg: s.posted ? 'var(--sf2)' : 'var(--acc)',
+      post: () => this.setState({ posted: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

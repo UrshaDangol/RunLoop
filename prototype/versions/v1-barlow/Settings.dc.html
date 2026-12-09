@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profile and privacy</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#0D0F12;--mute:#4A5059;--line:#CDD1C6;--acc:#C6F21C;--on:#0D0F12;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#0B0D10;--sf:#16191E;--sf2:#20252C;--ink:#F2F4EE;--mute:#A8AFB9;--line:#323840;--blue:#86A6FF;--map:#181C22;--road:#2D343D;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0 0 84px 0;overflow-y:auto;padding:52px 20px 24px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+
+  <div style="display:flex;align-items:center;gap:14px">
+    <span style="width:72px;height:72px;border-radius:36px;background:#0D0F12;color:#C6F21C;display:flex;align-items:center;justify-content:center;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:26px;flex:none">UD</span>
+    <span style="flex:1;min-width:0"><b class="hd" style="display:block;font-size:28px;line-height:1.05">Ursha Dangol</b><span style="font-size:14px;color:var(--mute)">Running regularly · 5:30–6:00 /km · 10K</span></span>
+    <button style="height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--sf);font-size:14px;font-weight:700;flex:none">Edit</button>
+  </div>
+
+  <section aria-labelledby="loc-h" style="padding:16px;border-radius:20px;background:var(--sf);border:1.5px solid var(--line);display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+      <h2 id="loc-h" class="hd" style="margin:0;font-size:22px">Who sees me on the map</h2>
+    </div>
+    <div role="radiogroup" aria-labelledby="loc-h" style="display:flex;flex-direction:column;gap:8px">
+      <sc-for list="{{locs}}" as="o" hint-placeholder-count="3">
+        <button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;border:2px solid {{o.bd}};background:{{o.bg}};text-align:left">
+          <span style="width:24px;height:24px;border-radius:12px;border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;flex:none"><span style="width:12px;height:12px;border-radius:6px;background:{{o.dot}}"></span></span>
+          <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">{{o.t}}</b><span style="font-size:13px;color:var(--mute)">{{o.s}}</span></span>
+        </button>
+      </sc-for>
+    </div>
+    <p style="margin:0;padding:10px 12px;border-radius:12px;background:var(--sf2);font-size:14px;line-height:1.4">{{locNote}}</p>
+  </section>
+
+  <section aria-labelledby="safe-h" style="padding:16px;border-radius:20px;background:var(--sf);border:2px solid var(--ink);display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg>
+      <h2 id="safe-h" class="hd" style="margin:0;font-size:22px;flex:1">Run safety</h2>
+    </div>
+    <button role="switch" aria-checked="{{live}}" onClick="{{toggleLive}}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:6px 0;border:0;background:transparent;text-align:left">
+      <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">Share live runs with a trusted contact</b><span style="font-size:13px;color:var(--mute)">They see your live route and get an alert if you stop moving for 10 min</span></span>
+      <span style="display:flex;align-items:center;gap:8px;flex:none"><span style="font-size:13px;font-weight:700">{{liveWord}}</span><span style="width:52px;height:32px;border-radius:16px;background:{{trackBg}};border:2px solid var(--ink);box-sizing:border-box;position:relative"><span style="position:absolute;top:3px;left:{{knobX}}px;width:22px;height:22px;border-radius:11px;background:var(--ink)"></span></span></span>
+    </button>
+    <sc-if value="{{live}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--sf2)">
+        <span style="width:44px;height:44px;border-radius:22px;background:#0E7A5F;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">MD</span>
+        <span style="flex:1;min-width:0"><b style="display:block;font-size:15px">Maya Dangol (sister)</b><span style="font-size:13px;color:var(--mute)">Gets a link by SMS when you start</span></span>
+        <button style="height:44px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--sf);font-size:14px;font-weight:700">Change</button>
+      </div>
+      <button role="switch" aria-checked="{{auto}}" onClick="{{toggleAuto}}" style="display:flex;align-items:center;gap:12px;min-height:52px;border:0;background:transparent;text-align:left;padding:0">
+        <span style="flex:1;font-size:15px;font-weight:600">Start sharing automatically for runs before 6 AM or after 7 PM</span>
+        <span style="width:28px;height:28px;border-radius:8px;border:2.5px solid var(--ink);background:{{autoBg}};display:flex;align-items:center;justify-content:center;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0D0F12" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:{{autoTick}}"><path d="M5 12l5 5 9-10"></path></svg></span>
+      </button>
+    </sc-if>
+  </section>
+
+  <section style="border-radius:20px;background:var(--sf);border:1.5px solid var(--line);overflow:hidden">
+    <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+      <a href="#" style="display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border-bottom:1.5px solid var(--line)">
+        <span style="flex:1;font-size:16px;font-weight:600">{{r.t}}</span>
+        <span style="font-size:14px;color:var(--mute)">{{r.v}}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:var(--mute)"><path d="M9 6l6 6-6 6"></path></svg>
+      </a>
+    </sc-for>
+  </section>
+  <p style="margin:0;font-size:12px;color:var(--mute)">Contacts, connection counts and settings shown are placeholder data.</p>
+</div>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:6px 6px 20px;background:var(--sf);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+  <a href="Home.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+  <a href="Nearby.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Runners</a>
+  <a href="Events.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Events</a>
+  <a href="Chat.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Chats</a>
+  <a href="Settings.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;font-weight:700"><span style="width:52px;height:30px;border-radius:15px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { loc: 'conn', live: true, auto: true };
+  }
+  renderVals() {
+    const s = this.state;
+    const L = [
+      { k: 'all', t: 'Everyone', s: 'Any Runloop runner can see your area' },
+      { k: 'conn', t: 'Only connections', s: 'Runners you have connected with' },
+      { k: 'off', t: 'Off', s: 'Hidden from the map. You can still join runs' }
+    ];
+    const NOTE = {
+      all: 'Others see your neighbourhood (Lazimpat), never your exact location or home.',
+      conn: 'Only your 23 connections see your neighbourhood (Lazimpat), never your exact location.',
+      off: "You're hidden. Nobody sees you on the map, and you won't appear in Runners near you."
+    };
+    const locs = L.map((o) => {
+      const on = s.loc === o.k;
+      return { ...o, on, bd: on ? 'var(--ink)' : 'var(--line)', bg: on ? 'var(--bg)' : 'transparent', dot: on ? 'var(--ink)' : 'transparent', pick: () => this.setState({ loc: o.k }) };
+    });
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      locs, locNote: NOTE[s.loc],
+      live: s.live, liveWord: s.live ? 'On' : 'Off',
+      trackBg: s.live ? '#C6F21C' : 'var(--sf2)', knobX: s.live ? 23 : 3,
+      toggleLive: () => this.setState({ live: !s.live }),
+      auto: s.auto, autoBg: s.auto ? '#C6F21C' : 'transparent', autoTick: s.auto ? 1 : 0,
+      toggleAuto: () => this.setState({ auto: !s.auto }),
+      rows: [
+        { t: 'Running level & pace', v: '5:30–6:00' },
+        { t: 'Blocked runners', v: '0' },
+        { t: 'Notifications', v: 'Runs, invites' },
+        { t: 'Units', v: 'km' },
+        { t: 'Appearance', v: 'Match phone' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

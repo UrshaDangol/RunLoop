@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kathmandu Valley Marathon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--ink3:#666666;--line:#D2D2CC;--hair:#E4E4DE;--acc:#C6F21C;--on:#1D1D1D;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#1D1D1D;--sf:#282828;--sf2:#333333;--ink:#F2F2F2;--mute:#C4C4C4;--ink3:#A0A0A0;--line:#444444;--hair:#333333;--blue:#86A6FF;--map:#252525;--road:#3A3A3A;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{width:44px;height:44px;border-radius:22px;border:0;background:var(--sf);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.14)}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0 0 100px 0;overflow-y:auto">
+
+  <div style="position:relative;height:330px;background:var(--map)">
+    <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}"><span class="sk" style="position:absolute;inset:0;border-radius:0;z-index:1"></span></sc-if>
+    <rl-map view="-18 192 560 474" route="M230 350L205 400L195 470L205 540L205 640C240 650 270 640 290 625L330 560L300 470L250 440Z" start="230 350" label="Route map: a loop from Narayanhiti south through Thapathali to Patan and back via Baneshwor" style="position:absolute;inset:0"></rl-map>
+    <span style="position:absolute;left:186px;top:96px;height:28px;padding:0 10px;border-radius:14px;background:var(--sf);display:flex;align-items:center;font-size:13px;font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.2)">Start · finish</span>
+    <a href="Events.dc.html" class="ib" aria-label="Back to events" style="position:absolute;left:16px;top:52px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+    <div style="position:absolute;right:16px;top:52px;display:flex;gap:10px">
+      <button class="ib" onClick="{{toggleSave}}" aria-pressed="{{saved}}" aria-label="{{saveLabel}}" style="background:{{saveBg}};color:{{saveFg}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="{{saveFill}}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"></path></svg></button>
+      <button class="ib" aria-label="Share event"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"></path></svg></button>
+    </div>
+  </div>
+
+  <div style="position:relative;margin-top:-28px;border-radius:24px 24px 0 0;background:var(--bg);padding:10px 20px 24px;display:flex;flex-direction:column;gap:22px">
+    <span aria-hidden="true" style="align-self:center;width:40px;height:4px;border-radius:2px;background:var(--line)"></span>
+    <sc-if value="{{loading}}" hint-placeholder-val="{{ false }}">
+      <div role="status" aria-label="Loading event" style="display:flex;flex-direction:column;gap:14px">
+        <div style="display:flex;gap:12px;align-items:center"><span class="sk" style="width:48px;height:48px;border-radius:14px"></span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="sk" style="height:14px;width:60%"></span><span class="sk" style="height:12px;width:40%"></span></span></div>
+        <span class="sk" style="height:34px;width:85%"></span><span class="sk" style="height:34px;width:55%"></span>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><span class="sk" style="height:52px"></span><span class="sk" style="height:52px"></span><span class="sk" style="height:52px"></span><span class="sk" style="height:52px"></span></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
+    <sc-if value="{{bn}}" hint-placeholder-val="{{ false }}">
+      <div class="bn {{bnKind}}" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{bnIcon}}"></path></svg><span><b>{{bnTitle}}</b> {{bnText}}</span></div>
+    </sc-if>
+
+    <div style="display:flex;align-items:center;gap:12px;margin-top:-4px">
+      <span aria-hidden="true" style="width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:18px;flex:none">KRC</span>
+      <span style="flex:1;min-width:0"><b style="display:block;font-size:16px;font-weight:600">Kathmandu Running Club</b><span style="font-size:14px;color:var(--mute)">Organiser · 18 events on Runloop</span></span>
+      <button onClick="{{toggleFollow}}" aria-pressed="{{following}}" style="height:40px;padding:0 16px;border-radius:20px;border:1px solid {{followBd}};background:{{followBg}};color:{{followFg}};font-size:14px;font-weight:600;flex:none">{{followText}}</button>
+    </div>
+
+    <div>
+      <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)">{{eyebrow}}</span>
+      <h1 class="hd" style="margin:8px 0 0;font-size:34px;line-height:1;text-decoration:{{titleDeco}}">Kathmandu Valley Marathon</h1>
+    </div>
+
+    <dl style="margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px;text-align:center">
+      <sc-for list="{{stats}}" as="t" hint-placeholder-count="4">
+        <div><dt style="font-size:14px;color:var(--mute)">{{t.k}}</dt><dd class="hd" style="margin:2px 0 0;font-size:28px;font-weight:700;line-height:1.1">{{t.v}}</dd></div>
+      </sc-for>
+    </dl>
+
+    <div style="display:flex;align-items:center;gap:12px;padding:6px 0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+      <span style="font-size:16px;line-height:1.4">Starts at Narayanhiti gate, Durbar Marg. Usually 8 °C at flag-off.</span>
+    </div>
+
+    <section>
+      <h2 class="hd" data-scrollto="{{focusDist}}" style="margin:0 0 10px;font-size:22px">Pick a distance</h2>
+      <div role="radiogroup" aria-label="Distance category" style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{c.on}}" aria-disabled="{{c.locked}}" onClick="{{c.pick}}" style="display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;border:1px solid {{c.bd}};background:{{c.bg}};text-align:left;opacity:{{c.op}}">
+            <b class="hd" style="width:56px;font-size:28px;flex:none">{{c.k}}</b>
+            <span style="flex:1;min-width:0"><b style="display:block;font-size:16px">{{c.name}}</b><span style="font-size:14px;color:var(--mute)">{{c.meta}}</span></span>
+            <b style="font-size:16px;text-align:right">{{c.fee}}<span style="display:{{c.tagShow}};font-size:12px;font-weight:700;color:var(--mute)">{{c.tag}}</span></b>
+          </button>
+        </sc-for>
+      </div>
+    </section>
+
+    <section aria-label="Elevation">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px">
+        <h2 class="hd" style="margin:0;font-size:22px">Elevation</h2>
+        <span style="font-size:14px;font-weight:600;color:var(--mute)">{{elev}}</span>
+      </div>
+      <svg viewBox="0 0 350 90" width="100%" height="90" aria-label="{{elevAria}}" style="display:block;border-radius:14px;background:var(--sf);border:1px solid var(--hair)">
+        <path d="{{elevArea}}" style="fill:var(--sf2)"></path>
+        <path d="{{elevLine}}" style="fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round"></path>
+      </svg>
+    </section>
+
+    <section aria-label="Runners you know" style="display:flex;flex-direction:column;gap:14px;padding-top:4px;border-top:1px solid var(--hair)">
+      <div style="display:flex;align-items:center;gap:12px;padding-top:14px">
+        <span style="display:flex;flex:none">
+          <span style="width:36px;height:36px;border-radius:18px;background:#3E4C6D;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)">AG</span>
+          <span style="width:36px;height:36px;border-radius:18px;background:#6E5A7E;color:#fff;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);margin-left:-10px">BS</span>
+        </span>
+        <span style="flex:1;min-width:0;font-size:16px;line-height:1.35">with <b style="font-weight:600">Aasha, Bibek</b> and 144 more</span>
+        <a href="GroupRun.dc.html" style="height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--ink);display:flex;align-items:center;font-size:14px;font-weight:600;flex:none">Train together</a>
+      </div>
+    </section>
+    </sc-if>
+    <p style="margin:0;font-size:12px;color:var(--ink3)">Sample event. Date, fees, route and counts are placeholder data; the organiser's site is the source of truth.</p>
+  </div>
+</div>
+
+<sc-if value="{{bar}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute;left:0;right:0;bottom:0;padding:12px 20px 28px;background:var(--bg);border-top:1px solid var(--hair);display:flex;gap:12px;align-items:center">
+  <span style="flex:none;max-width:140px"><span style="display:block;font-size:12px;font-weight:600;color:var(--ink3)">{{barK}}</span><b class="hd" style="font-size:22px">{{barV}}</b></span>
+  <sc-if value="{{ctaReg}}" hint-placeholder-val="{{ true }}">
+  <a href="#register" aria-label="Register on the organiser's site (opens in browser)" aria-disabled="{{regOff}}" style="flex:1;height:56px;border-radius:28px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:800;opacity:{{regOp}}">Register<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></a>
+  </sc-if>
+  <sc-if value="{{ctaAlt}}" hint-placeholder-val="{{ false }}">
+  <button onClick="{{altAct}}" aria-pressed="{{altPressed}}" class="pill {{altKind}}" style="flex:1;height:56px;border-radius:28px;font-size:17px">{{altText}}</button>
+  </sc-if>
+</div>
+</sc-if>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+  <div class="toast" role="status" style="bottom:112px"><span style="flex:1">{{toastText}}</span><button onClick="{{undoSave}}">Undo</button></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = props.state || 'default';
+    this.mode = st;
+    this.state = { cat: st === 'sold-out' ? '42K' : st === 'under18' ? '10K' : '21K', saved: st === 'saved', toast: st === 'saved', following: false, remind: false, loading: st === 'loading' };
+  }
+  extra(s, sel) {
+    const m = this.mode;
+    const OFF = 'M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18';
+    const INFO = 'M12 8h.01M11 12h1v5h1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z';
+    const BN = {
+      cancelled: ['err', 'Cancelled by the organiser.', 'Announced 2 Feb. Check the organiser’s site about refunds.', INFO],
+      postponed: ['warn', 'New date: Sun 7 Mar 2027.', 'Moved from 21 Feb. The organiser says registrations carry over.', INFO],
+      offline: ['warn', 'You’re offline.', 'Details were saved this morning. Registering needs a connection.', OFF],
+      under18: ['', 'Under 18:', 'the 10K is open to you. Full and half marathons are for runners 18 and over.', 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z']
+    }[m];
+    const full = m === 'sold-out' && sel.k === '42K';
+    const date = m === 'postponed' ? 'Sun 7 Mar' : 'Sun 21 Feb';
+    let ctaReg = true, ctaAlt = false, altText = '', altKind = 'line', altAct = () => {}, barK = sel.name, barV = sel.fee, altPressed = false;
+    if (m === 'opens-soon') { ctaReg = false; ctaAlt = true; barK = 'Registration opens'; barV = '1 Jan'; altPressed = s.remind; altText = s.remind ? 'We’ll remind you' : 'Remind me'; altKind = s.remind ? 'ink' : 'line'; altAct = () => this.setState({ remind: !s.remind }); }
+    if (m === 'closed') { ctaReg = false; ctaAlt = true; barK = 'Registration'; barV = 'Closed 31 Jan'; altText = 'Train with a group'; altAct = () => { location.href = 'GroupRun.dc.html'; }; }
+    if (full) { ctaReg = false; ctaAlt = true; barK = sel.name; barV = 'Full'; altText = 'Join waitlist on organiser site'; }
+    if (m === 'past') { ctaReg = false; ctaAlt = true; barK = 'Finished'; barV = '1,240 runners'; altText = 'See results'; }
+    return {
+      focusDist: m === 'sold-out' || m === 'under18',
+      bn: !!BN, bnKind: BN ? BN[0] : '', bnTitle: BN ? BN[1] : '', bnText: BN ? BN[2] : '', bnIcon: BN ? BN[3] : '',
+      eyebrow: m === 'past' ? 'Finished · Road race' : m === 'cancelled' ? 'Cancelled · Road race' : 'Road race · Intermediate',
+      titleDeco: m === 'cancelled' ? 'line-through' : 'none',
+      bar: !s.loading && m !== 'cancelled', ctaReg, ctaAlt, altText, altKind, altAct, altPressed, barK, barV,
+      regOff: m === 'offline', regOp: m === 'offline' ? 0.45 : 1, statDate: date
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const C = [
+      { k: '42K', km: '42.2 km', name: 'Full marathon', meta: 'Cut-off 6 h · 2 laps', fee: 'Rs 2,500', gain: 310, pts: [20, 34, 26, 48, 40, 58, 30, 44, 24, 36, 20] },
+      { k: '21K', km: '21.1 km', name: 'Half marathon', meta: 'Cut-off 3 h 30 · 1 lap', fee: 'Rs 1,800', gain: 160, pts: [20, 30, 42, 36, 52, 40, 30, 24, 20] },
+      { k: '10K', km: '10 km', name: '10K fun run', meta: 'Cut-off 1 h 45 · city loop', fee: 'Rs 1,200', gain: 60, pts: [20, 26, 32, 28, 24, 20] }
+    ];
+    const m = this.mode, kid = m === 'under18';
+    const cats = C.map((c) => {
+      const on = c.k === s.cat;
+      const full = m === 'sold-out' && c.k === '42K';
+      const locked = kid && c.k !== '10K';
+      return { ...c, on, locked, op: locked ? 0.5 : 1, tag: full ? 'Full' : locked ? '18+ only' : '', tagShow: full || locked ? 'block' : 'none',
+        bd: on ? 'var(--ink)' : 'var(--line)', bg: on ? 'var(--sf)' : 'transparent', pick: () => { if (!locked) this.setState({ cat: c.k }); } };
+    });
+    const sel = C.find((c) => c.k === s.cat);
+    const n = sel.pts.length - 1;
+    const xy = sel.pts.map((v, i) => [Math.round(10 + (i / n) * 330), 80 - v]);
+    const line = 'M' + xy.map((p) => p.join(' ')).join(' L');
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      cats, selName: sel.name, selFee: sel.fee,
+      elev: sel.name,
+      elevAria: 'Elevation profile for the ' + sel.name + ', ' + sel.gain + ' metres of climbing',
+      elevLine: line, elevArea: line + ' L340 90 L10 90 Z',
+      loading: s.loading, ready: !s.loading,
+      ...this.extra(s, sel),
+      saved: s.saved, saveText: s.saved ? 'Saved' : 'Save',
+      saveLabel: s.saved ? 'Saved. Tap to remove' : 'Save this event',
+      saveBg: s.saved ? 'var(--acc)' : 'var(--sf)', saveFg: s.saved ? 'var(--on)' : 'var(--ink)', saveFill: s.saved ? 'currentColor' : 'none',
+      stats: [{ k: 'Date', v: this.mode === 'postponed' ? 'Sun 7 Mar' : 'Sun 21 Feb' }, { k: 'Flag-off', v: '6:00 AM' }, { k: 'Distance', v: sel.km }, { k: 'Total climb', v: '+' + sel.gain + ' m' }],
+      following: s.following, followText: s.following ? 'Following' : 'Follow',
+      followBg: s.following ? 'var(--ink)' : 'transparent', followFg: s.following ? 'var(--bg)' : 'var(--ink)', followBd: s.following ? 'var(--ink)' : 'var(--line)',
+      toggleFollow: () => this.setState({ following: !s.following }),
+      toggleSave: () => { this.setState({ saved: !s.saved, toast: !s.saved }); clearTimeout(this.tt); if (!s.saved) this.tt = setTimeout(() => this.setState({ toast: false }), 3500); },
+      toast: s.toast, toastText: 'Saved. We’ll remind you a week before.', undoSave: () => this.setState({ saved: false, toast: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

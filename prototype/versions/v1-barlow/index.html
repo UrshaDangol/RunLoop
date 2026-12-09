@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runloop — app design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--z:.8}
+  body{margin:0;background:#D9DBD4;font-family:Barlow,system-ui,sans-serif;color:#0D0F12}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 28px;background:#0D0F12;color:#F2F4EE}
+  header b{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:24px}
+  header .sp{flex:1}
+  header label{font-size:14px;display:flex;align-items:center;gap:8px}
+  header button{height:36px;padding:0 14px;border-radius:18px;border:0;background:#C6F21C;color:#0D0F12;font:700 14px Barlow,sans-serif;cursor:pointer}
+  main{padding:28px}
+  h2{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:40px;margin:28px 0 18px}
+  .row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  figure{margin:0;width:calc(390px*var(--z))}
+  figcaption{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+  figcaption a{color:#1F4FE0;font-weight:600}
+  .frame{width:calc(390px*var(--z));height:calc(844px*var(--z));border-radius:calc(28px*var(--z));overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fff}
+  iframe{width:390px;height:844px;border:0;transform:scale(var(--z));transform-origin:0 0;display:block}
+  .note{max-width:340px;padding:16px;background:#FFB347;border-radius:6px;font-size:15px;line-height:1.45;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<header>
+  <b>runloop</b><span>App design · 390×844 · every screen is clickable</span>
+  <span class="sp"></span>
+  <label>Zoom <input id="z" type="range" min="0.5" max="1" step="0.05" value="0.8"></label>
+  <button id="reload" type="button">Reset all screens</button>
+</header>
+<main id="m"></main>
+<script>
+const rows = [
+  ['Find runners, join runs', [
+    ['Main', 'Onboarding'], ['Home', 'Home'], ['Nearby', 'Nearby runners · map'], ['Runner', 'Runner profile'], ['Chat', 'Chat & invites']]],
+  ['Events, group runs & privacy', [
+    ['Events', 'Events'], ['Event', 'Event detail'], ['GroupRun', 'Group runs'], ['Settings', 'Profile & privacy']], true],
+  ['Dark mode', [
+    ['Home', 'Home · dark', 'dark'], ['Nearby', 'Nearby · dark', 'dark'], ['Event', 'Event detail · dark', 'dark']]]
+];
+const m = document.getElementById('m');
+for (const [title, screens, note] of rows) {
+  const h = document.createElement('h2'); h.textContent = title; m.appendChild(h);
+  const row = document.createElement('div'); row.className = 'row';
+  for (const [file, label, theme] of screens) {
+    const src = file + '.dc.html' + (theme ? '?theme=' + theme : '');
+    const f = document.createElement('figure');
+    f.innerHTML = `<figcaption><span>${label}</span><a href="${src}" target="_blank">Open</a></figcaption><div class="frame"><iframe title="${label}" src="${src}"></iframe></div>`;
+    row.appendChild(f);
+  }
+  if (note) {
+    const n = document.createElement('div'); n.className = 'note';
+    n.textContent = 'Placeholder data: every person, run, event name, date, fee, route and distance on these screens is invented sample content set in Kathmandu. Replace before any real use.';
+    row.appendChild(n);
+  }
+  m.appendChild(row);
+}
+document.getElementById('z').addEventListener('input', (e) => document.documentElement.style.setProperty('--z', e.target.value));
+document.getElementById('reload').addEventListener('click', () => document.querySelectorAll('iframe').forEach((f) => { f.src = f.src; }));
+</script>
+</body>
+</html>

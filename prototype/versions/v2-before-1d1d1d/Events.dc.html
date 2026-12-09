@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Running events</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#0D0F12;--mute:#4A5059;--line:#CDD1C6;--acc:#C6F21C;--on:#0D0F12;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#0B0D10;--sf:#16191E;--sf2:#20252C;--ink:#F2F4EE;--mute:#A8AFB9;--line:#323840;--blue:#86A6FF;--map:#181C22;--road:#2D343D;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden">
+
+  <div style="position:absolute;left:0;right:0;top:0;padding:52px 20px 12px;background:var(--bg);display:flex;flex-direction:column;gap:12px;z-index:2;border-bottom:1.5px solid var(--line)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <h1 class="hd" style="margin:0;font-size:34px;flex:1">Events</h1>
+      <div role="group" aria-label="View" style="display:flex;padding:3px;border-radius:24px;background:var(--sf2)">
+        <button onClick="{{showList}}" aria-pressed="{{isList}}" style="height:42px;padding:0 14px;border-radius:21px;border:0;background:{{listBg}};color:{{listFg}};font-size:14px;font-weight:700">List</button>
+        <button onClick="{{showMap}}" aria-pressed="{{isMap}}" style="height:42px;padding:0 14px;border-radius:21px;border:0;background:{{mapBg}};color:{{mapFg}};font-size:14px;font-weight:700">Map</button>
+      </div>
+    </div>
+    <label style="height:52px;border-radius:16px;background:var(--sf);border:1.5px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--mute)"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      <span style="flex:1;font-size:16px;color:var(--mute)">Search races, trails, charity runs</span>
+    </label>
+    <div style="display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button onClick="{{f.cycle}}" aria-label="{{f.aria}}" style="flex:none;height:44px;padding:0 12px 0 14px;border-radius:22px;border:2px solid {{f.bd}};background:{{f.bg}};color:var(--ink);font-size:14px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px">{{f.text}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{isList}}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:234px 0 84px 0;overflow-y:auto;padding:14px 20px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <p style="margin:0;font-size:14px;font-weight:600;color:var(--mute)">{{resultText}}</p>
+    <sc-for list="{{shown}}" as="e" hint-placeholder-count="4">
+      <a href="Event.dc.html" style="display:block;border-radius:20px;background:var(--sf);border:1.5px solid var(--line);overflow:hidden">
+        <div style="height:8px;background:{{e.band}}"></div>
+        <div style="padding:14px 16px;display:flex;gap:14px">
+          <span style="width:56px;flex:none;text-align:center;padding:6px 0;border-radius:12px;background:var(--sf2)"><span style="display:block;font-size:12px;font-weight:700;color:var(--mute)">{{e.mon}}</span><b class="hd" style="font-size:28px;line-height:1">{{e.day}}</b></span>
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+            <b style="font-size:18px;line-height:1.25">{{e.name}}</b>
+            <span style="font-size:14px;color:var(--mute)">{{e.place}}</span>
+            <span style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+              <sc-for list="{{e.tags}}" as="t" hint-placeholder-count="2">
+                <span style="padding:3px 9px;border-radius:10px;background:var(--sf2);font-size:12px;font-weight:700">{{t.t}}</span>
+              </sc-for>
+              <span style="padding:3px 9px;border-radius:10px;background:{{e.dBg}};color:{{e.dFg}};font-size:12px;font-weight:700">{{e.diff}}</span>
+            </span>
+          </span>
+        </div>
+        <div style="padding:10px 16px;border-top:1.5px solid var(--line);display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)">
+          <span style="display:flex"><span style="width:24px;height:24px;border-radius:12px;background:#7A3DB8;border:2px solid var(--sf)"></span><span style="width:24px;height:24px;border-radius:12px;background:#0E7A5F;border:2px solid var(--sf);margin-left:-8px"></span><span style="width:24px;height:24px;border-radius:12px;background:#B4462B;border:2px solid var(--sf);margin-left:-8px"></span></span>
+          <span style="flex:1">{{e.going}}</span>
+          <span style="color:var(--ink)">{{e.fee}}</span>
+        </div>
+      </a>
+    </sc-for>
+    <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+      <div style="padding:24px;border-radius:20px;border:2px dashed var(--line);text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+        <b style="font-size:18px">No events match these filters</b>
+        <button onClick="{{clear}}" style="height:48px;padding:0 18px;border-radius:14px;border:0;background:var(--acc);color:var(--on);font-size:16px;font-weight:700">Clear filters</button>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;inset:234px 0 84px 0">
+    <svg viewBox="0 0 390 510" width="390" height="510" aria-hidden="true" style="position:absolute;inset:0">
+      <rect width="390" height="510" style="fill:var(--map)"></rect>
+      <path d="M0 330 C90 300 140 380 230 340 S340 290 400 320" style="fill:none;stroke:var(--water);stroke-width:12"></path>
+      <ellipse cx="190" cy="220" rx="120" ry="150" style="fill:none;stroke:var(--road);stroke-width:10"></ellipse>
+      <path d="M300 420 C320 450 340 470 380 490 L390 510 H250 Z" style="fill:var(--park)"></path>
+      <path d="M20 40 C60 20 100 60 140 30 L150 0 H0 V60 Z" style="fill:var(--park)"></path>
+      <text x="152" y="226" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Kathmandu</text>
+      <text x="196" y="404" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Patan</text>
+      <text x="296" y="470" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Phulchoki</text>
+      <text x="30" y="80" style="fill:var(--mute);font:600 12px Barlow,sans-serif">Shivapuri</text>
+    </svg>
+    <sc-for list="{{pins}}" as="p" hint-placeholder-count="4">
+      <a href="Event.dc.html" aria-label="{{p.name}}" style="position:absolute;left:{{p.x}}px;top:{{p.y}}px;height:44px;padding:0 12px;border-radius:22px;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;box-shadow:0 4px 10px rgba(0,0,0,.25);white-space:nowrap"><span style="width:10px;height:10px;border-radius:5px;background:#C6F21C"></span>{{p.short}}</a>
+    </sc-for>
+  </div>
+  </sc-if>
+<nav aria-label="Main" style="position:absolute;left:0;right:0;bottom:0;height:84px;box-sizing:border-box;padding:6px 6px 20px;background:var(--sf);border-top:1.5px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+  <a href="Home.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg></span>Home</a>
+  <a href="Nearby.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>Runners</a>
+  <a href="Events.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:700"><span style="width:52px;height:30px;border-radius:15px;background:var(--acc);color:var(--on);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>Events</a>
+  <a href="Chat.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span>Chats</a>
+  <a href="Settings.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:14px;font-weight:600;color:var(--mute)"><span style="height:30px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span>Profile</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { view: 'list', f: { dist: 0, date: 0, city: 1, diff: 0 } };
+  }
+  renderVals() {
+    const s = this.state;
+    const OPTS = {
+      dist: ['Any distance', '5–10K', 'Half', 'Marathon', 'Trail'],
+      date: ['Any date', 'This month', 'Next 3 months'],
+      city: ['Any city', 'Kathmandu Valley', 'Pokhara'],
+      diff: ['Any level', 'Beginner', 'Intermediate', 'Hard']
+    };
+    const LABEL = { dist: 'Distance', date: 'Date', city: 'City', diff: 'Difficulty' };
+    const filters = Object.keys(OPTS).map((k) => {
+      const i = s.f[k];
+      const on = i > 0;
+      return { k, text: OPTS[k][i], on, aria: LABEL[k] + ': ' + OPTS[k][i] + '. Tap to change',
+        bg: on ? 'var(--acc)' : 'var(--sf)', bd: on ? 'var(--ink)' : 'var(--line)',
+        cycle: () => this.setState({ f: { ...s.f, [k]: (i + 1) % OPTS[k].length } }) };
+    });
+    const E = [
+      { mon: 'DEC', day: '20', name: 'Ratna Park Winter 5K (charity)', place: 'Ratna Park, Kathmandu', dist: ['5–10K'], city: 'Kathmandu Valley', soon: 1, d: 'Beginner', tags: [{ t: '5K' }, { t: 'Charity' }], going: '31 from Runloop going', fee: 'Rs 500', band: '#C6F21C', x: 150, y: 170, short: 'Winter 5K' },
+      { mon: 'JAN', day: '10', name: 'Phulchoki Hill Climb', place: 'Godawari, Lalitpur', dist: ['Trail'], city: 'Kathmandu Valley', soon: 2, d: 'Hard', tags: [{ t: 'Trail 15K' }, { t: '+1,250 m' }], going: '18 from Runloop going', fee: 'Rs 1,500', band: '#0E7A5F', x: 236, y: 420, short: 'Hill Climb' },
+      { mon: 'FEB', day: '21', name: 'Kathmandu Valley Marathon', place: 'Narayanhiti, Kathmandu', dist: ['Marathon', 'Half', '5–10K'], city: 'Kathmandu Valley', soon: 2, d: 'Intermediate', tags: [{ t: '42K' }, { t: '21K' }, { t: '10K' }], going: '146 from Runloop going', fee: 'From Rs 1,200', band: '#1F4FE0', x: 120, y: 260, short: 'Valley Marathon' },
+      { mon: 'MAR', day: '07', name: 'Phewa Lakeside Half', place: 'Lakeside, Pokhara', dist: ['Half'], city: 'Pokhara', soon: 2, d: 'Intermediate', tags: [{ t: '21K' }, { t: 'Flat' }], going: '22 from Runloop going', fee: 'Rs 1,800', band: '#7A3DB8', x: 20, y: 30, short: 'Pokhara Half' }
+    ];
+    const DIFF = { Beginner: ['#C6F21C', '#0D0F12'], Intermediate: ['#1F4FE0', '#FFFFFF'], Hard: ['#B4462B', '#FFFFFF'] };
+    const shown = E.filter((e) =>
+      (s.f.dist === 0 || e.dist.includes(OPTS.dist[s.f.dist])) &&
+      (s.f.date === 0 || e.soon <= s.f.date) &&
+      (s.f.city === 0 || e.city === OPTS.city[s.f.city]) &&
+      (s.f.diff === 0 || e.d === OPTS.diff[s.f.diff])
+    ).map((e) => ({ ...e, diff: e.d, dBg: DIFF[e.d][0], dFg: DIFF[e.d][1] }));
+    const isMap = s.view === 'map';
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      filters, shown, pins: shown,
+      empty: shown.length === 0,
+      resultText: shown.length + (shown.length === 1 ? ' event' : ' events') + ' · sample listings',
+      isMap, isList: !isMap,
+      mapBg: isMap ? 'var(--ink)' : 'transparent', mapFg: isMap ? 'var(--bg)' : 'var(--ink)',
+      listBg: !isMap ? 'var(--ink)' : 'transparent', listFg: !isMap ? 'var(--bg)' : 'var(--ink)',
+      showMap: () => this.setState({ view: 'map' }), showList: () => this.setState({ view: 'list' }),
+      clear: () => this.setState({ f: { dist: 0, date: 0, city: 0, diff: 0 } })
+    };
+  }
+}
+</script>
+</body>
+</html>

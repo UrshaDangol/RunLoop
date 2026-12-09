@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runloop — app design</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--z:.8}
+  body{margin:0;background:#D9DBD4;font-family:Barlow,system-ui,sans-serif;color:#1D1D1D}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:14px 28px;background:#1D1D1D;color:#F2F4EE}
+  header b{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:24px}
+  header .sp{flex:1}
+  header label{font-size:14px;display:flex;align-items:center;gap:8px}
+  header button{height:36px;padding:0 14px;border-radius:18px;border:0;background:#C6F21C;color:#1D1D1D;font:700 14px Barlow,sans-serif;cursor:pointer}
+  main{padding:28px}
+  h2{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;font-size:40px;margin:28px 0 18px}
+  .row{display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start}
+  figure{margin:0;width:calc(390px*var(--z))}
+  figcaption{font-size:14px;font-weight:700;margin-bottom:8px;display:flex;justify-content:space-between}
+  figcaption a{color:#1F4FE0;font-weight:600}
+  .frame{width:calc(390px*var(--z));height:calc(844px*var(--z));border-radius:calc(28px*var(--z));overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.18);background:#fff}
+  iframe{width:390px;height:844px;border:0;transform:scale(var(--z));transform-origin:0 0;display:block}
+  .note{max-width:340px;padding:16px;background:#FFB347;border-radius:6px;font-size:15px;line-height:1.45;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .sys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;max-width:1500px;padding:18px 20px;background:#F3F4EF;border:1.5px solid #B4BAAE;border-radius:12px;font-size:15px;line-height:1.45}
+  .sys b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#363B42;margin-bottom:6px}
+  .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.2)}
+  #tw{position:fixed;right:20px;bottom:20px;z-index:10;width:280px;background:#1D1D1D;color:#F2F4EE;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.35);font-size:14px}
+  #tw summary{list-style:none;cursor:pointer;padding:12px 16px;font-weight:700;font-size:16px;display:flex;justify-content:space-between}
+  #tw summary::-webkit-details-marker{display:none}
+  #tw .bd{padding:0 16px 16px;display:flex;flex-direction:column;gap:14px}
+  #tw .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;background:#333333;border-radius:10px;margin-top:6px}
+  #tw .seg button{height:34px;border:0;border-radius:8px;background:transparent;color:#F2F4EE;font:600 13px Barlow,sans-serif;cursor:pointer}
+  #tw .seg button[aria-pressed="true"]{background:#C6F21C;color:#1D1D1D}
+  #tw p{margin:0;color:#A8AFB9;font-size:13px;line-height:1.4}
+</style>
+</head>
+<body>
+<header>
+  <b>runloop</b><span>App design · 390×844 · every screen is clickable</span>
+  <span class="sp"></span>
+  <label>Zoom <input id="z" type="range" min="0.5" max="1" step="0.05" value="0.8"></label>
+  <button id="reload" type="button">Reset all screens</button>
+</header>
+<main id="m">
+</main>
+<script>
+const rows = [
+  ['Find runners, join runs', [
+    ['Main', 'Onboarding'], ['Home', 'Home'], ['Nearby', 'Nearby runners · map'], ['Runner', 'Runner profile'], ['Chat', 'Chat & invites']]],
+  ['Events, group runs & privacy', [
+    ['Events', 'Events'], ['Event', 'Event detail'], ['GroupRun', 'Group runs'], ['Settings', 'Profile & privacy']], true],
+  ['Dark mode', [
+    ['Home', 'Home · dark', 'dark'], ['Nearby', 'Nearby · dark', 'dark'], ['Event', 'Event detail · dark', 'dark']]]
+];
+const m = document.getElementById('m');
+for (const [title, screens, note] of rows) {
+  const h = document.createElement('h2'); h.textContent = title; m.appendChild(h);
+  const row = document.createElement('div'); row.className = 'row';
+  for (const [file, label, theme] of screens) {
+    const src = file + '.dc.html' + (theme ? '?theme=' + theme : '');
+    const f = document.createElement('figure');
+    f.innerHTML = `<figcaption><span>${label}</span><a href="${src}" target="_blank">Open</a></figcaption><div class="frame"><iframe title="${label}" src="${src}"${theme ? '' : ` data-light-row="1" data-base="${file}.dc.html"`}></iframe></div>`;
+    row.appendChild(f);
+  }
+  if (note) {
+    const n = document.createElement('div'); n.className = 'note';
+    n.textContent = 'Placeholder data: every person, run, event name, date, fee, route and distance on these screens is invented sample content set in Kathmandu. Replace before any real use.';
+    row.appendChild(n);
+  }
+  m.appendChild(row);
+}
+document.getElementById('z').addEventListener('input', (e) => document.documentElement.style.setProperty('--z', e.target.value));
+document.getElementById('reload').addEventListener('click', () => document.querySelectorAll('iframe').forEach((f) => { f.src = f.src; }));
+</script>
+<details id="tw" open>
+  <summary>Tweaks <span aria-hidden="true">±</span></summary>
+  <div class="bd">
+    <div>Contrast<div class="seg" data-k="contrast"><button data-v="base">As designed</button><button data-v="high">Higher</button></div></div>
+    <div>Typeface<div class="seg" data-k="type"><button data-v="barlow">Barlow (new)</button><button data-v="archivo">Archivo + Inter</button></div></div>
+    <div>Light row theme<div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div>
+    <p>Tweaks only preview options: the screen files don't change. "Higher" contrast uses a white background, darker secondary text and stronger borders, with the same lime and ink.</p>
+  </div>
+</details>
+<script>
+const TW = Object.assign({ contrast: 'base', type: 'barlow', theme: 'light' }, JSON.parse(localStorage.getItem('runloop-tweaks') || '{}'));
+const CSS = {
+  high: '.rl.rl{--bg:#FFFFFF;--mute:#3D3D3D;--ink3:#555555;--line:#B8B8B2;--hair:#D6D6D0;--sf2:#ECEEE7}.rl.rl.dark{--bg:#1D1D1D;--mute:#D6D6D6;--ink3:#ADADAD;--line:#555555;--hair:#444444;--sf2:#363636}',
+  archivo: '.rl.rl,.rl.rl *{font-family:Inter,system-ui,sans-serif!important}.rl .hd,.rl [style*="Barlow Semi"]{font-family:Archivo,Inter,sans-serif!important;font-stretch:78%;font-weight:800!important}'
+};
+function applyTo(f) {
+  const d = f.contentDocument; if (!d || !d.head) return;
+  let s = d.getElementById('tw-style');
+  if (!s) { s = d.createElement('style'); s.id = 'tw-style'; d.head.appendChild(s);
+    const l = d.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap'; d.head.appendChild(l); }
+  s.textContent = (TW.contrast === 'high' ? CSS.high : '') + (TW.type === 'archivo' ? CSS.archivo : '');
+  d.querySelectorAll('iframe').forEach((inner) => { applyTo(inner); inner.addEventListener('load', () => applyTo(inner)); });
+}
+function applyAll() {
+  document.querySelectorAll('#m iframe').forEach((f) => {
+    if (f.dataset.lightRow) {
+      const want = f.dataset.base + (TW.theme === 'dark' ? '?theme=dark' : '');
+      if (!f.src.endsWith(want)) { f.src = want; return; }
+    }
+    applyTo(f);
+  });
+  document.querySelectorAll('#tw .seg').forEach((g) => g.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(TW[g.dataset.k] === b.dataset.v))));
+  localStorage.setItem('runloop-tweaks', JSON.stringify(TW));
+}
+document.querySelectorAll('#tw .seg button').forEach((b) => b.addEventListener('click', () => { TW[b.parentNode.dataset.k] = b.dataset.v; applyAll(); }));
+document.querySelectorAll('#m iframe').forEach((f) => f.addEventListener('load', () => applyTo(f)));
+applyAll();
+</script>
+</body>
+</html>
