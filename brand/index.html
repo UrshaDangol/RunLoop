@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Runloop logo options</title>
+<style>
+body{margin:0;padding:32px;background:#F3F4EF;color:#1D1D1D;font:15px/1.45 system-ui,sans-serif}
+h1{font-size:28px;margin:0 0 4px}p.lead{margin:0 0 28px;color:#4A4A4A}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:20px}
+.card{background:#fff;border-radius:12px;padding:20px;border:1px solid #D2D2CC}
+.card h2{font-size:18px;margin:0 0 2px}.card .src{font-size:12px;color:#75786E;margin-bottom:12px}
+.row{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.row img.big{width:120px;height:120px}.s40{width:40px}.s24{width:24px}
+.lock{display:flex;gap:10px}.lock div{flex:1;padding:14px;border-radius:8px;display:flex;align-items:center}
+.lock .l{background:#fff;border:1px solid #EEF0E9}.lock .d{background:#1D1D1D}.lock img{height:44px;max-width:100%}
+.idea{margin:0;color:#4A4A4A;font-size:14px}
+</style></head><body>
+<h1>Runloop logo options</h1>
+<p class="lead">15 concepts designed by Gemini. Each shows the light and dark app icon, the icon at 40 px and 24 px, and the wordmark logo on light and dark backgrounds. The wordmark is outlined Barlow Semi Condensed Bold.</p>
+<div class="card" style="border:2px solid #1D1D1D;margin-bottom:28px"><h2 style="margin:0 0 4px">Current pick: 1. Pace Match</h2><p class="idea" style="margin:0 0 12px">Chosen for now (11 Dec 2026). Two runners’ paths meet in a shared loop.</p><div class="row"><img class="big" src="logo-gemini/concept-1-icon.svg"><img class="big" src="logo-gemini/concept-1-icon-dark.svg"><img class="s40" src="logo-gemini/concept-1-icon.svg"><img class="s24" src="logo-gemini/concept-1-icon.svg"></div><div class="lock"><div class="l"><img src="logo-gemini/concept-1-lockup.svg"></div><div class="d"><img src="logo-gemini/concept-1-lockup-dark.svg"></div></div></div>
+<h2 style="font-size:22px;margin:8px 0 4px">Route Line refinements (16–21)</h2>
+<p class="lead" style="margin-bottom:16px">Concept 4 refined: a clear start/finish, 48-unit line matching the Barlow wordmark stems, and a mix of tight street turns and wide trail curves. The original concept 4 is shown first for comparison.</p>
+<div class="grid" id="r"></div>
+<h2 style="font-size:22px;margin:32px 0 12px">All first-round concepts (1–15)</h2>
+<div class="grid" id="g"></div>
+<script>
+const R=[
+[16,'logo-route','Gap Start/Finish','Tight street corners on the left, one wide trail arc on the right, and a clear gap between round ends where the run starts and finishes.'],
+[17,'logo-route','Start Dot','A wide trail sweep across the top, tight city turns down the right, and a solid dot for start/finish that the route stops just short of.'],
+[18,'logo-route','Lap Overlap','The finishing leg crosses past the start line, like completing a lap.'],
+[19,'logo-route','City + Trail','Right-angle street turns on the left half, one unbroken trail curve on the right, with a gap where street meets trail.'],
+[20,'logo-route','Heavy Micro-Icon','A heavier 60-unit line and the simplest shape of the set, for tiny sizes.'],
+[21,'logo-route','Combined Best','48-unit line, tight street turns, a wide trail arc, and a start/finish dot the route turns up towards.'],
+];
+const C=[
+[1,'logo-gemini','Pace Match','Two runners’ paths meet in a shared loop around a meeting point.'],
+[2,'logo-gemini','Closed Circuit','A route sweeps a 270° loop around a checkpoint and closes at a finish line.'],
+[3,'logo-gemini','Track O','The “o” in Runloop as a stadium loop, cradled by an outer track lane.'],
+[4,'logo-variations','Route Line','One continuous running route with stepped turns that closes on itself, like a GPS trace.'],
+[5,'logo-variations','Pace Merge','Two pace lines come in from the left and merge into one shared stride.'],
+[6,'logo-variations','Pin Loop','A running loop held in a map-pin chevron: runs and meetups near you.'],
+[7,'logo-variations','Track R','A monogram R whose bowl is a stadium track.'],
+[8,'logo-variations','Twin Loop','An infinity loop built from two equal circles: endless miles, shared runs.'],
+[9,'logo-variations','Ridge Loop','Twin Himalayan-style peaks that flow down into a valley arc and close the loop.'],
+[10,'logo-variations','Pace Dial','A stopwatch whose bezel is the loop, with a pace hand inside.'],
+[11,'logo-variations','Twin Pacers','Two runner dots on a closed oval track: running partners.'],
+[12,'logo-variations','rl Ligature','One stroke runs from a lowercase r into an l that loops back.'],
+[13,'logo-variations','Stride Bars','Three stacked rounded bars, like a pace chart, forming a loop.'],
+[14,'logo-variations','Track Return','A return loop around a track, drawn so it doesn’t read as a refresh icon.'],
+[15,'logo-variations','Curled r','A heavy condensed lowercase r whose stroke curls into a closed loop.'],
+];
+const card=([n,d,name,idea])=>{const p=`${d}/concept-${n}`;return `<div class="card"><h2>${n}. ${name}</h2><div class="src">${p}-*.svg</div>
+<div class="row"><img class="big" src="${p}-icon.svg"><img class="big" src="${p}-icon-dark.svg"><img class="s40" src="${p}-icon.svg"><img class="s24" src="${p}-icon.svg"></div>
+<div class="lock"><div class="l"><img src="${p}-lockup.svg"></div><div class="d"><img src="${p}-lockup-dark.svg"></div></div>
+<p class="idea" style="margin-top:10px">${idea}</p></div>`};
+g.innerHTML=C.map(card).join('');
+r.innerHTML=[C[3],...R].map(card).join('');
+</script></body></html>

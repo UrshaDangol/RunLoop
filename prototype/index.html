@@ -99,6 +99,15 @@ const SCREENS = [
     ['joining', 'Interactions', 'Joining…', 'The button shows progress and can’t be tapped twice.'],
     ['join-failed', 'Interactions', 'Join failed', 'A toast explains and offers Try again.']
   ] },
+  { f: 'Notifications', name: 'Notifications', states: [
+    ['default', 'Main', 'Today and earlier', 'Opened from the bell on Home. Two unread: a run invite you can answer here, and a group run change.'],
+    ['unread', 'Interactions', 'Unread only', 'The Unread chip is on.'],
+    ['invite-accepted', 'Interactions', 'Invite accepted', 'After tapping I’m in: the row confirms and a snackbar offers Undo.'],
+    ['all-read', 'Interactions', 'All read', 'After Mark all read.'],
+    ['empty', 'Empty', 'No notifications yet', 'A new runner.'],
+    ['loading', 'Loading & errors', 'Loading', 'Skeleton rows.'],
+    ['offline', 'Loading & errors', 'Offline', 'Saved notifications still show; answers send later.']
+  ] },
   { f: 'Nearby', name: 'Runners (map)', states: [
     ['default', 'Main', 'Runner selected', 'Map with a runner’s preview sheet.'],
     ['map', 'Main', 'Nobody selected', 'The plain map: pins, your location, scale.'],

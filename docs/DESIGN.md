@@ -7,7 +7,7 @@ This document is the source of truth for how Runloop looks and behaves. When cod
 - **Prototype:** [`prototype/`](../prototype/) (served on :4323), one clickable phone starting at onboarding.
 - **Visual doc with screenshots:** [`docs/index.html`](index.html) and [`docs/screens/`](screens/) (served on :4324).
 - **Case study:** a separate page, [`docs/case-study.html`](case-study.html): problem statement, goals and non-goals, users, assumptions to validate, information architecture (sitemap, navigation model, key flows), key decisions, how the design evolved, success metrics and next steps.
-- **Format:** mobile, 390 × 844, light and dark. 11 screens (111 states) plus dark variants.
+- **Format:** mobile, 390 × 844, light and dark. 12 screens (118 states) plus dark variants.
 
 > This file replaces the earlier CuraSaathi (medicine reminder) spec. All CuraSaathi work (spec review, research, briefs, prototype) is kept in [`archive/curasaathi/`](../archive/curasaathi/) and doesn't apply to Runloop.
 
@@ -173,11 +173,21 @@ Four short steps: **running level**, **usual pace**, **preferred distances** (yo
 
 ### 5.2 Home
 
-Answers **"who can I run with today?"** In order: weather and air quality, a lime "Find a running partner" card, today's runs nearby, upcoming events, and a link to start a group run.
+Answers **"who can I run with today?"** A top bar has start a group run, search, and the notifications bell (opens §5.2a). In order below it: weather and air quality, a lime "Find a running partner" card, today's runs nearby, upcoming events, and a link to start a group run.
 
 - Air quality is shown up front. It matters in Kathmandu and changes whether people run.
 - Join works from the run card itself, with no detail screen in between.
 - Only one lime card per screen, so the main action is obvious.
+
+### 5.2a Notifications
+
+Opened from the bell on Home (its badge shows the unread count). Top app bar with back, **Mark all read** and a settings icon; filter chips **All · Unread · Invites · Runs · Events**; notifications grouped into **Today**, **This week** and **Earlier**. Each row has an avatar or icon, a bold subject and what happened, a line of detail and the time, and opens the right screen (chat, group run, event, runner, safety settings).
+
+- Run invites are answered in place ("I'm in" / "Can't make it"); the row confirms and a snackbar offers Undo. "Wants to run with you" has a "Say hi" button.
+- Unread rows have a dot, a tinted background and a bold time; screen readers hear "Unread" first.
+- Only running-related notifications: invites, group-run changes, air quality before a morning run, event deadlines, safety-contact updates, weekly progress. No likes or marketing.
+- "Mark all read" can be undone. The Unread chip shows the count.
+- Prototype states: default, unread only, invite accepted, all read, empty, loading, offline.
 
 ### 5.3 Nearby runners (Runners tab)
 

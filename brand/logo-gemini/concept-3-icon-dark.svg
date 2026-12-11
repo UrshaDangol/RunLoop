@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Runloop Concept 3 Dark App Icon">
+  <rect width="512" height="512" rx="112" fill="#1D1D1D"/>
+  <path d="M 294 84 A 152 152 0 0 0 142 236 L 142 276 A 152 152 0 0 0 294 428 L 294 382 A 106 106 0 0 1 188 276 L 188 236 A 106 106 0 0 1 294 130 Z" fill="#F3F4EF"/>
+  <rect x="218" y="160" width="152" height="192" rx="76" fill="#C6F21C"/>
+  <rect x="264" y="206" width="60" height="100" rx="30" fill="#1D1D1D"/>
+</svg>

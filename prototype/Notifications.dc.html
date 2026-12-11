@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Runloop notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.rl{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--ink3:#666666;--line:#D2D2CC;--hair:#E4E4DE;--acc:#C6F21C;--on:#1D1D1D;--blue:#1F4FE0;--map:#E3E7DA;--road:#FFFFFF;--water:#AFCDEE;--park:#C9E0AC}
+.rl.dark{--bg:#1D1D1D;--sf:#282828;--sf2:#333333;--ink:#F2F2F2;--mute:#C4C4C4;--ink3:#A0A0A0;--line:#444444;--hair:#333333;--blue:#86A6FF;--map:#252525;--road:#3A3A3A;--water:#1A3452;--park:#1D3323}
+.rl{font-family:Barlow,system-ui,sans-serif;font-weight:500;text-wrap:pretty;color:var(--ink);background:var(--bg)}
+.hd{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:600;letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+</style>
+<style>
+.nt{display:flex;gap:16px;padding:16px;align-items:flex-start;color:var(--md-on-surface);text-decoration:none;position:relative}
+.nt .lead{width:40px;height:40px;border-radius:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600}
+.nt .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nt .ttl{font-size:16px;line-height:22px;font-weight:500}
+.nt .ttl b{font-weight:700}
+.nt .bd{font-size:14px;line-height:20px;color:var(--md-on-surface-variant)}
+.nt .tm{font-size:12px;font-weight:600;color:var(--md-on-surface-variant);flex:none;padding-top:3px}
+.nt.unread{background:color-mix(in srgb,var(--md-secondary-container) 55%,var(--md-card))}
+.nt.unread .tm{color:var(--md-on-surface)}
+.nt .dot{position:absolute;left:4px;top:32px;width:8px;height:8px;border-radius:4px;background:var(--md-on-surface)}
+.nt-wrap{position:relative}
+.nt-wrap > a{position:absolute;inset:0;z-index:0}
+.nt-wrap .nt{pointer-events:none}
+.nt-wrap .acts{pointer-events:auto;display:flex;gap:8px;margin-top:10px;position:relative;z-index:1}
+.done{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:14px;font-weight:600;color:var(--md-on-surface)}
+.sec{margin:8px 0 -4px;font-size:14px;font-weight:600;color:var(--md-on-surface-variant)}
+</style>
+</helmet>
+<div class="rl {{themeClass}}" style="width:390px;height:844px;box-sizing:border-box;position:relative;overflow:hidden;display:flex;flex-direction:column">
+  <header class="md-top" style="height:auto;padding:44px 4px 0 4px;flex:none">
+    <a href="Home.dc.html" aria-label="Back to home" class="md-icon-btn" style="color:var(--md-on-surface)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"></path></svg></a>
+    <h1 class="ttl">Notifications</h1>
+    <sc-if value="{{canMark}}"><button onClick="{{markAll}}" class="md-btn text sm">Mark all read</button></sc-if>
+    <a href="Settings.dc.html?state=safety" aria-label="Notification settings" class="md-icon-btn" style="color:var(--md-on-surface)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg></a>
+  </header>
+  <div class="md-chips" role="group" aria-label="Show" style="flex:none;margin:8px 0 0;padding:0 24px">
+    <sc-for list="{{tabs}}" as="t"><button onClick="{{t.pick}}" aria-pressed="{{t.on}}" class="md-chip">{{t.label}}</button></sc-for>
+  </div>
+
+  <div style="flex:1;min-height:0;overflow-y:auto;padding:16px 24px 32px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px">
+    <sc-if value="{{offline}}"><div class="bn warn" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"></path></svg><span><b>You’re offline.</b> Showing notifications from 6:12 AM. Answers to invites send when you’re back.</span></div></sc-if>
+
+    <sc-if value="{{loading}}">
+      <div class="md-list" role="status" aria-label="Loading notifications">
+        <sc-for list="{{skel}}" as="k"><div style="display:flex;gap:16px;padding:16px;border-top:{{k.rule}}"><span class="sk" style="width:40px;height:40px;border-radius:20px"></span><span style="flex:1;display:flex;flex-direction:column;gap:8px"><span class="sk" style="height:14px;width:80%"></span><span class="sk" style="height:12px;width:55%"></span></span></div></sc-for>
+      </div>
+    </sc-if>
+
+    <sc-for list="{{groups}}" as="g">
+      <h2 class="sec">{{g.title}}</h2>
+      <div class="md-list">
+        <sc-for list="{{g.items}}" as="n">
+          <div class="nt-wrap" style="border-top:{{n.rule}}">
+            <a href="{{n.href}}" aria-label="{{n.aria}}" onClick="{{n.open}}"></a>
+            <div class="nt {{n.cls}}">
+              <sc-if value="{{n.unread}}"><span class="dot" aria-hidden="true"></span></sc-if>
+              <span class="lead" style="background:{{n.bg}};color:{{n.fg}};border-radius:{{n.shape}}" aria-hidden="true">{{n.i}}<sc-if value="{{n.icon}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{{n.icon}}"></path></svg></sc-if></span>
+              <span class="tx">
+                <span class="ttl"><b>{{n.who}}</b> {{n.what}}</span>
+                <span class="bd">{{n.body}}</span>
+                <sc-if value="{{n.ask}}"><span class="acts"><button onClick="{{n.yes}}" class="md-btn filled sm">{{n.yesText}}</button><sc-if value="{{n.noText}}"><button onClick="{{n.no}}" class="md-btn outlined sm">{{n.noText}}</button></sc-if></span></sc-if>
+                <sc-if value="{{n.answered}}"><span class="done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{n.answered}}</span></sc-if>
+              </span>
+              <span class="tm">{{n.time}}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+
+    <sc-if value="{{none}}">
+      <div class="md-card" style="margin-top:8px"><div class="empty">
+        <span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"></path><path d="M10 21h4"></path></svg></span>
+        <b>{{noneTitle}}</b>
+        <p>{{noneText}}</p>
+        <sc-if value="{{noneAll}}"><button onClick="{{showAll}}" class="md-btn outlined">Show all</button></sc-if>
+      </div></div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{snack}}"><div class="md-snackbar" role="status" style="bottom:24px"><span style="flex:1">{{snack}}</span><sc-if value="{{canUndo}}"><button onClick="{{undo}}">Undo</button></sc-if></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const st = props.state || 'default';
+    this.mode = st;
+    const allRead = st === 'all-read';
+    this.state = { tab: st === 'unread' ? 'unread' : 'all', loading: st === 'loading', read: allRead ? { a: 1, b: 1 } : st === 'invite-accepted' ? { a: 1 } : {}, ans: st === 'invite-accepted' ? { a: 'yes' } : {}, snack: '', undo: null };
+  }
+  renderVals() {
+    const s = this.state, m = this.mode;
+    const I = {
+      air: 'M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7',
+      cal: 'M3 5h18v16H3zM3 10h18M8 3v4M16 3v4',
+      shield: 'M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z',
+      chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2'
+    };
+    const N = [
+      { id: 'a', when: 'Today', kind: 'invite', i: 'AG', bg: '#3E4C6D', fg: '#fff', who: 'Aasha Gurung', what: 'invited you to a run', body: 'Thu 10 Dec · 6:00 AM · Ring Road to Chabahil, 7 km · 5:40–5:50 /km', time: '7:42 AM', unread: true, href: 'Chat.dc.html', invite: true },
+      { id: 'b', when: 'Today', kind: 'runs', i: 'RR', bg: '#4E6E60', fg: '#fff', shape: '12px', who: 'Steady Ring Road 7K', what: 'meeting point changed', body: 'Rohan: Now Maharajgunj chowk, by the bus stop. Same time, Thu 6:00 AM.', time: '6:58 AM', unread: true, href: 'GroupRun.dc.html?state=joined' },
+      { id: 'c', when: 'Today', kind: 'runs', icon: I.air, bg: 'var(--md-secondary-container)', fg: 'var(--md-on-secondary-container)', who: 'Air quality', what: 'is fine for an easy run', body: 'AQI 88 in Lazimpat at 6 AM. Worse after 9 AM on busy roads.', time: '5:30 AM', href: 'Home.dc.html' },
+      { id: 'd', when: 'This week', kind: 'events', icon: I.cal, bg: 'var(--md-secondary-container)', fg: 'var(--md-on-secondary-container)', who: 'Kathmandu Valley Marathon', what: 'registration closes in 5 days', body: 'You saved this event. Half marathon: Rs 1,800.', time: 'Mon', href: 'Event.dc.html' },
+      { id: 'e', when: 'This week', kind: 'invite', i: 'BS', bg: '#6E5A7E', fg: '#fff', who: 'Bibek Shrestha', what: 'wants to run with you', body: '4:50 /km · usually 10K · Maharajgunj, 1.9 km away', time: 'Sun', href: 'Runner.dc.html', hi: true },
+      { id: 'f', when: 'This week', kind: 'runs', icon: I.shield, bg: 'var(--md-secondary-container)', fg: 'var(--md-on-secondary-container)', who: 'Maya Dangol', what: 'agreed to be your safety contact', body: 'She’ll get a link to your live run when sharing is on.', time: 'Sat', href: 'Settings.dc.html?state=safety' },
+      { id: 'g', when: 'Earlier', kind: 'runs', icon: I.chart, bg: 'var(--md-secondary-container)', fg: 'var(--md-on-secondary-container)', who: '14.2 km this week,', what: 'your best in a month', body: '3 runs · 1 h 22 min. See your progress.', time: '6 Dec', href: 'Settings.dc.html' },
+      { id: 'h', when: 'Earlier', kind: 'events', icon: I.cal, bg: 'var(--md-secondary-container)', fg: 'var(--md-on-secondary-container)', who: 'Ratna Park Winter 5K', what: 'you’re registered', body: 'Sun 20 Dec · 7:00 AM · Ratna Park. Added to your calendar.', time: '2 Dec', href: 'Events.dc.html?state=calendar' }
+    ];
+    const empty = m === 'empty';
+    const isUnread = (n) => n.unread && !s.read[n.id];
+    const unreadCount = N.filter(isUnread).length;
+    const shown = empty || s.loading ? [] : N.filter((n) => s.tab === 'all' || (s.tab === 'unread' ? isUnread(n) : n.kind === s.tab));
+    const say = (snack, undo) => { this.setState({ snack, undo }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ snack: '', undo: null }), 4000); };
+    const items = shown.map((n) => {
+      const un = isUnread(n), a = s.ans[n.id];
+      const markRead = () => { if (un) this.setState({ read: { ...this.state.read, [n.id]: 1 } }); };
+      return { ...n, unread: un, cls: un ? 'unread' : '', i: n.i || '', icon: n.icon || '', shape: n.shape || '20px',
+        aria: (un ? 'Unread. ' : '') + n.who + ' ' + n.what + '. ' + n.body + '. ' + n.time,
+        open: () => { markRead(); const dark = location.search.includes('theme=dark'); location.href = n.href + (dark ? (n.href.includes('?') ? '&' : '?') + 'theme=dark' : ''); },
+        ask: (n.invite && !a) || (n.hi && !a), yesText: n.invite ? 'I’m in' : 'Say hi', noText: n.invite ? 'Can’t make it' : '',
+        answered: a === 'yes' ? (n.invite ? 'You’re in. Added to your calendar.' : 'Message sent') : a === 'no' ? 'You said you can’t make it' : '',
+        yes: () => { this.setState({ ans: { ...this.state.ans, [n.id]: 'yes' }, read: { ...this.state.read, [n.id]: 1 } }); say(n.invite ? 'You’re in for Thu 10 Dec. Aasha has been told.' : 'Said hi to Bibek.', n.id); },
+        no: () => { this.setState({ ans: { ...this.state.ans, [n.id]: 'no' }, read: { ...this.state.read, [n.id]: 1 } }); say('Told Aasha you can’t make it.', n.id); } };
+    });
+    const order = ['Today', 'This week', 'Earlier'];
+    const groups = order.map((w) => ({ title: w, items: items.filter((n) => n.when === w).map((n, k) => ({ ...n, rule: k ? '1px solid var(--md-outline-variant)' : '0' })) })).filter((g) => g.items.length);
+    const tabs = [['all', 'All'], ['unread', 'Unread' + (unreadCount ? ' · ' + unreadCount : '')], ['invite', 'Invites'], ['runs', 'Runs'], ['events', 'Events']]
+      .map(([k, label]) => ({ label, on: s.tab === k, pick: () => this.setState({ tab: k }) }));
+    return {
+      themeClass: (this.props.theme ?? 'light') === 'dark' ? 'dark' : '',
+      tabs, groups, loading: s.loading, offline: m === 'offline',
+      skel: [0, 1, 2, 3].map((n) => ({ rule: n ? '1px solid var(--md-outline-variant)' : '0' })),
+      canMark: unreadCount > 0 && !empty && !s.loading,
+      markAll: () => { const prev = this.state.read; this.setState({ read: { ...prev, ...Object.fromEntries(N.map((n) => [n.id, 1])) } }); say('All marked as read.', '__all'); this._prev = prev; },
+      none: !s.loading && groups.length === 0, noneAll: !empty,
+      noneTitle: empty ? 'No notifications yet' : s.tab === 'unread' ? 'You’re all caught up' : 'Nothing here',
+      noneText: empty ? 'Run invites, group run changes, event reminders and safety updates will show up here.' : 'New invites and run updates will show up here.',
+      showAll: () => this.setState({ tab: 'all' }),
+      snack: s.snack, canUndo: !!s.undo,
+      undo: () => {
+        const id = s.undo;
+        if (id === '__all') this.setState({ read: this._prev || {}, snack: '', undo: null });
+        else { const ans = { ...s.ans }; delete ans[id]; const read = { ...s.read }; delete read[id]; this.setState({ ans, read, snack: '', undo: null }); }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
