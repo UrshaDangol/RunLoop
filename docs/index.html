@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Runloop: design doc</title>
+<link rel="icon" href="brand/runloop-icon.svg"><title>Runloop: design doc</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{--bg:#F3F4EF;--sf:#FFFFFF;--sf2:#E8EAE3;--ink:#1D1D1D;--mute:#4A4A4A;--line:#D2D2CC;--acc:#C6F21C}
@@ -166,6 +166,15 @@
     <p>Map colours are listed under <a href="#maps">Maps</a>. Contrast figures are WCAG ratios; all text passes AA (4.5:1) at its size.</p>
     <p class="note"><b>Still open:</b> the "Higher contrast" button in the prototype previews a white background with darker secondary text (#3D3D3D) and borders, for very bright sun.</p>
 
+    <h3 style="margin-top:28px">Logo</h3>
+    <div class="grid4" style="align-items:center">
+      <div class="box" style="display:flex;gap:14px;align-items:center"><img src="brand/runloop-icon.svg" width="72" alt="Runloop app icon, light"><img src="brand/runloop-icon-dark.svg" width="72" alt="Runloop app icon, dark"></div>
+      <div class="box" style="grid-column:span 2;display:flex;align-items:center"><img src="brand/runloop-lockup.svg" style="height:40px" alt="Runloop logo with wordmark"></div>
+      <div class="box"><p style="margin:0"><b>Pace Match</b>, chosen for now: two runners' paths meet in one shared loop.</p></div>
+    </div>
+    <p>The word "Runloop" is Barlow Semi Condensed Bold converted to outlines. In the app the logo is drawn in on-surface ink, never lime, so it works in light and dark and lime stays for the main action. It appears on the welcome screen, above the Log in title and at the left of the Home top bar. The app icon is a lime square with an ink mark, and is also the browser tab icon.</p>
+    <p class="note"><b>Still open:</b> at small sizes the dot inside the loop can read as an eye; a refinement round should move the dot or open the loop. All explored concepts are in <code>brand/index.html</code> in the repo.</p>
+
     <h3 style="margin-top:28px">Shape, elevation, states and touch</h3>
     <div class="grid4">
       <div class="box"><div class="num">4·8·12·16·28</div><p>Material corner scale: text fields 4, chips 8, cards and lists 12, FAB 16, sheets and dialogs 28. Buttons, icon buttons and the search bar are fully round.</p></div>
@@ -230,7 +239,7 @@
 
     <div class="screen"><img src="screens/Home.png" alt="Home screen"><div>
       <h3>Home</h3>
-      <p>Answers "who can I run with today?" A top bar of round buttons (start a group run, search, and notifications, which opens the Notifications screen), weather and air quality, a lime "Find a running partner" card, a "Get started" checklist for new runners, today's runs nearby and upcoming events.</p>
+      <p>Answers "who can I run with today?" A top bar with the Runloop logo on the left and round buttons (start a group run, search, and notifications, which opens the Notifications screen), weather and air quality, a lime "Find a running partner" card, a "Get started" checklist for new runners, today's runs nearby and upcoming events.</p>
       <div class="k">Decisions</div>
       <ul><li>Air quality is shown up front. It matters in Kathmandu and changes whether people run.</li><li>Join works from the run card itself, with no detail screen in between.</li><li>Only one lime card per screen, so the main action is obvious.</li><li>The checklist leads new runners, of any age, through the four steps to a first run: pace and area, say hi, join a group run, add a safety contact. It disappears once all four are done.</li></ul>
     </div></div>

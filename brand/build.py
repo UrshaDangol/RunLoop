@@ -18,6 +18,7 @@ INK, PAPER = "#1D1D1D", "#F3F4EF"
 HERE = pathlib.Path(__file__).parent
 WORD = "Runloop"
 TRACK = 10  # extra letter spacing, font units
+DESC = 186  # depth of the "p" below the baseline, font units
 
 
 def wordmark_path(font_file):
@@ -44,7 +45,7 @@ def main(font_file):
     (HERE / "wordmark").mkdir(exist_ok=True)
     for name, fill in (("runloop-wordmark.svg", INK), ("runloop-wordmark-light.svg", PAPER)):
         (HERE / "wordmark" / name).write_text(
-            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 {width} {cap + 40}">'
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 {width} {cap + DESC + 40}">'
             f'<path fill="{fill}" d="{d}"/></svg>\n')
 
     # Lockup: 512 icon, wordmark cap height = 46% of icon, centred vertically.

@@ -110,6 +110,15 @@ Barlow Semi Condensed 700 for display, headline and title roles; Barlow 500 for 
 
 The same layout and the same lime. Surfaces use the dark Material roles (`#1D1D1D` surface, `#282828` cards, `#333333`–`#3D3D3D` containers), and routes switch to a lighter blue (`#86A6FF`) so they show up on the dark map.
 
+### 3.6 Logo
+
+Since 11 December 2026 the logo is **Pace Match** (chosen "for now"): two runners' paths, coming from opposite sides, curve into one shared loop around a meeting point. It sits next to the word "Runloop" set in Barlow Semi Condensed Bold and converted to outlines, so it looks the same without the font installed.
+
+- **In the app** the logo is drawn in on-surface ink (`currentColor`), never lime, so it follows light and dark mode and keeps lime for the main action. It appears on the welcome screen (on the lime panel, ink), above the Log in title, and at the left of the Home top bar. Other screens have a title or a back button instead.
+- **App icon:** lime square with an ink mark; dark-mode icon is an off-white mark on `#1D1D1D` with a lime centre. Also used as the browser tab icon for the prototype and this doc.
+- **Files:** `prototype/brand/` and `docs/brand/` (`runloop-icon.svg`, `runloop-icon-dark.svg`, `runloop-lockup.svg`). All 21 explored concepts, and the script that builds the wordmark and lockups, are in `brand/` at the repo root (`brand/index.html` compares them).
+- **Still open:** at small sizes the centre dot inside the loop can read as an eye. A refinement round should move the dot or open the loop.
+
 ---
 
 ## 4. Components (Material 3)
@@ -155,7 +164,7 @@ Navigation is the Material navigation bar with 5 destinations (§4). Onboarding 
 
 ### 5.1 Onboarding
 
-Four short steps: **running level**, **usual pace**, **preferred distances** (you can pick several) and **neighbourhood**. Then a summary and "Show runs near me".
+The welcome screen shows the Runloop logo at the top of the lime panel. Then four short steps: **running level**, **usual pace**, **preferred distances** (you can pick several) and **neighbourhood**. Then a summary and "Show runs near me".
 
 - One question per screen, answered with big option cards. No typing until the location step.
 - Continue stays disabled until you choose, and you can always go back.
@@ -163,7 +172,7 @@ Four short steps: **running level**, **usual pace**, **preferred distances** (yo
 
 ### 5.1a Log in
 
-"I already have an account" on the welcome screen opens **Log in**: phone number or email plus password, or a 6-digit one-time code by text. "Forgot password?" sends a reset link. Success goes straight to Home.
+"I already have an account" on the welcome screen opens **Log in**, with the Runloop logo above the title: phone number or email plus password, or a 6-digit one-time code by text. "Forgot password?" sends a reset link. Success goes straight to Home.
 
 - Material outlined text fields with the label in the outline, correct autofill types, and an eye icon button to show the password.
 - **Tap to autofill:** tapping either empty field fills in the saved phone number and password (sample: 9841234567). Both fields turn primary-container and a line under the first says "Filled in from your saved password" with **Clear**. After Clear, tapping doesn't fill again.
@@ -173,7 +182,7 @@ Four short steps: **running level**, **usual pace**, **preferred distances** (yo
 
 ### 5.2 Home
 
-Answers **"who can I run with today?"** A top bar has start a group run, search, and the notifications bell (opens §5.2a). In order below it: weather and air quality, a lime "Find a running partner" card, today's runs nearby, upcoming events, and a link to start a group run.
+Answers **"who can I run with today?"** A top bar has the Runloop logo on the left, then start a group run, search, and the notifications bell (opens §5.2a). In order below it: weather and air quality, a lime "Find a running partner" card, today's runs nearby, upcoming events, and a link to start a group run.
 
 - Air quality is shown up front. It matters in Kathmandu and changes whether people run.
 - Join works from the run card itself, with no detail screen in between.
